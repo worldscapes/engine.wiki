@@ -92,3 +92,10 @@ By presentational context we mean:
 
 In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
 contexts at once in single player, to have different data sets for them, or to render them in several places.
+
+# Shared functionality
+
+Some functionaly is needed both on server and client, so it's designed such way it can be used in both places.
+
+- Networking - is implemened as abstraction that gives one part to server and another one to client
+- Error handling - is implemented as wrapper that can wrap any functions used by Engine and provide customizable Error reporting
