@@ -104,7 +104,7 @@ function damageSystemImpl(
 }
 ```
 
-# Framing sublayer
+# Framing 
 
 Since in multiplayer users can see different parts of the world as well as have their own view of it, we need to frame (filter) world state before passing it to client. This is where framing logic comes into play.
 
