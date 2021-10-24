@@ -1,6 +1,7 @@
 * [Home](./Home)
-* [Terms](./Terms)
+* [About Engine](./About-Engine)
 * Architecture
+  * [Terms](./Terms)
   * [Overview](./Overview)
   * [Events](./Events)
   * [Networking](./Networking)
