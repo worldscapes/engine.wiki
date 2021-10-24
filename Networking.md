@@ -1,10 +1,10 @@
 # Description
 
-Networking layer is separate layer to transfer data between server-side and client-side.
-It's not aware of data it transfers, but it can be listened to by user and customized. Also, it doesn't know
-about other layers, Engine handles their communication.
-Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred 
-locally in single-player games.
+Networking layer is transfers data between server and clients.
+
+It's not aware of data it transfers or other layers, Engine handles their communication.
+
+Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games.
 
 # Domains
 
