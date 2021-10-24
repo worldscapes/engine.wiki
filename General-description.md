@@ -49,3 +49,31 @@ Because Engine needs resources for presentation only, it can simulate world on s
 _**Events**_ are main sources of game world changes created by player. Also, game can have circular functionalities that run every frame, so world state changes with time. 
 
 Engine has _**Game time**_, which is special abstraction used to allow different time manipulations (for example, slowdown or game pause). Game time can differ from real time and is automatically sinchronized between server and client. Game time should be used for all game logic and is provided to Systems by engine.
+
+# Layers
+
+Engine Architecture is split by layers, they are abstraction levels of engine.
+
+Layers are needed to separate concerns and organize game data flow.
+
+**Engine layers list** going from higher to lower level:
+
+- Server-side pipeline
+    - Event layer
+    - Time layer
+    - World (Server World) layer
+    - Framing layer
+      
+- Networking
+  
+- Client-side pipeline
+    - Preprocessing (Client World) layer
+    - Presentation layer
+
+
+Every frame engine updates world by processing events accumulated last frame. Processing starts from the highest 
+layer and goes to the lowest.
+
+Layers are not aware of each other, they are organized and interconnected by engine itself. It's needed to 
+improve engine extensibility and make it easier to work with layers. Basically, layers take input and produce
+output by chain each frame.
