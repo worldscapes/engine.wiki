@@ -12,3 +12,18 @@ Events can impact different layers:
 Sometimes they can be only related to client-side or server-side. _Because of that, events might need to be targeted by who emitter._
 
 > Events might need to be processed by all layers, so they need to be approached in some general way.
+
+## Event description:
+
+Some event characteristics will be described here to allow better understanding of design principles.
+
+### Events are targeted
+
+Since events can be handled on different engine layers it's needed to be expicitely notated on where they should go.
+
+**Example: **  
+* User clicks on unit. This generates event telling preprocessing layer that some entity was clicked.  
+  Preprocessing layer movement rule takes entity that was clicked and caches it's information to apply subsequent movement input to this exact entity
+* User tries to attack enemy player. This creates attack event which goes to server side.
+* User changes game speed modifier from 1x to x3 in UI. This generates change game speed event which goes to server.
+  On server game time rule takes this event and changes apropriate component on game time entity so now time goes 3 times faster. 
