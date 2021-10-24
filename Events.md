@@ -35,3 +35,15 @@ Since events can be viable for one frame only or it might be improtant when they
 **Example:**
 * World layer rule generates event which tells that character was killed. This event is viable for next frame only, so other rules use this information to do their own stuff and trigger some ingame progress or clean up this entity if needed.
 * User did several input actions in one frame. Rule received them all, but they are incompatible, so it takes latest event only.
+
+### Events can be part of the game world
+
+Some entities just describe temporary incidents of the game world. Those events usually don't need to be serialized.
+
+**Example:** 
+* Two physics objects collided
+* Character died
+* User clicked some button
+
+_Serialized examples?_
+
