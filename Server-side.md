@@ -19,15 +19,9 @@ with old state.
 
 World layer organized game entities by Entity-Component-System pattern  
 
-- Running NullEngine
-
-NullEngine is used to run physics, detect collisions on server-side
-
-? It might not be needed only for physics because physics can be used directly from Cannon.js
-
 - World persistence
 
-ECS makes it easy to maintain world persistence.
+We can save game state server-side
 
 - Server-side aspects
     - AI
