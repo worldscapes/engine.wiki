@@ -38,11 +38,14 @@ layer.
 
 Engine consists of client-side and server-side, they are provided as simple classes that run pipeline. They can both run localy on player computer for single player games or remotely for multiplayer, but anyway it allows to separate presentation and world logic and make sure it does not mix.
 
-Game world runs server-side. It consists of entities, which user can build by composing components. Entities can be packed as prefabs and loaded later. Components are just structures, to handle their states Engine uses Systems. Systems are simple functions that are grouped in pipeline and called by Engine every world tick.
+Game world runs server-side. It consists of _**Entities**_, which are game objects that user can build by composing _**Components**_. Entities can be packed as prefabs and loaded later. _**Components **_are just structures that hold state and tell what Entity is. Engine uses Systems to apply different behaviour to Entities _**Systems**_ are simple functions that are grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
 
-Engine needs resources for presentation only, so it can simulate world on server-side while resources still load on client. 
+After that, Client-side receives world state from server-side and displays it to user. Because client-side might have it's own world view, it runs it's own systems to process world state before it's displayed.
+
 For presentation Engine uses Babylon.js. It's abstracted by namespaces that group functionality related to different aspects of game. User can implement their own namespaces depending on project presentation needs.
 
-Events are main sources of game world changes created by player. Also, game can have circular functionalities that run every frame, so world state changes with time. 
+Because Engine needs resources for presentation only, it can simulate world on server-side while resources still load on client. 
 
-Engine has special abstraction which automatically keeps track of game world time, because it can differ from real time and allow different time manipulation (for example, slowdown or game pause). World time should be used for all game logic.
+_**Events**_ are main sources of game world changes created by player. Also, game can have circular functionalities that run every frame, so world state changes with time. 
+
+Engine has _**Game time**_, which is special abstraction used to allow different time manipulations (for example, slowdown or game pause). Game time can differ from real time and is automatically sinchronized between server and client. Game time should be used for all game logic and is provided to Systems by engine.
