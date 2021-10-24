@@ -99,3 +99,14 @@ Some functionaly is needed both on server and client, so it's designed such way 
 
 - Networking - is implemened as abstraction that gives one part to server (NetworkingServer) and another one to client (NetworkingClient)
 - Error handling - is implemented as wrapper that can wrap any functions used by Engine and provide customizable Error reporting
+
+# ServerEngine and ClientEngine
+
+ServerEngine and ClientEngine are classes that allow to customize and run pipeline.
+
+They needed to organize data flow on server- and client-side and hold some additional engine state.
+
+ServerEngine constructor takes:
+- NetworkServer implementation
+- ErrorHandleWrapper function
+- Array of Systems for pipeline
