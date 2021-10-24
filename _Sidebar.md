@@ -1,7 +1,6 @@
   * [Home](./Home)
   * [Terms](./Terms)
   * [Overview](./Overview)
-  * [Data flow](./Data-flow)
   * [Events](./Events)
   * [Networking](./Networking)
   * [Server side](./Server-side)
