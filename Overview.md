@@ -78,6 +78,26 @@ Layers are not aware of each other, they are organized and interconnected by eng
 improve engine extensibility and make it easier to work with layers. Basically, layers take input and produce
 output by chain each frame.
 
+# Data flow
+
+Engine organizes data flow and makes it unidirectional. 
+
+Engine has two separate pipelines that can update separately. 
+
+Server pipeline:
+* Take new events were received since last tick
+* Pass events to World layer and update world state
+* Pass world state to Framing layer and distribute framed world state to clients
+* Clients receive framed world state and use is as initial for all Client pipeline ticks until next update
+
+Client pipeline:
+* Take events received since last tick
+* Pass events and latest framed world data to Preprocessing layer to update client world state
+* Pass world state to Presentation layer to update current presentation
+* Check user input and pass according events to Event layer
+
+Since those pipelines only syncronize by world state, they can run separately and have different tick rate.
+
 # Presentational context
 
 For each player we need to maintain it's own angle on game world.
