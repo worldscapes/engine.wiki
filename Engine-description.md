@@ -1,3 +1,5 @@
+## What is Worldscapes engine?
+
 Worldscapes Engine is data-driven framework for game development. It wraps Babylon.js to use it in presentation 
 layer.
 
@@ -39,7 +41,7 @@ Engine consists of client-side and server-side, they are provided as simple clas
 Game world runs server-side. It consists of entities, which user can build by composing components. Entities can be packed as prefabs and loaded later. Components are just structures, to handle their states Engine uses Systems. Systems are simple functions that are grouped in pipeline and called by Engine every world tick.
 
 Engine needs resources for presentation only, so it can simulate world on server-side while resources still load on client. 
-For presentation engine uses Babylon.js. It's abstracted by namespaces that group functionality related to different aspects of game. User can implement their own namespaces depending on project presentation needs.
+For presentation Engine uses Babylon.js. It's abstracted by namespaces that group functionality related to different aspects of game. User can implement their own namespaces depending on project presentation needs.
 
 Events are main sources of game world changes created by player. Also, game can have circular functionalities that run every frame, so world state changes with time. 
 
