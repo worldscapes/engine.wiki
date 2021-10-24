@@ -1,4 +1,4 @@
-Client side consists of two parts - Preprocessing and Presentaion.
+Client side consists of two parts - **Preprocessing** and **Presentaion**.
 
 # Framing
 
