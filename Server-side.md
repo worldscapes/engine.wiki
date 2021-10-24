@@ -29,13 +29,18 @@ with old state.
 
 ## Architecture
 
-World layer keeps world state in a single object.
-Object consists of Entities, each entity is a set of Components handled by Systems.
+World layer keeps world state in a single structure.
+Structure is Record with Entities, each Entity is a set of Components handled by Systems.
 
 Systems perform changes of world state. They are pure functions, that take world state and any 
 needed extra data, and returns list of updated components. Those functions can be closured
 by container functions to provide additional data or perform side effects.
     
+> ### Idea:
+> Systems usually describe rules of how game world changes. Those rules are done as javascript logic.
+>
+> The idea is to replace systems with separate rules that can be applied one by one to the game. Those rules can be grouped as set if they are somehow 
+> related, but overall it will make game logic composable and easily extencible since game development will mean just describing those world rules.
 
 ### Example
 
