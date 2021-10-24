@@ -111,3 +111,9 @@ function damageSystemImpl(
     }
 }
 ```
+
+# Framing sublayer
+
+Since in multiplayer users can see different parts of the world as well as have their own view of it, we need to frame (filter) world state before passing it to client. This is where framing logic comes into play.
+
+It passes world state with client-related information to framing logic, so it can remove all private, restricted or excessive information before it goes to client-side.
