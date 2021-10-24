@@ -48,7 +48,7 @@ by container functions to provide additional data or perform side effects.
 > To solve this, we can group those rules as RuleSets, which are basically array of rules that handle same data and on it called as small pipeline. It
 > will allow to handle grouped rules in one iteration and organize them semantically.
 >
-> The main issue here is that rules can be interrelated and need each other's results
+> The main issue here is that rules can be interrelated and need each other's results.
 >
 > **Example:** 
 > * Some rule needs to be applied only after collision rule detected collision. 
@@ -56,12 +56,14 @@ by container functions to provide additional data or perform side effects.
 >
 > This can be solved several ways: 
 > * Allow rules to pass events downstream.  
->   This can lead to problem when two rules need to pass some state to each other, but it should be solved another 
->   way around since it's most likely design issue. More to it, it's general for any pipeline since it's improssible to determine execution order (which >   is bad by default)
+>   This can lead to problem when two rules need to pass some state to each other, but it should be solved another way around since it's most likely
+>   the design issue. More to it, it's general for any pipeline since it's improssible to determine execution order (which is bad by default).
+>   _But how to persist events if they are not part of game world state?_
 >
-> * Allow rules to manage extra Components/Entities that can be used by them to pass data to each other.  
->   This can lead to confusing game state because those Components/Entities will need to be cleared. Also, it will make it impossible to undestand which
->   rule they come from. Most likely it will also cause persistence problems, when those effects will be accidentally serialized when it's not needed.
+> * Keep needed data inside of Components, so they can be used by other rule conditions.
+>   _But can all cases be solved like this?_ 
+>   It can make connections between rules not so clear. Also, some events cannot be easily related to existing components, so they will need to create 
+>   extra Entities with components that just keep those events as world state. It might complicate game world structure and make it harder to understand >   which rules Components are related to.
 
 ### Example
 
