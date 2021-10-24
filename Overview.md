@@ -17,18 +17,19 @@ layer.
 - Separate state and behaviour
 - Game world persistence from a box
 - Clear separation of different aspects of game
-    - Network
-    - Graphics 
-      - Animation
-      - Modeling
-      - Rendering
-      - Texturing
-      - Effects
-    - GIU
-    - Sound
+  - World logic
     - AI 
     - Physics
-    - Input
+  - Network
+  - Graphics 
+    - Animation
+    - Modeling
+    - Rendering
+    - Texturing
+    - Effects
+  - GIU
+  - Sound
+  - Input
 - Event-based user interactions
 - Composable game entities
 - Independent testing of game entities
