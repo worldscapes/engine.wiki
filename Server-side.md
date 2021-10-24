@@ -50,8 +50,10 @@ by container functions to provide additional data or perform side effects.
 ```typescript
 // Container function is impure and can 
 function bulidDamageSystem(
+
     // Additional system configuration can be passed to build function
-    additionalConfig: { enableLogging?: boolean }   
+    additionalConfig: { enableLogging?: boolean }
+
 ) {
 
     // Creating local cache
