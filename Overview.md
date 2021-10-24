@@ -89,3 +89,6 @@ By presentational context we mean:
 - Framed world state that is passed to client-side
 - Logic that manages client-side entities (e.g., cameras, sounds)
 - Logic that displays resulting world state to player on client-side
+
+In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
+contexts at once in single player, to have different data sets for them, or to render them in several places.
