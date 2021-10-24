@@ -51,14 +51,16 @@ by container functions to provide additional data or perform side effects.
 >
 > **Example:** 
 > * Some rule needs to be applied only after collision rule detected collision. 
-> * 
+> * Characted is killed so it's not needed to calculate physics for it this frame, but physics system runs after health calculation.
 >
 > This can be solved several ways: 
-> * Allow rules to pass events downstream. 
+> * Allow rules to pass events downstream.  
 >   This can lead to problem when two rules need to pass some state to each other, but it should be solved another 
 >   way around since it's most likely design issue. More to it, it's general for any pipeline since it's improssible to determine execution order (which >   is bad by default)
-> * Allow rules to manage extra Components/Entities that can be used by them to pass data to each other. 
 >
+> * Allow rules to manage extra Components/Entities that can be used by them to pass data to each other.  
+>   This can lead to confusing game state because those Components/Entities will need to be cleared. Also, it will make it impossible to undestand which
+>   rule they come from. Most likely it will also cause persistence problems, when those effects will be accidentally serialized when it's not needed.
 
 ### Example
 
