@@ -16,12 +16,10 @@ with old state.
 ## Domains
 
 - Scene entities organization
-
-World layer organized game entities by Entity-Component-System pattern  
+  World layer organized game entities by Entity-Component-System pattern  
 
 - World persistence
-
-We can save game state server-side
+  We can save game state server-side
 
 - Server-side aspects
     - AI
