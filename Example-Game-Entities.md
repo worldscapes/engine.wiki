@@ -1,17 +1,25 @@
 Here is the list of example game entities to use while designing game.
 
+***
+Static game objects:
+* Skybox
+* Smoke Effect
+* Ringing Bell
+* Terrain
+* Hex grid
+
+***
+Dynamic game objects:
 * Boar NPC
 * Tree
 * Player
-* Skybox
-* Smoke Effect
-* Terrain
 * Character Weapon
-* Auction UI
-* Ringing Bell
 * Mage Staff Projectile
-* Other player character
-* Minimap
 * Iron vein
-* Hex map
+* Other player character
+
+***
+UI:
+* Auction UI
+* Minimap
 * Game chat
