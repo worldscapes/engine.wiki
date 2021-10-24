@@ -39,8 +39,26 @@ by container functions to provide additional data or perform side effects.
 > ### Idea:
 > Systems usually describe rules of how game world changes. Those rules are done as javascript logic.
 >
-> The idea is to replace systems with separate rules that can be applied one by one to the game. Those rules can be grouped as set if they are somehow 
-> related, but overall it will make game logic composable and easily extencible since game development will mean just describing those world rules.
+> The idea is to replace systems with separate rules that can be applied to the game. It will make game logic composable and easily extencible since game > development will mean just describing those world rules.
+>
+> It can lead to performance problems if each rule is handled separately, since they can use same components but iterate over them separately. Also, if 
+> there are too many rules, pipeline can become crowded.
+>
+> To solve this, we can group those rules as RuleSets, which are basically array of rules that handle same data and on it called as small pipeline. It
+> will allow to handle grouped rules in one iteration and organize them semantically.
+>
+> The main issue here is that rules can be interrelated and need each other's results
+>
+> **Example:** 
+> * Some rule needs to be applied only after collision rule detected collision. 
+> * 
+>
+> This can be solved several ways: 
+> * Allow rules to pass events downstream. 
+>   This can lead to problem when two rules need to pass some state to each other, but it should be solved another 
+>   way around since it's most likely design issue. More to it, it's general for any pipeline since it's improssible to determine execution order (which >   is bad by default)
+> * Allow rules to manage extra Components/Entities that can be used by them to pass data to each other. 
+>
 
 ### Example
 
