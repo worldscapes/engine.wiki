@@ -52,7 +52,7 @@ Engine has _**Game time**_, which is special abstraction used to allow different
 
 # Layers
 
-Engine Architecture is split by layers, they are abstraction levels of engine.
+Engine architecture is divided by layers, they are abstraction levels of engine.
 
 Layers are needed to separate concerns and organize game data flow.
 
