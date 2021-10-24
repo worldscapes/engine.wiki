@@ -109,6 +109,18 @@ function damageSystemImpl(
 }
 ```
 
+
+### Server Engine Example
+
+```javascript
+const engine = new ServerEngine({
+  networkServer: new NetworkServer(),
+  systemsPipeline: [
+    buildDamageSystem({ enableLogging: true }),
+  ]
+});
+```
+
 # Framing 
 
 Since in multiplayer users can see different parts of the world as well as have their own view of it, we need to frame (filter) world state before passing it to client. This is where framing logic comes into play.
