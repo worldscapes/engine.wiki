@@ -6,8 +6,8 @@ layer.
 # Goals
 
 * Provide architecture for game development as complete solution, both for online or single player games
-* Abstract Babylon.JS for presentation layer and provide more organized API over it
-* Extend Babylon.JS presentation functionality with custom features that are needed for complete game lifecycle
+* Abstract Babylon.js for presentation layer and provide more organized API over it
+* Extend Babylon.js presentation functionality with custom features that are needed for complete game lifecycle
 
 # Features
 
