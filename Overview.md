@@ -87,5 +87,5 @@ Presentational context is collective term that describes everything that's relat
 By presentational context we mean:
 - Client information that is held on server and used to frame data for it
 - Framed world state that is passed to client-side
-- Behaviour that manages client-side entities (e.g., cameras, sounds)
+- Logic that manages client-side entities (e.g., cameras, sounds)
 - Logic that displays resulting world state to player on client-side
