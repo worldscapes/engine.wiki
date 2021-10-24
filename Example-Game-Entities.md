@@ -7,15 +7,15 @@ Static game objects:
 * Ringing Bell
 * Terrain
 * Hex grid
+* Tree
+* Iron vein
 
 ***
 Dynamic game objects:
 * Boar NPC
-* Tree
 * Player
 * Character Weapon
 * Mage Staff Projectile
-* Iron vein
 * Other player character
 
 ***
