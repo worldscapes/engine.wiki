@@ -1,6 +1,6 @@
 # Concept
 
-Engine consists of client-side and server-side, they are provided as simple classes that run pipeline. They can both run localy on player computer for single player games or remotely for multiplayer, but anyway it allows to separate presentation and world logic and make sure it does not mix.
+Engine consists of client-side and server-side, they are provided as simple classes that run pipeline. They can together run localy on player computer for single player games or remotely for multiplayer, but anyway it allows to separate presentation and world logic and make sure it does not mix.
 
 Game world runs server-side. It consists of _**Entities**_, which are game objects that user can build by composing _**Components**_. Entities can be packed as prefabs and loaded later. _**Components **_are just structures that hold state and tell what Entity is. Engine uses Systems to apply different behaviour to Entities _**Systems**_ are simple functions that are grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
 
