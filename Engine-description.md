@@ -1,4 +1,4 @@
-## What is Worldscapes engine?
+## What is Worldscapes Engine?
 
 Worldscapes Engine is data-driven framework for game development. It wraps Babylon.js to use it in presentation 
 layer.
