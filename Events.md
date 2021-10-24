@@ -21,7 +21,7 @@ Some event characteristics will be described here to allow better understanding 
 
 Since events can be handled on different engine layers it's needed to be expicitely notated on where they should go.
 
-**Example: **  
+**Example:**  
 * User clicks on unit. This generates event telling preprocessing layer that some entity was clicked.  
   Preprocessing layer movement rule takes entity that was clicked and caches it's information to apply subsequent movement input to this exact entity
 * User tries to attack enemy player. This creates attack event which goes to server side.
