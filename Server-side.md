@@ -13,7 +13,7 @@ This layer can be local for single-player games and remote for multiplayer.
 World layer passes only updates to presentation layer, so it compares new state value after applying all changes
 with old state.
 
-## Domains:
+## Domains
 
 - Scene entities organization
 
@@ -45,7 +45,7 @@ needed extra data, and returns list of updated components. Those functions can b
 by container functions to provide additional data or perform side effects.
     
 
-### Example:
+### Example
 
 ```typescript
 // Container function is impure and can 
