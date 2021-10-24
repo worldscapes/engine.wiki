@@ -39,7 +39,8 @@ by container functions to provide additional data or perform side effects.
 > ### Idea:
 > Systems usually describe rules of how game world changes. Those rules are done as javascript logic.
 >
-> The idea is to replace systems with separate rules that can be applied to the game. It will make game logic composable and easily extencible since game > development will mean just describing those world rules.
+> The idea is to replace systems with separate rules that can be applied to the game world. It will make game logic composable and easily extencible 
+> since game development will mean just describing those world rules.
 >
 > It can lead to performance problems if each rule is handled separately, since they can use same components but iterate over them separately. Also, if 
 > there are too many rules, pipeline can become crowded.
