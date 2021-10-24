@@ -59,16 +59,16 @@ Layers are needed to separate concerns and organize game data flow.
 **Engine layers list** going from higher to lower level:
 
 - Server-side pipeline
-    - Event layer
-    - Time layer
-    - World (Server World) layer
-    - Framing layer
+    - Event layer - takes and distributes event inside of engine
+    - Time layer - handles internal game time
+    - World (Server World) layer - keeps and updates world state
+    - Framing layer - filters world state before passing it to player
       
 - Networking
   
 - Client-side pipeline
-    - Preprocessing (Client World) layer
-    - Presentation layer
+    - Preprocessing (Client World) layer - keeps client entities, updates world state received from server
+    - Presentation layer - displays world state to player and receives input
 
 
 Every frame engine updates world by processing events accumulated last frame. Processing starts from the highest 
@@ -77,3 +77,15 @@ layer and goes to the lowest.
 Layers are not aware of each other, they are organized and interconnected by engine itself. It's needed to 
 improve engine extensibility and make it easier to work with layers. Basically, layers take input and produce
 output by chain each frame.
+
+# Presentational context
+
+For each player we need to maintain it's own angle on game world.
+
+Presentational context is collective term that describes everything that's related to single client.
+
+By presentational context we mean:
+- Client information that is held on server and used to frame data for it
+- Framed world state that is passed to client-side
+- Behaviour that manages client-side entities (e.g., cameras, sounds)
+- Logic that displays resulting world state to player on client-side
