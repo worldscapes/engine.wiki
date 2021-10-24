@@ -1,5 +1,3 @@
-# Description
-
 Networking layer is transfers data between server and clients.
 
 It's not aware of data it transfers or other layers, Engine handles their communication.
