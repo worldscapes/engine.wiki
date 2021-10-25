@@ -71,8 +71,8 @@ Presentational context is collective term that describes everything that's relat
 By presentational context we mean:
 - Client information that is held on server and used to frame data for this client
 - Framed world state that is passed to client-side
-- Logic that manages client-side entities (e.g., cameras, sounds) and state of those entities
-- Logic that displays resulting world state to player on client-side
+- Сlient-side state (e.g., camera entities)
+- Objects that support presentation (Actual Babylon.js presentation objects)
 
 In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
 contexts at once in single player, to have different data sets for them, or to render them in several places.
