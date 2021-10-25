@@ -8,9 +8,9 @@ Each implementation of networking layer should consist of two parts:
 * **NetworkingServerAdapter**
 * **NetworkingClientAdapter**
 
-> Engine needs to define some message protocol
+> Engine needs to define some messaging protocol
 
-> NetworkingAdapter might need to inject some additional message pre/afterprocessing strategies both for client and server
+> Engine should let to inject some additional pre/afterprocessing strategies for messages both on client and server adapters
 
 > NetworkingAdapter needs some customizable authentication strategies
 
