@@ -1,13 +1,56 @@
-Networking layer is transfers data between server and clients.
+Networking layer is abstraction that provides customizable layer to transfer data between server-side and client-side.
 
-It's not aware of data it transfers or other layers, Engine handles their communication.
+It's not aware of data it transfers or any other layers, Engine uses networking layer inside to connect server and client-side parts.
 
 Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games.
 
 Each implementation of networking layer should consist of two parts: 
-* NetworkingServer which implements INetworkingServer
-* NetworkingClient which implements INetworkingClient
+* **NetworkingServerAdapter**
+* **NetworkingClientAdapter**
 
-# Domains
+> Engine needs to define some message protocol
 
-* Providing customizable layer to transfer data between server-side and client-side
+> NetworkingAdapter needs some customizable authentication strategies
+
+# Api
+
+## ServerAdapter
+* onMessage - callback that will be called to handle received messages
+* sendToClient(clientIdArray, messageData)
+* sendToAll(messageData)
+* getClientsList()
+
+## ClientAdapter
+* onMessage
+* sendMessage(messageData)
+
+# Example of Webscoket networking adapter
+
+```javascript
+    
+// Server side
+const serverAdapter = new WebsocketNetworkAdapter({
+  port: 11112,
+});
+
+// Client side
+const clientAdapter = new WebsocketNetworkAdapter({
+  url: 'some-server-url',
+  port: 11112,
+});
+
+```
+
+# Example of Local networking adapter
+
+```javascript
+
+// Server side
+const serverAdapter = new LocalNetworkAdapter({});
+
+// Client side
+const clientAdapter = new WebsocketNetworkAdapter({
+  server: serverAdapter 
+});
+
+```
