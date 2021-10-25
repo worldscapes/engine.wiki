@@ -69,9 +69,9 @@ For each player we need to maintain it's own angle on game world.
 Presentational context is collective term that describes everything that's related to single client.
 
 By presentational context we mean:
-- Client information that is held on server and used to frame data for it
+- Client information that is held on server and used to frame data for this client
 - Framed world state that is passed to client-side
-- Logic that manages client-side entities (e.g., cameras, sounds)
+- Logic that manages client-side entities (e.g., cameras, sounds) and state of those entities
 - Logic that displays resulting world state to player on client-side
 
 In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
