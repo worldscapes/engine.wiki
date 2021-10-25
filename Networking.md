@@ -31,12 +31,12 @@ Each implementation of networking layer should consist of two parts:
 ```typescript
     
 // Server side
-const serverAdapter = new WebsocketNetworkAdapter({
+const serverAdapter = new WebsocketServerAdapter({
   port: 11112,
 });
 
 // Client side
-const clientAdapter = new WebsocketNetworkAdapter({
+const clientAdapter = new WebsocketClientAdapter({
   url: 'some-server-url',
   port: 11112,
 });
@@ -48,10 +48,10 @@ const clientAdapter = new WebsocketNetworkAdapter({
 ```typescript
 
 // Server side
-const serverAdapter = new LocalNetworkAdapter({});
+const serverAdapter = new LocalServerAdapter({});
 
 // Client side
-const clientAdapter = new WebsocketNetworkAdapter({
+const clientAdapter = new LocalClientAdapter({
   // Since client has direct link to server instance, they can bind to each other to pass data immidiately
   server: serverAdapter
 });
