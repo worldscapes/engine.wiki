@@ -10,20 +10,20 @@ Each implementation of networking layer should consist of two parts:
 
 > Engine needs to define some message protocol
 
-> NetworkingAdapter might need to inject some additional message preprocessing strategies both for client and server
+> NetworkingAdapter might need to inject some additional message pre/afterprocessing strategies both for client and server
 
 > NetworkingAdapter needs some customizable authentication strategies
 
 # Api
 
 ## ServerAdapter
-* `onMessage: (message: any) => void` - callback that will be called to handle received messages
+* `onMessage: (messageData: any) => void` - callback that will be called to handle received messages
 * `sendToClient(clientIdArray, messageData): void`
 * `sendToAll(messageData): void`
 * `getClientsList(): ClientInfo[]`
 
 ## ClientAdapter
-* `onMessage: (message: any) => void`
+* `onMessage: (messageData: any) => void`
 * `sendMessage(messageData): void`
 
 # Example of Webscoket networking adapter
