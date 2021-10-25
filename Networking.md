@@ -17,18 +17,18 @@ Each implementation of networking layer should consist of two parts:
 # Api
 
 ## ServerAdapter
-* onMessage - callback that will be called to handle received messages
-* sendToClient(clientIdArray, messageData)
-* sendToAll(messageData)
-* getClientsList()
+* onMessage: (message: any) => void - callback that will be called to handle received messages
+* sendToClient(clientIdArray, messageData): void
+* sendToAll(messageData): void
+* getClientsList(): ClientInfo[]
 
 ## ClientAdapter
-* onMessage
-* sendMessage(messageData)
+* onMessage: (message: any) => void
+* sendMessage(messageData): void
 
 # Example of Webscoket networking adapter
 
-```javascript
+```typescript
     
 // Server side
 const serverAdapter = new WebsocketNetworkAdapter({
@@ -45,14 +45,15 @@ const clientAdapter = new WebsocketNetworkAdapter({
 
 # Example of Local networking adapter
 
-```javascript
+```typescript
 
 // Server side
 const serverAdapter = new LocalNetworkAdapter({});
 
 // Client side
 const clientAdapter = new WebsocketNetworkAdapter({
-  server: serverAdapter 
+  // Since client has direct link to server instance, they can bind to each other to pass data immidiately
+  server: serverAdapter
 });
 
 ```
