@@ -1,6 +1,6 @@
 This article descibes terms used in wiki.
 
-**User** - one who uses library in their project.
+**User** - programmer who uses Engine in their project.
 
 **Player** - one who plays game created using Engine.
 
