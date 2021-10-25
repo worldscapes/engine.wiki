@@ -10,9 +10,9 @@ Each implementation of networking layer should consist of two parts:
 
 > Engine needs to define some messaging protocol
 
-> Engine should let to inject some additional pre/afterprocessing strategies for messages both on client and server adapters
+> Engine should allow to inject some additional pre/afterprocessing strategies for messages both on client and server adapters
 
-> NetworkingAdapter needs some customizable authentication strategies
+> NetworkingAdapter should allow customizable authentication strategies
 
 # Api
 
