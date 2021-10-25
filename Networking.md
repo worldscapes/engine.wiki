@@ -17,14 +17,14 @@ Each implementation of networking layer should consist of two parts:
 # Api
 
 ## ServerAdapter
-* onMessage: (message: any) => void - callback that will be called to handle received messages
-* sendToClient(clientIdArray, messageData): void
-* sendToAll(messageData): void
-* getClientsList(): ClientInfo[]
+* `onMessage: (message: any) => void` - callback that will be called to handle received messages
+* `sendToClient(clientIdArray, messageData): void`
+* `sendToAll(messageData): void`
+* `getClientsList(): ClientInfo[]`
 
 ## ClientAdapter
-* onMessage: (message: any) => void
-* sendMessage(messageData): void
+* `onMessage: (message: any) => void`
+* `sendMessage(messageData): void`
 
 # Example of Webscoket networking adapter
 
