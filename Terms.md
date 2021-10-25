@@ -6,4 +6,4 @@ This article descibes terms used in wiki.
 
 **Client** - instance of EngineClient running on player's PC. One game can have many clients at once.
 
-**Server** - instance of EngineServer running on player's PC (singleplayer), game host or game server (multiplayer).
+**Server** - instance of EngineServer running on player's PC (singleplayer), or game host, or game server (multiplayer).
