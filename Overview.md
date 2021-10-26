@@ -22,7 +22,7 @@ Layers are needed to separate concerns and organize game data flow.
 
 **Engine layers list** going from higher to lower level:
 
-- Server-side pipeline
+- Server-side
     - Event layer - takes and distributes event inside of engine
     - Time layer - handles internal game time
     - World (Server World) layer - keeps and updates world state
@@ -30,7 +30,7 @@ Layers are needed to separate concerns and organize game data flow.
       
 - Networking
   
-- Client-side pipeline
+- Client-side
     - Preprocessing (Client World) layer - keeps client entities, updates world state received from server
     - Presentation layer - displays world state to player and receives input
 
@@ -60,7 +60,7 @@ Client pipeline:
 * Pass world state to Presentation layer to update current presentation
 * Check user input and pass according events to Event layer
 
-Since those pipelines only syncronize by world state, they can run separately and have different tick rate.
+Since those pipelines only connect by networking world state, they can run separately and have different tick rate. This allows more flexible UI that depends just on presentation performance since those pipelines can run as separate applications.
 
 # Presentational context
 
