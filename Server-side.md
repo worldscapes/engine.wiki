@@ -101,12 +101,12 @@ function bulidDamageSystem(
 // Implementation function is pure and only depends on it's arguments
 function damageSystemImpl({
     
-    // System implementation can have additional arguments or settings
+    // System can have custom arguments or settings
     customArguments: {
         cache: any
     }
     
-    // Additional engine parametes
+    // Engine-passed parametes
     engineParameters: {
 
         engineTime: number,
