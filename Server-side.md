@@ -32,9 +32,9 @@ with old state.
 World layer keeps world state in a single structure.
 Structure is Record with Entities, each Entity is a set of Components handled by Systems.
 
-Systems perform changes of world state. They are pure functions, that take world state and any 
-needed extra data, and returns list of updated components. Those functions can be closured
-by container functions to provide additional data or perform side effects.
+Systems perform changes of world state. They are pure functions, that take world state and any needed extra data, and returns updated copy of it. Those functions can be closured by container functions to provide additional cache. 
+
+Since systems are pure functions, they can be easily covered with tests.
     
 > ### Idea:
 > Systems usually describe rules of how game world changes. Those rules are done as javascript logic.
@@ -65,7 +65,7 @@ by container functions to provide additional data or perform side effects.
 >   It can make connections between rules not so clear. Also, some events cannot be easily related to existing components, so they will need to create 
 >   extra Entities with components that just keep those events as world state. It might complicate game world structure and make it harder to understand >   which rules Components are related to.
 
-### Example
+### System Example
 
 ```typescript
 // Container function is impure and can 
