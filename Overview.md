@@ -52,7 +52,7 @@ Server pipeline:
 * Take new events were received since last tick
 * Pass events to World layer and update world state
 * Pass world state to Framing layer and distribute framed world state to clients
-* Clients receive framed world state and use is as initial for all Client pipeline ticks until next update
+* Server passes framed world state by networking so clients can use is as initial for subsequent Client pipeline ticks
 
 Client pipeline:
 * Take events received since last tick
@@ -60,7 +60,7 @@ Client pipeline:
 * Pass world state to Presentation layer to update current presentation
 * Check user input and pass according events to Event layer
 
-Since those pipelines only connect by networking world state, they can run separately and have different tick rate. This allows more flexible UI that depends just on presentation performance since those pipelines can run as separate applications.
+Those pipelines can run as separate applications and only connect by networking world state and events. Because of this, pipelines can have different tick rate. This allows more flexible presentation that depends only on Client performance.
 
 # Presentational context
 
