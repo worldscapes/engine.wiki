@@ -81,11 +81,13 @@ function bulidDamageSystem(
 
     // Create systemImplementationFunction that will be used by WorldLayer
     return (requestedCompoents, relatedEvents) => {
-        const result = damageSystemImpl(
-            { cache }, 
-            requestedCompoents, 
+        const result = damageSystemImpl({
+            customArguments: { cache }, 
+            engineParameters: {
+                requestedCompoents
+            }, 
             relatedEvents
-        );
+        });
         
         // Updating cache if changed
         if (updatedAdditionalArguments?.cache) {
@@ -97,7 +99,7 @@ function bulidDamageSystem(
 }
 
 // Implementation function is pure and only depends on it's arguments
-function damageSystemImpl(
+function damageSystemImpl({
     
     // System implementation can have additional arguments or settings
     customArguments: {
@@ -106,19 +108,20 @@ function damageSystemImpl(
     
     // Additional engine parametes
     engineParameters: {
+
         engineTime: number,
+
+        // Components are provided by World layer depending on what components are listed
+        // in system dependency list
+        requestedComponents: { 
+            health: Component[],
+            weapon: Component[] 
+        },
+
+        // Events are provided by World layer depending on what event types system subscribed to
+        relatedEvents: Event[] 
     }
-
-    // Components are provided by World layer depending on what components are listed
-    // in system dependency list
-    requestedComponents: { 
-        health: Component[],
-        weapon: Component[] 
-    },
-
-    // Events are provided by World layer depending on what event types system subscribed to
-    relatedEvents: Event[] 
-) {
+}) {
 
     const attackEvents = relatedEvents.filter(event => event.type === ATTACK_EVENT_TYPE);
 
@@ -126,8 +129,11 @@ function damageSystemImpl(
     ...
 
     return {
-        updatedComponents,
-        updatedAddutionalArguments
+        customArguments: customArguments,
+        changedComponents: {
+            health: copiedAndChangedHealthComponents,
+            weapon: copiedAndChangedWeaponComponents,
+        }
     }
 }
 ```
