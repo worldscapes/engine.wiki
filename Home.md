@@ -6,7 +6,7 @@ Each article describes one of the aspects of engine. It can give just brief into
 
 When describing parts of Engine, article should cover those points:
 1. What the subject is?
-2. What problems does it solve?
+2. What problems does it solve? (Why is it needed in Engine?)
 3. What does it do to achieve this goal?
 
 After covering those questions there might be more deep description of how it works.
