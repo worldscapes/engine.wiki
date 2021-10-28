@@ -80,19 +80,36 @@ function damageSystemImpl({
     }
 }
 ```
+
 If Systems are just simple changes with their conditions, then why to couple them? We can split them into smaller portions that just describe one change at a time. We can designate those changes as rules on how game world progresses.
 
 **Rule** - structure that defines change logic and confitions on which this change should happen.
 
 This way, we could for example enable / disable rules on by one. This can be especially great in making tests. Also, it would help to keep rules more pure functions.
 
-Important problems of this approach:
-* Rules can run using same set of components, it can lead to perfomance drops because of excessive iterations
-* Rules can influence each other, so their order plays large role
-* Game might have many rules, they need to be grouped somehow
+Rule conditions should be defined as data (opposed to functions), so Engine can use it to optimize rule execution.
 
-Iteration problems can be solved if each rule explicitly contains information about components it uses and conditions on where it happens. It will allow engine to optimize rule execution. This information should be stored as data (not function), so engine can use it to anylise.
+As with Systems, Rules can influence each other, so their order plays large role.
 
-Order problem needs to be managed by user himself.
-
-To solve rule number Engine can group rules as RuleSet, which are basically collection of rules that iterate over same component picking, but might use different conditions for them.
+> Rules can lead to performance problems if each rule is handled separately, since they can use same components but iterate over them separately. Also, 
+> if there are too many rules, pipeline can become crowded.
+>
+> To solve this, we can group those rules as RuleSets, which are basically array of rules that handle same data and on it called as small pipeline. It
+> will allow to handle grouped rules in one iteration and organize them semantically.
+>
+> The main issue here is that rules can be interrelated and need each other's results.
+>
+> **Example:** 
+> * Some rule needs to be applied only after collision rule detected collision. 
+> * Characted is killed so it's not needed to calculate physics for it this frame, but physics system runs after health calculation.
+>
+> This can be solved several ways: 
+> * Allow rules to pass events downstream.  
+>   This can lead to problem when two rules need to pass some state to each other, but it should be solved another way around since it's most likely
+>   the design issue. More to it, it's general for any pipeline since it's improssible to determine execution order (which is bad by default).
+>   _But how to persist events if they are not part of game world state?_
+>
+> * Keep needed data inside of Components, so they can be used by other rule conditions.
+>   _But can all cases be solved like this?_ 
+>   It can make connections between rules not so clear. Also, some events cannot be easily related to existing components, so they will need to create 
+>   extra Entities with components that just keep those events as world state. It might complicate game world structure and make it harder to understand >   which rules Components are related to.
