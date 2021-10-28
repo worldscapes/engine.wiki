@@ -10,7 +10,7 @@ For presentation Engine uses Babylon.js. It's abstracted by namespaces that grou
 
 Because Engine needs resources for presentation only, it can simulate world on server-side while resources still load on client. 
 
-_**Events**_ are main sources of game world changes created by player. Also, game can have circular functionalities that run every frame, so world state changes with time. 
+[Events](./Events) are main sources of game world changes created by player. Also, game can have circular functionalities that run every frame, so world state changes with time. 
 
 Engine has _**Game time**_, which is special abstraction used to allow different time manipulations (for example, slowdown or game pause). Game time can differ from real time and is automatically sinchronized between server and client. Game time should be used for all game logic and is provided to Systems by engine.
 
