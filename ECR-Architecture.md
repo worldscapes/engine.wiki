@@ -2,7 +2,7 @@ ECR (Entity-Component-Rule) architecture is pattern that is used for updating wo
 
 **Entity** - just plain structure with ID that can have components applied to it.  
 **Component** - structure that describes some properties (state) of the entity.  
-**System** - object (function) that iterates over components each frame and updates them when needed.  
+**System** - object (function) that iterates over components each tick and updates them when needed.  
 
 Generally, user extends game with this architecture this way:
 * Create / change components to describe game objects in more broad way, add some additional properties to them
