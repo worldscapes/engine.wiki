@@ -81,7 +81,7 @@ contexts at once in single player, to have different data sets for them, or to r
 
 Some functionaly is needed both on server and client, so it's designed such way it can be used in both places.
 
-- Networking - is implemened as abstraction that gives one part to server (NetworkingServer) and another one to client (NetworkingClient)
+- [Networking](./Networking) - is implemened as abstraction that gives one part to server (NetworkingServer) and another one to client (NetworkingClient)
 - Error handling - is implemented as wrapper that can wrap any functions used by Engine and provide customizable Error reporting
 
 # ServerEngine and ClientEngine
