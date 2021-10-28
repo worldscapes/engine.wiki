@@ -2,7 +2,7 @@
 
 Engine consists of client-side and server-side, they are provided as simple classes that run pipeline. They can together run localy on player computer for single player games or remotely for multiplayer. It allows to separate presentation and world logic and make sure it does not mix.
 
-Game world runs server-side. It consists of _**Entities**_, which are game objects that user can build by composing _**Components**_. Entities can be packed as prefabs and loaded later. _**Components**_ are just structures that hold state and tell what Entity is. Engine uses Systems to apply different behaviour to Entities _**Systems**_ are simple functions that are grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
+Game world runs server-side and uses ECR Architecture. It consists of _**Entities**_, which are game objects that user can build by composing _**Components**_. Entities can be packed as prefabs and loaded later. _**Components**_ are just structures that hold state and tell what Entity is. Engine uses Systems to apply different behaviour to Entities _**Systems**_ are simple functions that are grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
 
 After that, Client-side receives world state from server-side and displays it to user. Because client-side might have it's own world view, it runs it's own systems to process world state before it's displayed.
 
