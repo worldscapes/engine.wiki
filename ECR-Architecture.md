@@ -12,6 +12,8 @@ Rules are done with idea in mind that Systems are just set of changes, that we a
 
 If Systems are just simple changes with their conditions, then why to couple them? We can split them into smaller portions that just describe on change at a time. 
 
+**Rule** - structure that defines change and confitions on which this change should happen.
+
 This way, we could for example enable / disable rules on by one. This can be especially great in making tests. Also, it would help to keep rules more pure functions.
 
 Important problems of this approach:
@@ -19,7 +21,7 @@ Important problems of this approach:
 * Rules can influence each other, so their order plays large role
 * Game might have many rules, they need to be grouped somehow
 
-Iteration problems can be solved if each rule explicitly has information about components it uses and conditions on where it happens. It will allow engine to optimize rule execution.
+Iteration problems can be solved if each rule explicitly contains information about components it uses and conditions on where it happens. It will allow engine to optimize rule execution. This information should be stored as data (not function), so engine can use it to anylise.
 
 Order problem needs to be managed by user himself.
 
