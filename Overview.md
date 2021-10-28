@@ -89,8 +89,3 @@ Some functionaly is needed both on server and client, so it's designed such way 
 ServerEngine and ClientEngine are classes that allow to customize and run pipeline.
 
 They needed to organize data flow on server- and client-side and hold some additional engine state.
-
-ServerEngine constructor takes:
-- NetworkServer implementation
-- ErrorHandleWrapper function
-- Array of Systems for pipeline
