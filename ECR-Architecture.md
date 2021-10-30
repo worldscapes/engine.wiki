@@ -129,6 +129,8 @@ As with Systems, Rules can influence each other, so their order plays large role
 >   It can make connections between rules not so clear. Also, some events cannot be easily related to existing components, so they will need to create 
 >   extra Entities with components that just keep those events as world state. It might complicate game world structure and make it harder to understand >   which rules Components are related to.
 
+> Another problem here is that calling each rule separately can create overhead because of function calls
+
 # Memory Usage
 
 It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
