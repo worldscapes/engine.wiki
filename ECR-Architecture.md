@@ -18,7 +18,7 @@ Benefits:
 
 Drawbacks:
 - Components need to be designed carefully, as systems depend on their structure
-- Order of system execution can change overall behaviour and need to be handled by developer
+- Order of system execution can change overall behaviour and need to be handled by engine user
 - In JS you need additional effort to get memory performance profits
 
 # System Example
@@ -134,3 +134,5 @@ As with Systems, Rules can influence each other, so their order plays large role
 It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
 
 To solve this problem, component memory allocation can be delegated to Engine which can do custom linear data allocation using WebAssembly.
+
+Though, to allow immutability, user can create components as regular objects so they are replace to current component state (memory region) after system execution tick.
