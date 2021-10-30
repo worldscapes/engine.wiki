@@ -8,6 +8,19 @@ Generally, user extends game with this architecture this way:
 * Create / change components to describe game objects in more broad way, add some additional properties to them
 * Create / change systems to define additional game world logic
 
+Benefits:
+- Separates logic from state
+- Favors composition
+- Makes state easily serializable
+- Logic is easily testable if systems are pure functions
+- Systems do not explicitly depend on each other, allowing easy logic extention
+- Allows performance boost because of clever memory processing
+
+Drawbacks:
+- Components need to be designed carefully, as systems depend on their structure
+- Order of system execution can change overall behaviour and need to be handled by developer
+- In JS you need additional effort to get memory performance profits
+
 # System Example
 
 ```typescript
