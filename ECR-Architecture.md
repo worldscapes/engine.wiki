@@ -8,7 +8,7 @@ Generally, user extends game with this architecture this way:
 * Create / change components to describe game objects in more broad way, add some additional properties to them
 * Create / change systems to define additional game world logic
 
-### System Example
+# System Example
 
 ```typescript
 // Container function is impure and can 
