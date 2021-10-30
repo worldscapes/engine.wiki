@@ -1,4 +1,4 @@
-ECR (Entity-Component-Rule) architecture is pattern that is used for updating world state. It's based on Entity-Component-System, but instead of Systems it uses Rules to define world changes.
+Entity-Component-System architecture is pattern that is used for organizing world state and it's updates. 
 
 **Entity** - just plain structure with ID that can have components applied to it.  
 **Component** - structure that describes some properties (state) of the entity.  
