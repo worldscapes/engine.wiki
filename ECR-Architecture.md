@@ -113,3 +113,9 @@ As with Systems, Rules can influence each other, so their order plays large role
 >   _But can all cases be solved like this?_ 
 >   It can make connections between rules not so clear. Also, some events cannot be easily related to existing components, so they will need to create 
 >   extra Entities with components that just keep those events as world state. It might complicate game world structure and make it harder to understand >   which rules Components are related to.
+
+# Memory Usage
+
+It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
+
+To solve this problem, component memory allocation can be delegated to Engine which can do custom linear data allocation using WebAssembly.
