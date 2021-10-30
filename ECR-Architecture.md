@@ -83,6 +83,8 @@ function damageSystemImpl({
 
 If Systems are just simple changes with their conditions, then why to couple them? We can split them into smaller portions that just describe one change at a time. We can designate those changes as rules on how game world progresses.
 
+# Rules
+
 **Rule** - structure that defines change logic and confitions on which this change should happen.
 
 This way, we could for example enable / disable rules on by one. This can be especially great in making tests. Also, it would help to keep rules more pure functions.
