@@ -147,8 +147,8 @@ Engine can allow customization of load balancing so user can optimize performanc
 
 For load balancing engine should have enough information.
  
-* Components handled by system
-* Order of system execution
+* Components handled by given system
+* Execution order of all systems
 
 Execution of single system over list of components can be split into several smaller parts that execute in parallel.
 Though, several systems can be paralleled only if they work with different components.
