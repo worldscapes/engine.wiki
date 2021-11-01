@@ -9,7 +9,7 @@ layer.
 * **Minimalistic** - Engine core designed to be simple and easy to use
 * **Performant** - High performance achieved by using Entity-Comoponent-System pattern
 * **Immutable** - Engine maintains Component immutability to avoid state inconsistence bugs and make logic more predictable / testable
-* **Customizable** - Engine allows extension or replacement of it's parts 
+* **Flexible** - Engine allows customization by replacing different parts
 
 # Features
 
