@@ -6,9 +6,10 @@ layer.
 # Engine goals
 
 * Structured - Provide architecture for game development as complete customizable solution, both for online or single player games
-* Minimalistic - Engine core should be simple and easily understandable
+* Minimalistic - Engine core designed to be simple and easy to use
 * Performant - Higher performance achieved by using Entity-Comoponent-System pattern
 * Immutable - Engine maintains Component immutability to avoid state inconsistence bugs and make logic more predictable / testable
+* Customizable - Engine allows extension or replacement of it's main parts 
 
 # Features
 
