@@ -3,11 +3,10 @@
 Worldscapes Engine is data-driven framework for game development. It wraps Babylon.js to use it in presentation 
 layer.
 
-# Goals
+# Engine goals
 
-* Provide architecture for game development as complete customizable solution, both for online or single player games
-* Abstract Babylon.js for presentation layer and provide more organized API over it
-* Extend Babylon.js presentation functionality with custom features that are needed for complete game lifecycle
+* Organized - Provide architecture for game development as complete customizable solution, both for online or single player games
+* Minimalistic - Engine core should be simple and easily understandable
 
 # Features
 
