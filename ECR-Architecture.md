@@ -138,3 +138,17 @@ It's important to note, that JS doesn't allocate memory linearly, so ECS loses i
 To solve this problem, component memory allocation can be delegated to Engine which can do custom linear data allocation using WebAssembly.
 
 Though, to allow immutability, user can create components as regular objects so they are replace to current component state (memory region) after system execution tick.
+
+# Multithreading
+
+It's possible to use Web Workers for multithreading in Javascript. Because Systems are pure functions, they can be easily delegated to another threads.
+
+Engine can allow customization of load balancing so user can optimize performance, but generally user should not be involved into this. 
+
+For load balancing engine should have enough information.
+ 
+* Components handled by system
+* Order of system execution
+
+Execution of single system over list of components can be split into several smaller parts that execute in parallel.
+Though, several systems can be paralleled only if they work with different components.
