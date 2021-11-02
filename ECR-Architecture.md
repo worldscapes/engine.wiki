@@ -131,7 +131,7 @@ As with Systems, Rules can influence each other, so their order plays large role
 
 > Another problem here is that calling each rule separately can create overhead because of function calls
 
-# Memory Usage
+# Memory Optimization
 
 It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
 
