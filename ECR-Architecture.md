@@ -137,7 +137,14 @@ It's important to note, that JS doesn't allocate memory linearly, so ECS loses i
 
 To solve this problem, component memory allocation can be delegated to Engine which can do custom linear data allocation using WebAssembly.
 
-Though, to allow immutability, user can create components as regular objects so they are replace to current component state (memory region) after system execution tick.
+Though, to allow immutability, systems can create updated component instances as regular objects so they replace current component state (memory region) after system execution tick.
+
+It's pretty expensive to pass data from WASM world to JS world, so all calculations on components should be performed on WASM side and data is taken to JS just on final stage before sending to client (on server-side) or presentation (on client side). More to it, only updated state should be passed to JS to get stable performance.
+
+To allow all of that, systems should be written as pure WASM functions and components should be created on WASM side.
+It can be done using AssemblyScript functions and classes.
+
+> **To prove performance gain proof of concept needs to be done.**
 
 # Multithreading
 
