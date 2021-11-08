@@ -150,7 +150,9 @@ It can be done using AssemblyScript functions and classes.
 > AssemblyScript not proved to be much faster. It can be faster then Javascript, but overall on large repeating data calculation JS outperforms AS. 
 > But JS itself is much less stable in performance, it can vary from test to test by 50% sometimes. AS allows to achieve much higher stability in
 > performance and do low level optimizations, but it makes user to care about more details.
-> Also, JS performance can differ several times even with small unobvious code changes
+> Also, JS performance can differ several times even with small unobvious code changes.
+>
+> If used with Multithreading, it's maybe possible to raise performance by parallel System calculations
 
 # Multithreading
 
