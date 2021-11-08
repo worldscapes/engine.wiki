@@ -145,7 +145,8 @@ To allow all of that, systems should be written as pure WASM functions and compo
 It can be done using AssemblyScript functions and classes.
 
 > **To prove performance gain proof of concept needs to be done.**
-> Result:
+>
+> Result:  
 > AssemblyScript not proved to be much faster. It can be faster then Javascript, but overall on large repeating data calculation JS outperforms AS. 
 > But JS itself is much less stable in performance, it can vary from test to test by 50% sometimes. AS allows to achieve much higher stability in
 > performance and do low level optimizations, but it makes user to care about more details.
