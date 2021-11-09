@@ -167,3 +167,30 @@ For load balancing engine should have enough information.
 
 Execution of single system over list of components can be split into several smaller parts that execute in parallel.
 Though, several systems can be paralleled only if they work with different components.
+
+# Intersystem communication
+
+One of main problems is that systems can influence each others behavior. So, for example, when collision of bullet and character happens, damage system should apply damage to it. This process should be coordinated and strictly organized to describe those relations explicitly and allow easy game extention.
+
+Possible ways to organize it:
+1. Intersystem event mechanism
+>  **Pros**:
+>  - It can be described explicitly who generates which events and who handles them
+>  - New events can be added easily
+>
+>  **Cons**:
+>  - Events are not in the world state, so they complicate serialization (We most likely only serialize state in beetween system ticks, so those events should not impact)
+>  - Systems should be pure, so they can only handle events as input and generate them as output, otherwise it can create sideeffects -> break purity 
+> profits
+
+- Additional fields in components describing their state just in current frame
+
+- Additional entity that can be accessed by systems to read events (see Additional entity access)
+
+# Tools
+
+Additional functions can be needed like getEntityComponent(), extractComponentsFromEntityList() and so on. Those functions can be provided as engine tools and should be pure to save purity profits.
+
+# Additional entity access
+
+Sometimes systems need additional entities for calculations (for example, CollisionSystem). It can be known to user before system execution which entity system needs, but for engine it's hard to determine. So, additional step can be introduced that takes system input and world state to prepare what it needs.  
