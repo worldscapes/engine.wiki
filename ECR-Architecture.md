@@ -185,7 +185,7 @@ Possible ways to organize it:
 
 - Additional fields in components describing their state just in current frame
 
-- Additional entity that can be accessed by systems to read events (see Additional entity access)
+- Additional entity that can be accessed by systems to read events (see **Additional entity access**)
 
 # Tools
 
