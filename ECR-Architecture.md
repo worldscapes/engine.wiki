@@ -131,7 +131,7 @@ As with Systems, Rules can influence each other, so their order plays large role
 
 > Another problem here is that calling each rule separately can create overhead because of function calls
 
-# Rule Sets
+# _Thoughts on_ Rule Sets
 
 Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
@@ -142,7 +142,7 @@ There can be Rule Sets of several types:
 1. With same needed components
 2. With shared cache
 
-# Order of execution
+# _Thoughts on_ Order of execution
 
 Order of execution is defined strictly by user, but can be optimized by knowing needed components for rules. Rules that work on different components and do not interrelate can execute simultaneously in different threads, rules that work on same components can be optimized.
 
