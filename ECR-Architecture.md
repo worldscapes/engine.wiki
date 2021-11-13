@@ -104,7 +104,7 @@ This way, we could for example enable / disable rules on by one. This can be esp
 
 Rule conditions should be defined as data (opposed to functions), so Engine can use it to optimize rule execution.
 
-As with Systems, Rules can influence each other, so their order plays large role.
+As with Systems, Rules can influence each other, so their order plays large role. To minimize that, user should think of input data itself when creating Rules and not about where it came from.
 
 > Rules can lead to performance problems if each rule is handled separately, since they can use same components but iterate over them separately. Also, 
 > if there are too many rules, pipeline can become crowded.
