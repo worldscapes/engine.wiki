@@ -94,7 +94,7 @@ function damageSystemImpl({
 }
 ```
 
-If Systems are just simple changes with their conditions, then why to couple them? We can split them into smaller portions that just describe one change at a time. We can designate those changes as rules on how game world progresses.
+If Systems are just simple changes with their conditions, then why to couple those changes? We can split them into smaller portions that just describe one change at a time. We can designate those changes as Rules on how game world progresses.
 
 # Rules
 
