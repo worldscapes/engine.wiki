@@ -11,11 +11,11 @@ When describing parts of Engine, article should cover those points:
 
 After covering those questions there might be more deep description of how it works.
 
-# Why to create custom engine instead of using Unity for example?
+# Why to create custom engine instead of using existing ones?
 
-The main point of creating custom engine is to provide solution fo architecture. Unity is toolset for creating game, it allows game scene organization as game objects, but many questions are not solved (How to serialize game? How to organize network? How to organize game objects to interact with each other?). Though those questions can be solved by implementing custom solutions or using existing ones, it requeres additional awareness from developer and makes developement process harder.
+The main point of creating custom engine is to provide solution fo architecture. Other engines give toolset for main game mechanics, game scene organization as game objects. But many important questions are not solved (How to serialize game? How to organize network? How to organize game objects to interact with each other?). Of course, those questions can be solved inside of them, though, it requeres additional awareness from developer and increases developement process complexity.
 
-But, there are almost unsolvable problems with exisiting engines: 
+But what's important, some problems are almost unsolvable with exisiting engines: 
 1. **They mix data with game logic and it's presentation**. Without clear segregation it complicates project and leads to mess and explicit bugs. If those concept are clearly segregated we can benefit from extra optimization, create space for additional feature integration or easy customization of different parts of engine
 2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation. With organized data flow it's possible to improve
 
