@@ -10,3 +10,23 @@ When describing parts of Engine, article should cover those points:
 3. What does it do to achieve this goal?
 
 After covering those questions there might be more deep description of how it works.
+
+# Why to create custom engine instead of using Unity for example?
+
+The main point of creating custom engine is to provide solution fo architecture. Unity is toolset for creating game, it allows game scene organization as game objects, but many questions are not solved (How to serialize game? How to organize network? How to organize game objects to interact with each other?). Though those questions can be solved by implementing custom solutions or using existing ones, it requeres additional awareness from developer and makes developement process harder.
+
+But, there are almost unsolvable problems with exisiting engines: 
+1. **They mix data with game logic and it's presentation**. Without clear segregation it complicates project and leads to mess and explicit bugs. If those concept are clearly segregated we can benefit from extra optimization, create space for additional feature integration or easy customization of different parts of engine
+2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation. With organized data flow it's possible to improve
+
+Those problems should be considered and solved by engine architecture and not by users who create their products.
+
+# Why to use Javascript instead of other languages?
+
+While Javascript lacks some important features like multithreading, linear arrays (as we know them from other languages), direct memory optimization, it still provides high performance because of real-time optimizations and performance overhead is reduced with time.
+
+Because of that, when using Javascript we sacrifice a bit of performance for sake of other advantages:
+1. Easy crossplatform and browser integration
+2. Users can concentrate on high-level game development without low-level details, so development goes faster
+3. Javascript has good support for functional features which allow user to think in more data-driven manner
+4. HTML, CSs and tons of UI libraries that can be used for presentation allow much cleaner and fast UI developement
