@@ -1,4 +1,6 @@
-Entity-Component-System architecture is pattern that is used for organizing world state and it's updates. 
+Entity component system architecture is pattern that is used for organizing world state and it's updates. 
+
+Game world state is reflected by _**Entities**_, which are game objects (stored as numberic IDs) that group _**Components**_. _**Components**_ are plain structures that hold game state and describe related Entity. _**Components**_ are processed by _**Systems**_, which are pure functions grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
 
 **Entity** - just plain structure with ID that can have components applied to it.  
 **Component** - structure that describes some properties (state) of the entity.  
@@ -7,6 +9,8 @@ Entity-Component-System architecture is pattern that is used for organizing worl
 Generally, user extends game with this architecture this way:
 * Create / change components to describe game objects in more broad way, add some additional properties to them
 * Create / change systems to define additional game world logic
+
+For initialization Entities can be loaded from pre-defined Archetypes.
 
 Benefits:
 - Separates logic from state
