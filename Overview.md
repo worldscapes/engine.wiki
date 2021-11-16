@@ -20,7 +20,7 @@ Engine architecture is divided by layers, they are abstraction levels of engine.
 
 Layers are needed to separate concerns and organize game data flow.
 
-**Engine layers list** going from higher to lower level:
+**Engine layers** going from higher to lower level:
 
 - Server-side
     - Event layer - takes and distributes event inside of engine
