@@ -10,7 +10,7 @@ Engine is a framework that consists two parts: client-side and server-side. They
 
 Main game world simulation runs server-side. Simpler simulation also runs on client-side to allow client-only state and other client-side features (extrapolation for example).
 
-Simulation runs using [ECR Architecture](./ECR-Architecture). It consists of _**Entities**_, which are game objects represented by numberic IDs that group _**Components**_. Entities can be loaded from pre-defined Archetypes. _**Components**_ are plain structures that hold game state and describe related Entity. They are processed by _**Systems**_, which are simple functions grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
+Simulation runs using [ECR Architecture](./ECR-Architecture). It holds game-world state, updates it every simulation tick and outputs updated game-world state down by the pipeline.
 
 After simulation, Engine passes updated world state from server-side to client-side using [Networking](./Networking).
 
