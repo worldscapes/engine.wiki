@@ -20,9 +20,7 @@ layer.
 - Separate state and behaviour
 - Game world persistence from a box
 - Clear separation of different aspects of game
-  - World logic
-    - AI 
-    - Physics
+  - Game world simulations
   - Network
   - Graphics 
     - Animation
@@ -35,5 +33,5 @@ layer.
   - Input
 - Event-based user interactions
 - Composable game entities
-- Independent testing of game entities
+- Independent testing of game systems
 - Lazy loading of game resources
