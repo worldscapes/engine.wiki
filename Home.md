@@ -13,13 +13,13 @@ After covering those questions there might be more deep description of how it wo
 
 # Why to create custom engine instead of using existing ones?
 
-The main point of creating custom engine is to provide solution fo architecture. Other engines give toolset for main game mechanics, game scene organization as game objects. But many important questions are not solved (How to serialize game? How to organize network? How to organize game objects to interact with each other?). Of course, those questions can be solved inside of them, though, it requeres additional awareness from developer and increases developement process complexity.
+The main point of creating custom engine is to provide solution fo architecture. Other engines give toolset for basic game features, scene representation as game objects. But many important questions are not solved. How to serialize game state? How to organize network communication? How to organize game objects that interact with each other? Of course, those questions can be solved in those engines, but it requeres additional awareness from developer and increases developement complexity.
 
-But what's important, some problems are almost unsolvable with exisiting engines: 
-1. **They mix data with game logic and it's presentation**. Without clear segregation it complicates project and leads to mess and explicit bugs. If those concept are clearly segregated we can benefit from extra optimization, create space for additional feature integration or easy customization of different parts of engine
-2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation. With organized data flow it's possible to improve
+But what's important, some general architectural problems are almost unsolvable with exisiting engines: 
+1. **They mix data with game world logic and presentation logic altogether**. Without clear separation it complicates project and leads to mess and more bugs. When those concepts are clearly separated we can benefit from extra optimization, create space for additional features and customization of different parts of engine.
+2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation that is hard to fix.
 
-Those problems should be considered and solved by engine architecture and not by users who create their products.
+Those problems should be addressed by engine architecture and not by users who create their own products.
 
 # Why to use Javascript instead of other languages?
 
