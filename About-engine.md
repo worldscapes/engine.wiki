@@ -9,7 +9,7 @@ layer.
 * **Minimalistic** - Engine core designed to be simple and easy to use
 * **Immutable** - Engine maintains Component immutability to avoid state inconsistence bugs and make logic more predictable / testable
 * **Flexible** - Engine allows customization by replacing different parts
-* **Performant** - Better performance is achieved by using ECS pattern
+* **Performant** - Performance improvment related to regular OOP design is achieved by using ECS pattern
 
 # Features
 
