@@ -29,5 +29,5 @@ Because of that, when using Javascript we sacrifice a bit of performance for sak
 1. Easy crossplatform and browser integration
 2. Users can concentrate on high-level game development without low-level details, so development goes faster
 3. Javascript has good support for functional features which allow user to think in more data-driven manner
-4. HTML, CSS and tons of UI libraries that can be used for presentation layer allow much cleaner and fast UI developement
+4. HTML, CSS and tons of UI libraries to be used which allow much cleaner and fast UI developement
 5. It makes easier to create additional tools for engine
