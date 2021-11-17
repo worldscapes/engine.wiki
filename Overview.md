@@ -48,7 +48,7 @@ Data flow is maintained by pipeline. Pipeline is split by layers, each layer tar
 
 Layers are not also of each other, they are organized and interconnected by engine itself. Basically, layers take input and produce output by chain each tick. It's needed to improve engine extensibility and make it easier to think about layers.
 
-Aso, different pipeline layers are not required to have same tickrate, they just give latest processing result to be used in subsequent layers. This data can be updated anytime in future. 
+Aso, different pipeline parts are not required to have same tickrate, they just give latest processing result to be used in subsequent parts. This data can be updated anytime in future. 
 
 Since engine runs layers, it can monitor performance and manage tickrate depending on performance.
 
