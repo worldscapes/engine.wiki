@@ -11,12 +11,12 @@ Events can be generated in layers:
 - Networking layer (player connected, player disconnected, new message recieved)
 
 - Preprocessing (Client World Simulation) layer
-- Presentation layer 
-  - Input Mapping layer (move forward, move backward)
+- Input Mapping layer (move forward, move backward)
 
 Events cannot be generated:
 - Time layer (none)
 - Framing layer (none)
+- Presentation layer (none)
 
 Events can be consumed in different layers: 
 * World layer (Physics, player actions)
