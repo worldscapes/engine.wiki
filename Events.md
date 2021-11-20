@@ -7,16 +7,17 @@ Engine transforms input coming from Presentation layer into events, _World layer
 Events can be generated in:
 
 * World simulation layer (collision, player died event)
+* Framing layer (disconnect player command because of suspicious player activity)
 * Networking layer (player connected, player disconnected, new message recieved)
 
 * Preprocessing (Client World Simulation) layer
 * Input Mapping layer (move forward, move backward)
 
 Events cannot be generated in:
-* Framing layer (none)
 * Display layer (none)
 
 Events can be consumed in different layers: 
+* Networking layer (disconnect player command)
 * World simulation layer (Physics, player actions)
 * Presentational layer (e.g., camera movement, animation or model change based on input)
 
