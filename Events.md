@@ -12,7 +12,7 @@ Events can be generated in layers:
 
 - Preprocessing (Client World Simulation) layer
 - Presentation layer 
-- Input Mapping layer (move forward, move backward)
+  - Input Mapping layer (move forward, move backward)
 
 Events cannot be generated:
 - Time layer (none)
