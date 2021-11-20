@@ -4,23 +4,20 @@ Events are needed to provide general way to update game state. Also, they makes 
 
 Engine transforms input coming from Presentation layer into events, _World layer can dispatch data that is transformed into events as well_.
 
-Events can be generated in layers:
+Events can be generated in:
 
-- World simulation layer (colisions)
-- ECS layer (Collision event, player died event)
-- Networking layer (player connected, player disconnected, new message recieved)
+* World simulation layer (collision, player died event)
+* Networking layer (player connected, player disconnected, new message recieved)
 
-- Preprocessing (Client World Simulation) layer
-- Input Mapping layer (move forward, move backward)
+* Preprocessing (Client World Simulation) layer
+* Input Mapping layer (move forward, move backward)
 
-Events cannot be generated:
-- Time layer (none)
-- Framing layer (none)
-- Presentation layer (none)
+Events cannot be generated in:
+* Framing layer (none)
+* Display layer (none)
 
 Events can be consumed in different layers: 
-* World layer (Physics, player actions)
-* Time layer (Time flow updates)
+* World simulation layer (Physics, player actions)
 * Presentational layer (e.g., camera movement, animation or model change based on input)
 
 Sometimes they can be only related to client-side or server-side. _Because of that, events might need to be targeted by who emitter._
