@@ -20,6 +20,8 @@ Events can be consumed in different layers:
 
 Sometimes they can be only related to client-side or server-side. Because of that, **events require target when created by emmiter**.
 
+Since events can be needed anywhere, each layer should take them as arguments and then return emmited events. Then engine propagates them.
+
 ## Event description:
 
 Some event characteristics will be described here to allow better understanding of design principles.
