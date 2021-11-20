@@ -8,7 +8,7 @@ Events can be generated in:
 
 * World simulation layer (collision, player died event)
 * Framing layer (disconnect player command because of suspicious player activity)
-* Networking layer (player connected, player disconnected, new message recieved)
+* Networking layer (player connected, player disconnected, new message recieved) both on Server and Client
 * Preprocessing (Client World Simulation) layer
 * Display layer (disconnect because of critical error)
 * Input Mapping layer (move forward, move backward)
