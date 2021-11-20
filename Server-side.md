@@ -63,8 +63,19 @@ const engine = new ServerEngine({
 });
 ```
 
-# Framing 
+# Framing layer
 
-Since in multiplayer users can see different parts of the world as well as have their own view of it, we need to frame (filter) world state before passing it to client. This is where framing logic comes into play.
+Framing layer serves several purposes: 
+- Server data security
+- Network load decrease
+- Giving different players different world view
 
-It passes world state with client-related information to framing logic, so it can remove all private, restricted or excessive information before it goes to client-side.
+Since in multiplayer users can see different parts of the world as well as have their own view of it, we need to frame (filter, transform) data we pass between client and server. 
+
+Framing layer processes world state before passing it to client. Engine passes world state with client-related information to framing layer, so it can remove all data that is private for server, user restricted or excessive (not needed on client) before world state goes to client-side.
+
+Also, framing layer takes events that come from client and filters them before they go to world simulation layer.
+
+> Potentialy, this layer can be also implemented using ECS pipeline. The only difference is that world state is passed here with additional player entity > that contains information about current client.  
+> This 
+e
