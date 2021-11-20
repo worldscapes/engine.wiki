@@ -4,6 +4,8 @@ It's not aware of data it transfers or any other layers, Engine uses networking 
 
 Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games.
 
+Networking layer should ensure packet-loss and connection-loss security.
+
 Each implementation of networking layer should consist of two parts: 
 * **NetworkingServerAdapter**
 * **NetworkingClientAdapter**
