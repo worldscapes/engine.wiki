@@ -76,5 +76,7 @@ Framing layer processes world state before passing it to client. Engine passes w
 
 Also, framing layer takes events that come from client and filters them before they go to world simulation layer.
 
-> Potentialy, this layer can be also implemented using ECS pipeline. The only difference is that world state is passed here with additional player entity > that contains information about current client.  
-> This pipeline will be run for every client, so it should be pretty fast to not overload server. Also, it just filters data, so it should return new version of state that will be returned to user
+> Potentialy, this layer can be also implemented using ECS pipeline. The only difference is that world state is passed here with additional player entity 
+> that contains information about current client.  
+> This pipeline will be run for every client, so it should be pretty fast to not overload server. Also, it just filters data, so it should return new 
+> version of state that will be returned to user
