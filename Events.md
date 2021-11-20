@@ -18,7 +18,7 @@ Events can be consumed in different layers:
 * World simulation layer (Physics, player actions)
 * Presentational layer (e.g., camera movement, animation or model change based on input)
 
-Sometimes they can be only related to client-side or server-side. _Because of that, events might need to be targeted by who emitter._
+Sometimes they can be only related to client-side or server-side. _Because of that, events might require target when created by emmiter._
 
 > Events might need to be processed by all layers, so they need to be approached in some general way.
 
