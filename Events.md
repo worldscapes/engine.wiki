@@ -18,9 +18,9 @@ Events can be consumed in different layers:
 * World simulation layer (Physics, player actions)
 * Presentational layer (e.g., camera movement, animation or model change based on input)
 
-Sometimes they can be only related to client-side or server-side. Because of that, **events require target when created by emmiter**.
+Sometimes they can be only related to client-side or server-side. Because of that, **events require target as field**.
 
-Since events can be needed anywhere, each layer should take them as arguments and then return emmited events. Then engine propagates them.
+Since events can be needed anywhere, each layer should take them as arguments and then return emmited events. Then engine propagates them to all targeted layers.
 
 ## Event description:
 
