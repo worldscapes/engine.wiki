@@ -28,7 +28,7 @@ Engine needs resources (assets) for presentation only, and this allows world sim
 
 Important feature of engine is unidirectional data flow. It makes developer focused more on data processing instead of internal organization, allows to avoid unneeded dependencies and simplify engie struture.
 
-Data flow is organized as pipeline. Pipeline is split by layers, each layer targets different concerns. Engine can do additional processing in between layers and this processing cannot be customized (adding new layers requires engine code update), but layers can be customized by engine user.
+Data flow is organized as pipeline. Pipeline is split by layers, each layer targets different concerns.
 
 - Server-side
     - World Simulation layer - keeps and updates world state
@@ -44,7 +44,7 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
   
 - Client-side
     - Merge layer - gets server world state and merges it with client world state (by default client state is replaced by server state)
-        - **Takes**: server world state, client world state_
+        - **Takes**: server world state, client world state
         - **Returns**: updated client world state
     - Preprocessing (Client World Simulation) layer - keeps client entities, updates client world state
         - **Takes**: events, current clent world state
@@ -59,6 +59,8 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
 
 
 Layers are not also of each other, they are organized and interconnected by engine itself. Basically, layers take input and produce output by chain each tick. It's needed to improve engine extensibility and make it easier to think about layers.
+
+Engine can do additional processing in between layers and this processing cannot be customized (adding new layers requires engine code update), but layers can be customized by engine user.
 
 Aso, different pipeline parts are not required to have same tickrate, they just give latest processing result to be used in subsequent parts. This data can be updated anytime in future. 
 
