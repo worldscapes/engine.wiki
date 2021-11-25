@@ -28,7 +28,7 @@ Engine needs resources (assets) for presentation only, and this allows world sim
 
 Important feature of engine is unidirectional data flow. It makes developer focused more on data processing instead of internal organization, allows to avoid unneeded dependencies and simplify engie struture.
 
-Data flow is maintained by pipeline. Pipeline is split by layers, each layer targets different concerns.
+Data flow is organized as pipeline. Pipeline is split by layers, each layer targets different concerns. Engine can do additional processing in between layers and this processing cannot be customized (adding new layers requires engine code update), but layers can be customized by engine user.
 
 - Server-side
     - World Simulation layer - keeps and updates world state
