@@ -32,11 +32,11 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
 
 - Server-side
     - World Simulation layer - keeps and updates world state
-        - Takes: events, world state
-        - Returns: new events, updated world state
+        - **Takes**: events, world state
+        - **Returns**: new events, updated world state
     - Framing layer - filters world state and server-side events before passing it to player
-        - Takes: events, world state, user info
-        - Returns: new events, framed world state
+        - **Takes**: events, world state, user info
+        - **Returns**: new events, framed world state
       
 - Networking layer
     - Networking server layer - handles client connection, sends world state and events to client
@@ -44,18 +44,18 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
   
 - Client-side
     - Merge layer - gets server world state and merges it with client world state (by default client state is replaced by server state)
-        - Takes: server world state, client world state
-        - Returns: updated client world state
+        - **Takes**: server world state, client world state_
+        - **Returns**: updated client world state
     - Preprocessing (Client World Simulation) layer - keeps client entities, updates client world state
-        - Takes: events, current clent world state
-        - Returns: new events, updated client world state
+        - **Takes**: events, current clent world state
+        - **Returns**: new events, updated client world state
     - Presentation layer 
         - Display layer - displays world state to player and receives input
-            - Takes: current client world state
-            - Returns: user input events
+            - **Takes**: current client world state
+            - **Returns**: user input events
         - Input Mapping Layer - collects input from user and maps it to actual events using current world state
-            - Takes: user input events
-            - Returns: new events
+            - **Takes**: user input events
+            - **Returns**: new events
 
 
 Layers are not also of each other, they are organized and interconnected by engine itself. Basically, layers take input and produce output by chain each tick. It's needed to improve engine extensibility and make it easier to think about layers.
