@@ -31,15 +31,20 @@ Important feature of engine is unidirectional data flow. It makes developer focu
 Data flow is maintained by pipeline. Pipeline is split by layers, each layer targets different concerns.
 
 - Server-side
-    - World Simulation layer
-        - Time layer - handles internal game time
-        - ECS layer - keeps and updates world state
+    - World Simulation layer - keeps and updates world state
+        - Takes: events, world state
+        - Returns: new events, updated world state
     - Framing layer - filters world state before passing it to player
+        - Takes: events, world state, user info
+        - Returns: new events, framed world state
       
-- Networking
+- Networking layer
+    - Networking server layer - handles client connection, sends world state and events to client
+    - Networking client layer - requests connection to server, sends user-action events to server 
   
 - Client-side
     - Preprocessing (Client World Simulation) layer - keeps client entities, updates world state received from server
+        
     - Presentation layer 
         - Display layer - displays world state to player and receives input
         - Input Mapping Layer - collects input from user and maps it to actual events using current world state
