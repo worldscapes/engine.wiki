@@ -35,4 +35,4 @@ layer.
 - Event-based user input processing
 - Composable game entities
 - Simple independent testing of game simulation logic
-- Lazy loading of game resources
+- Lazy loading of presentational game resources
