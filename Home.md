@@ -13,14 +13,15 @@ After covering those questions there might be more deep description of how it wo
 
 # Why to create custom engine instead of using existing ones?
 
-The main point of creating custom engine is to provide solution fo architecture. Other engines give toolset for basic game features, scene representation as game objects. But many important questions are not solved. How to serialize game state? How to organize network communication? How to organize game objects that interact with each other? Of course, those questions can be solved in those engines, but it requeres additional awareness from developer and increases developement complexity.
+The main point of creating custom engine is to provide solution for architecture. Other engines give toolset for basic game features, scene representation as game objects. But many important questions are not solved. How to serialize game state? How to organize network communication? How to organize game objects that interact with each other? Of course, those questions can be solved in those engines, but it requeres additional awareness from developer and increases developement complexity.
 
 But what's important, some general architectural problems are almost unsolvable with exisiting engines: 
 1. **They mix data with game world logic and presentation logic altogether**. Without clear separation it complicates project and leads to mess and more bugs. When those concepts are clearly separated we can benefit from extra optimization, create space for additional features and customization of different parts of engine.
 2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation that is hard to fix.
-3. **Custom engine is needed for specific project**, so it's easier to do in engine with strictly aligned features
 
 Those problems should be addressed by engine architecture and not by users who create their own products.
+
+Also, **engine is needed for specific project**. Because of that, it would be easier to develop project in engine with strictly aligned features.
 
 # Why to use Javascript instead of other languages?
 
