@@ -1,16 +1,16 @@
 # Concept
 
-Engine is a framework that consists two parts: client-side and server-side. They are provided as objects (_functions?_) that run pipeline. 
+Engine is a framework that consists from two parts: client-side and server-side. They are provided as objects (Engine API + global state for this engine instance) that run pipeline. 
 
 > There are two ways to run those parts: 
 > 1. Singleplayer: Both parts can together run localy on player computer
-> 2. Multiplayer: One or more client-sides connect to mutual server-side
+> 2. Multiplayer: One or more client-sides connect to mutual server-side which is either on one of clients (Host) or on remote server
 
-> It allows to separate presentation and world logic > and make sure it does not mix.
+> It allows to separate presentation and world simulation logic and make sure they do not mix.
 
-Main game world simulation runs server-side. Simpler simulation also runs on client-side to allow client-only state and other client-side features (extrapolation for example).
+Main game world simulation runs server-side. Much simpler simulation can also run on client-side to allow client-only state and other client-side features (extrapolation for example).
 
-Simulation runs using [ECR Architecture](./ECR-Architecture). It holds game-world state, updates it every simulation tick and outputs updated game-world state down by the pipeline.
+Simulation runs using [ECR Architecture](./ECR-Architecture). It holds game-world state, updates it every simulation tick and outputs updated game-world state down the pipeline.
 
 After simulation, Engine passes updated world state from server-side to client-side using [Networking](./Networking).
 
