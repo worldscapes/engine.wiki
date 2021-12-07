@@ -1,4 +1,4 @@
-Entity component rule architecture is pattern that is used for organizing world state and it's updates. 
+Entity-Component-Rule architecture is pattern that is used for organizing world state and it's updates. 
 
 Game world state is reflected by _**Entities**_, which are game objects (stored as numberic IDs) that group _**Components**_. _**Components**_ are plain structures that hold game state and describe related Entity. _**Components**_ are processed by _**Systems**_, which are pure functions grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
 
