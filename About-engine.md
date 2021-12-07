@@ -21,17 +21,18 @@ layer.
 - Game world persistence from a box
 - Clear separation of different aspects of game
   - Game world simulations
-  - Network
-  - Graphics 
-    - Animation
-    - Modeling
-    - Rendering
-    - Texturing
-    - Effects
-  - GIU
-  - Sound
-  - Input
-- Event-based user interactions
+  - Networking
+  - Presentation
+    - Graphics 
+      - Animation
+      - Modeling
+      - Rendering
+      - Texturing
+      - Effects
+    - GIU
+    - Sound
+    - Input
+- Event-based user input processing
 - Composable game entities
-- Independent testing of game systems
+- Simple independent testing of game simulation logic
 - Lazy loading of game resources
