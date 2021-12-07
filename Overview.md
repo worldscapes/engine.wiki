@@ -8,9 +8,7 @@ Engine is a framework that consists from two parts: client-side and server-side.
 
 > It allows to separate presentation and world simulation logic and make sure they do not mix.
 
-Main game world simulation runs server-side. Much simpler simulation can also run on client-side to allow client-only state and other client-side features (extrapolation for example).
-
-Simulation runs using [ECR Architecture](./ECR-Architecture). It holds game-world state, updates it every simulation tick and outputs updated game-world state down the pipeline.
+Main game world simulation runs server-side. Simulation uses [ECR Architecture](./ECR-Architecture). It holds game-world state, updates it every simulation tick and outputs updated game-world state down the pipeline.
 
 After simulation, Engine passes updated world state from server-side to client-side using [Networking](./Networking).
 
