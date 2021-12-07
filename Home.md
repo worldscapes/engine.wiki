@@ -21,7 +21,7 @@ But what's important, some general architectural problems are almost unsolvable 
 
 Those problems should be addressed by engine architecture and not by users who create their own products.
 
-Also, **engine is needed for specific project**. Because of that, it would be easier to develop project in engine with strictly aligned features if designed carefully.
+Also, **engine is needed for specific project**. Because of that, it would be easier to develop project in engine with strictly aligned features _**if designed carefully**_.
 
 # Why to use Javascript instead of other languages?
 
