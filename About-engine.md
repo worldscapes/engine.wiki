@@ -7,7 +7,6 @@ layer.
 
 * **Structured** - Provide architecture for game development as complete customizable solution, both for online or single player games
 * **Minimalistic** - Engine core designed to be simple and easy to use
-* **Immutable** - Engine maintains Component immutability to avoid state inconsistence bugs and make logic more predictable / testable
 * **Flexible** - Engine allows customization by replacing different parts
 * **Distributed** - Easy multiplayer configuration from the box
 
