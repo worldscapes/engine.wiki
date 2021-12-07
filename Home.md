@@ -18,6 +18,7 @@ The main point of creating custom engine is to provide solution fo architecture.
 But what's important, some general architectural problems are almost unsolvable with exisiting engines: 
 1. **They mix data with game world logic and presentation logic altogether**. Without clear separation it complicates project and leads to mess and more bugs. When those concepts are clearly separated we can benefit from extra optimization, create space for additional features and customization of different parts of engine.
 2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation that is hard to fix.
+3. **Custom engine is needed for specific project**, so it's easier to do in engine with strictly aligned features
 
 Those problems should be addressed by engine architecture and not by users who create their own products.
 
