@@ -104,7 +104,9 @@ If Systems are just simple changes with their conditions, then why to couple tho
 
 **Rule** - structure that defines change logic and confitions on which this change should happen.
 
-This way, we could for example enable / disable rules on by one. This can be especially great in making tests. Also, it would help to keep rules more pure functions.
+This way, we could for example enable / disable rules on by one. This can be especially great in making tests. Also, it would help to keep rules as more pure functions.
+
+Important thing that rules should depend on query protocol and not on exact querying implementation. This will allow engine to use different state implementations, therefore allow fast prototyping with space for optimization in future.
 
 Rule conditions should be defined as data (opposed to functions), so Engine can use it to optimize rule execution.
 
