@@ -20,7 +20,8 @@ Benefits:
 - Makes state easily serializable
 - Logic is easily testable when rules are pure functions
 - Systems do not explicitly depend on each other, allowing easy logic extention
-- Allows performance boost because of clever memory processing
+- Allows performance boost  in future because rules can be processed in parallel
+
 
 Drawbacks:
 - Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
