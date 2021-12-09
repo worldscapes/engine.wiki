@@ -2,7 +2,7 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 
 Game world state is reflected by _**Entities**_, which are game objects (stored as numberic IDs) that group _**Components**_. _**Components**_ are plain structures that hold game state and describe related Entity. _**Components**_ are processed by _**Systems**_, which are pure functions grouped in pipeline and called by Engine every world tick. They take list of Components and update them according to some rules.
 
-**Entity** - numeric ID that groupds components related to it.  
+**Entity** - numeric ID that groups components related to it.  
 **Component** - plain structure that describes properties (state) of the entity.  
 **System** - function that iterates over components each tick and updates them according to some internal rules.  
 
