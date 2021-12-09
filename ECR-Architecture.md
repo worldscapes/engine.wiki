@@ -6,7 +6,7 @@ Game world state is reflected by _**Entities**_, which are game objects (stored 
 
 **Component** - plain structure that describes properties (state) of the entity.
 
-**Rule** - function that iterates over components each tick and updates them according to some internal rules.
+**System** - logic that iterates over components each tick and updates them according to some internal rules.
 
 Generally, user extends game with this architecture this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
