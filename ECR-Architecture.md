@@ -18,7 +18,7 @@ Benefits:
 - Separates logic from state
 - Favors composition
 - Makes state easily serializable
-- Logic is easily testable if systems are pure functions
+- Logic is easily testable when rules are pure functions
 - Systems do not explicitly depend on each other, allowing easy logic extention
 - Allows performance boost because of clever memory processing
 
