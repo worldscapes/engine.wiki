@@ -7,7 +7,7 @@ Game world state is reflected by _**Entities**_, which are game objects (stored 
 **System** - function that iterates over components each tick and updates them according to some internal rules.  
 
 Generally, user extends game with this architecture this way:
-* Create / change components to describe game objects in more broad way, add some additional properties to them
+* Create / change components to describe game objects in more wide way, add some additional properties to them
 * Create / change systems to define additional game world logic
 
 For initialization Entities can be loaded from pre-defined Archetypes.
