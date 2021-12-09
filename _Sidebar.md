@@ -11,6 +11,7 @@
     * [Entity](./Entity)
     * [Component](./Component)
     * [Rule](./Rule)
+    * [Archetypes](./Archetypes)
   * [Time](./Time)
 * Implementation
 * [Example Game Entities](./Example-Game-Entities)
