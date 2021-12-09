@@ -37,7 +37,7 @@ This way, we could for example enable / disable rules on by one. This can be esp
 
 Important thing that rules should depend on query protocol and not on exact querying implementation. This will allow engine to use different state implementations, therefore allow fast prototyping with space for optimization in future.
 
-Rule conditions should be defined as data (opposed to functions), so Engine can use it to optimize rule execution.
+Rule conditions should be defined separately from change logic, so Engine can use it to optimize rule execution. Data can be structured accordingly right after the change so check performed once per change and not every tick. 
 
 As with Systems, Rules can influence each other, so their order plays large role. To minimize that, user should think of input data itself when creating Rules and not about where it came from.
 
