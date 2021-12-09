@@ -137,10 +137,6 @@ Possible ways to organize it:
 
 - Additional entity that can be accessed by systems to read events (see **Additional entity access**)
 
-# Tools
-
-Additional functions can be needed like getEntityComponent(), extractComponentsFromEntityList() and so on. Those functions can be provided as engine tools and should be pure to save purity profits.
-
 # Additional entity access
 
 Sometimes systems need additional entities for calculations (for example, CollisionSystem). It can be known to user before system execution which entity system needs, but for engine it's hard to determine. So, additional step can be introduced that takes system input and world state to prepare what it needs.  
