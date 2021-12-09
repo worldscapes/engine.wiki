@@ -9,6 +9,7 @@
   * [Client side](./Client-side)
   * [ECR Architecture](./ECR-Architecture)
     * [Entity](./Entity)
+    * [Component](./Component)
   * [Time](./Time)
 * Implementation
 * [Example Game Entities](./Example-Game-Entities)
