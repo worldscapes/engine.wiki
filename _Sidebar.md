@@ -10,8 +10,9 @@
   * [ECR Architecture](./ECR-Architecture)
     * [Entity](./Entity)
     * [Component](./Component)
-    * [Rule](./Rule)
     * [Archetypes](./Archetypes)
+    * [Rule](./Rule)
+    * [Queries](./Queries)
   * [Time](./Time)
 * Implementation
 * [Example Game Entities](./Example-Game-Entities)
