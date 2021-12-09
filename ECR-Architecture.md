@@ -21,7 +21,7 @@ Benefits:
 - Allows performance boost because of clever memory processing
 
 Drawbacks:
-- Components need to be designed carefully, as systems depend on their structure
+- Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
 - Order of system execution can change overall behaviour and need to be handled by engine user
 - In JS you need additional effort to get memory performance profits
 
