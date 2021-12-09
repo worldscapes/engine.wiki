@@ -1,22 +1,21 @@
-Client side consists of two parts - **Preprocessing** and **Presentaion**.
+# Merge layer
+
+Merge layer simply takes update from server and updates client world state using it.
 
 # Preprocessing
 
-Preprocessing logic locates on client-side and is working with state before it goes to display. It takes framed world state, might process it and also add exclusive client-size entities to it.
+Preprocessing logic is working with client world state before it goes to display layer. It run ECR simulation as on server, but does different things with it (movement interpolation, managing client-exclusive entites)
 
-Also, some entities exist only client-side (for example, main menu). So, their logic stays in preprocessing layer.
-
-_Preprocessing layer as World layer implements ECS to work with state. Because of that, ECS should be implemented abstractly no matter in which layer it works._
-
-## Domains
-
-- Audio
-- Cameras
-- User Interface
-- Resource management
-- Customizable inputs
-
+Also, some entities exist only client-side (for example, camera). So, their logic stays in preprocessing layer.
 
 # Presentation
 
 Presentation logic is client-side logic that take resulting world state from preprocessing layer and presents it to user.
+
+## Clent presentation feature domains
+
+- Audio
+- Cameras
+- User interface
+- Resource management
+- User input
