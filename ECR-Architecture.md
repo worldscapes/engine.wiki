@@ -12,7 +12,7 @@ Generally, user extends game with this architecture this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
 * Create / change systems to define additional game world logic
 
-For initialization Entities can be loaded from pre-defined Archetypes.
+Entities can be initialized as pre-defined Archetypes or created by combining Components.
 
 Benefits:
 - Separates logic from state
