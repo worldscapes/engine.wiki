@@ -25,79 +25,6 @@ Drawbacks:
 - Order of system execution can change overall behaviour and need to be handled by engine user
 - In JS you need additional effort to get memory performance profits
 
-# System Example
-
-```typescript
-// Container function is impure and can 
-function bulidDamageSystem(
-
-    // Additional system configuration can be passed to build function
-    additionalConfig: { enableLogging?: boolean }
-
-) {
-
-    // Creating local cache
-    let cache = {};
-
-    // Create systemImplementationFunction that will be used by WorldLayer
-    return (requestedCompoents, relatedEvents) => {
-        const result = damageSystemImpl({
-            customArguments: { cache }, 
-            engineParameters: {
-                requestedCompoents
-            }, 
-            relatedEvents
-        });
-        
-        // Updating cache if changed
-        if (updatedAdditionalArguments?.cache) {
-            cache = updatedAdditionalArguments.cache;
-        }
-
-        return result.updatedComponents;
-    }
-}
-
-// Implementation function is pure and only depends on it's arguments
-function damageSystemImpl({
-    
-    // System can have custom arguments or settings
-    customArguments: {
-        cache: any
-    }
-    
-    // Engine-passed parametes
-    engineParameters: {
-
-        engineTime: number,
-
-        // Components are provided by World layer depending on what components are listed
-        // in system dependency list
-        requestedComponents: { 
-            health: Component[],
-            weapon: Component[] 
-        },
-
-        // Events are provided by World layer depending on what event types system subscribed to
-        relatedEvents: Event[] 
-    }
-}) {
-
-    const attackEvents = relatedEvents.filter(event => event.type === ATTACK_EVENT_TYPE);
-
-    // Handle all attack events
-    ...
-
-    return {
-        customArguments: customArguments,
-        changedComponents: {
-            health: copiedAndChangedHealthComponents,
-            weapon: copiedAndChangedWeaponComponents,
-        }
-    }
-}
-```
-
 If Systems are just simple changes with their conditions, then why to couple those changes? We can split them into smaller portions that just describe one change at a time. We can designate those changes as Rules on how game world progresses.
 
 # Rules
@@ -217,3 +144,76 @@ Additional functions can be needed like getEntityComponent(), extractComponentsF
 # Additional entity access
 
 Sometimes systems need additional entities for calculations (for example, CollisionSystem). It can be known to user before system execution which entity system needs, but for engine it's hard to determine. So, additional step can be introduced that takes system input and world state to prepare what it needs.  
+
+# System Example
+
+```typescript
+// Container function is impure and can 
+function bulidDamageSystem(
+
+    // Additional system configuration can be passed to build function
+    additionalConfig: { enableLogging?: boolean }
+
+) {
+
+    // Creating local cache
+    let cache = {};
+
+    // Create systemImplementationFunction that will be used by WorldLayer
+    return (requestedCompoents, relatedEvents) => {
+        const result = damageSystemImpl({
+            customArguments: { cache }, 
+            engineParameters: {
+                requestedCompoents
+            }, 
+            relatedEvents
+        });
+        
+        // Updating cache if changed
+        if (updatedAdditionalArguments?.cache) {
+            cache = updatedAdditionalArguments.cache;
+        }
+
+        return result.updatedComponents;
+    }
+}
+
+// Implementation function is pure and only depends on it's arguments
+function damageSystemImpl({
+    
+    // System can have custom arguments or settings
+    customArguments: {
+        cache: any
+    }
+    
+    // Engine-passed parametes
+    engineParameters: {
+
+        engineTime: number,
+
+        // Components are provided by World layer depending on what components are listed
+        // in system dependency list
+        requestedComponents: { 
+            health: Component[],
+            weapon: Component[] 
+        },
+
+        // Events are provided by World layer depending on what event types system subscribed to
+        relatedEvents: Event[] 
+    }
+}) {
+
+    const attackEvents = relatedEvents.filter(event => event.type === ATTACK_EVENT_TYPE);
+
+    // Handle all attack events
+    ...
+
+    return {
+        customArguments: customArguments,
+        changedComponents: {
+            health: copiedAndChangedHealthComponents,
+            weapon: copiedAndChangedWeaponComponents,
+        }
+    }
+}
+```
