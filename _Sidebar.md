@@ -8,13 +8,14 @@
   * [Server side](./Server-side)
   * [Client side](./Client-side)
   * [ECR Architecture](./ECR-Architecture)
+  * [Time](./Time)
+* Implementation
+  * ECR Implementation
     * [Entity](./Entity)
     * [Component](./Component)
     * [Archetypes](./Archetypes)
     * [Rule](./Rule)
     * [Queries](./Queries)
-  * [Time](./Time)
-* Implementation
 * [Example Game Entities](./Example-Game-Entities)
 
 
