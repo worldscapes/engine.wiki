@@ -80,7 +80,8 @@ There can be Rule Sets of several types:
 # _Thoughts on_ Order of execution
 
 Order of execution is defined strictly by user, but can be optimized with multithreading if Engine knows components needed for rules.
-Important question here is *Should rules change state right after execution or only after entire tick?*
+
+*Important question here is: Should rules change state right after execution or only after entire tick?*
 
 ## External parallelisation
 
