@@ -1,4 +1,4 @@
-# World layer
+# World simulation layer
 
 World layer contains game world state as single data structure. Its responsibility is to process and update it
 according to events that come from Event layer. 
@@ -6,8 +6,6 @@ according to events that come from Event layer.
 After World layer processed all events, world state snapshot goes to Clent side.
 
 Except event processing, World state changes can be driven by recurring tasks that do updates with time.
-
-This layer can be local for single-player games and remote for multiplayer.
 
 World layer passes only updates to presentation layer, so it compares new state value after applying all changes
 with old state.
