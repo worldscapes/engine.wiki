@@ -3,7 +3,7 @@
 World layer contains game world state as single data structure. Its responsibility is to process and update it
 according to events that come from Event layer. 
 
-After World layer processed all events, world state snapshot goes to Presentational layer.
+After World layer processed all events, world state snapshot goes to Clent side.
 
 Except event processing, World layer can have recurring tasks to update world state with time. Those tasks can 
 run and stop depending on world state.
