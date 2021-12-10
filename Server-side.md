@@ -5,8 +5,7 @@ according to events that come from Event layer.
 
 After World layer processed all events, world state snapshot goes to Clent side.
 
-Except event processing, World layer can have recurring tasks to update world state with time. Those tasks can 
-run and stop depending on world state.
+Except event processing, World state changes can be driven by recurring tasks that do updates with time.
 
 This layer can be local for single-player games and remote for multiplayer.
 
