@@ -1,5 +1,7 @@
 Welcome to Worldscapes Engine wiki!
 
+If you want to know more about Engine - take a look at [About](./About-Engine) page.
+
 Before we start, it's improtant to describe documentation structure.
 
 Each article describes one of the aspects of engine. It can give just brief intoduction in what will be detailed in more specific articles.
