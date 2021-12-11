@@ -51,11 +51,11 @@ Also, **this engine is being created for specific project**. Because of that, it
 
 # Why to use Javascript instead of other languages?
 
-While Javascript lacks some important features like multithreading, linear arrays (as we know them from other languages), direct memory optimization, it still provides high performance because of real-time optimizations and performance overhead is reduced with time.
+Though Javascript lacks some important features like built-in multithreading _(yet)_, linear arrays (as we know them from other languages), direct memory optimization, it's good language for building flexible frameworks using modern patterns. More to it, language still achieves high performance because of real-time optimizations and performance overhead is still inproving with time.
 
-Because of that, when using Javascript we sacrifice a bit of performance for sake of other advantages:
+Overall, when using Javascript we sacrifice part of performance for sake of other advantages:
 1. Easy crossplatform and browser integration
-2. Users can concentrate on high-level game development without low-level details, so development goes faster
-3. Javascript has good support for functional features which allow user to think in more data-driven manner
+2. Users can concentrate on high-level game development without low-level details, so development goes faster and is more focused
+3. Javascript has good support for functional features which allow to think in more data-driven manner
 4. HTML, CSS and tons of UI libraries to be used which allow much cleaner and fast UI developement
 5. It makes easier to create additional tools for engine
