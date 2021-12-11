@@ -80,7 +80,7 @@ As with Systems, Rules can influence each other, so their order plays large role
 
 > Another problem here is that calling each rule separately can create overhead because of function calls
 
-# _Thoughts on_ Rule Sets
+## _Thoughts on_ Rule Sets
 
 Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
@@ -91,20 +91,20 @@ There can be Rule Sets of several types:
 1. With same needed components
 2. With shared cache
 
-# _Thoughts on_ Order of execution
+## _Thoughts on_ Order of execution
 
 Order of execution is defined strictly by user, but can be optimized with multithreading if Engine knows components needed for rules.
 
 *Important question here is: Should rules change state right after execution or only after entire tick?*
 
-## External parallelisation
+### External parallelisation
 
 If rules process different components, they can be processed by different threads because they do not intersect.
 
 If several rules process same components, second rule can start processing as soon as first rule processed them. 
 Important: This cannot work if rule queries one entity with many (time entity and npc entities). Since time component can be changed as well, it blocks entire parallelisation. To solve that, **we need to designate components _to be read_ and _to be changed_**.
 
-## Internal parallelisation
+### Internal parallelisation
 
 If one rule processes a lot of components, it can be parellilised to process them in several threads.
 
