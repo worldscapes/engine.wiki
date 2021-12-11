@@ -182,7 +182,7 @@ So, we can distinguish three Entity combination selector types:
 
 ## Full examples
 
-1. Call health regeneration rule with `(ONE READ **Time**) with (EACH HAS **Npc** AND WRITE **Health**)`  
+1. Call health regeneration rule with `(ONE READ Time) with (EACH HAS Npc AND WRITE Health)`  
 This rule called for each combination of Entity with Time component (to read) and every Entity with Health component (to write) and Npc (just checked).
 
 # System Example
