@@ -74,7 +74,9 @@ Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
 2. Easier rule management
 
-## _Thoughts on_ Order of execution
+# Optimization
+
+## Order of execution
 
 Order of execution is defined strictly by user, but can be optimized using multithreading. It's possible because Engine knows components needed used by rules.
 
@@ -91,8 +93,21 @@ Important: This cannot work if rule queries one entity with many (time entity an
 
 If one rule processes a lot of components, it can be parellilised to process them in several threads.
 
-<details> 
-<summary> Memory Optimization </summary>
+## Multithreading
+
+It's possible to use Web Workers for multithreading in Javascript. Because Systems are pure functions, they can be easily delegated to another threads.
+
+Engine can allow customization of load balancing so user can optimize performance, but generally user should not be involved into this. 
+
+For load balancing engine should have enough information.
+ 
+* Components handled by given system
+* Execution order of all systems
+
+Execution of single system over list of components can be split into several smaller parts that execute in parallel.
+Though, several systems can be paralleled only if they work with different components.
+
+## Memory Optimization
 
 It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
 
@@ -114,21 +129,6 @@ It can be done using AssemblyScript functions and classes.
 > Also, JS performance can differ several times even with small unobvious code changes.
 >
 > If used with Multithreading, it's maybe possible to raise performance by parallel System calculations
-</details>
-
-# Multithreading
-
-It's possible to use Web Workers for multithreading in Javascript. Because Systems are pure functions, they can be easily delegated to another threads.
-
-Engine can allow customization of load balancing so user can optimize performance, but generally user should not be involved into this. 
-
-For load balancing engine should have enough information.
- 
-* Components handled by given system
-* Execution order of all systems
-
-Execution of single system over list of components can be split into several smaller parts that execute in parallel.
-Though, several systems can be paralleled only if they work with different components.
 
 # Intersystem communication
 
