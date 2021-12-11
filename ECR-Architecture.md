@@ -75,7 +75,7 @@ Rules can be grouped into role sets for several reasons:
 
 ## _Thoughts on_ Order of execution
 
-Order of execution is defined strictly by user, but can be optimized with multithreading if Engine knows components needed for rules.
+Order of execution is defined strictly by user, but can be optimized using multithreading. It's possible because Engine knows components needed used by rules.
 
 *Important question here is: Should rules change state right after execution or only after entire tick?*
 
