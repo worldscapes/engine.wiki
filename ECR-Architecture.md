@@ -152,7 +152,38 @@ Possible ways to organize it:
 
 # Additional entity access
 
-Sometimes systems need additional entities for calculations (for example, CollisionSystem). It can be known to user before system execution which entity system needs, but for engine it's hard to determine. So, additional step can be introduced that takes system input and world state to prepare what it needs.  
+Sometimes systems need additional entities for calculations (for example, CollisionSystem). It can be known to user before system execution which entity system needs, but for engine it's hard to determine. So, additional step can be introduced that takes system input and world state to prepare what it needs.
+
+# Queries
+
+Rules need some mechanism to describe set of components needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
+
+As first step Engine looks for Entities meeting component requirements. Those requirements can be: 
+1. HAS component A (But if won't be read or changed)
+2. NOT HAS component B
+3. HAS component C to READ
+3. HAS component D to WRITE
+3. Their OR and AND combinations
+
+Also, components are taken for reading by default and trying to update them will cause exception. If user wants to update component he needs to mark it for update.
+
+After Engine picked entities it iterates over them according to Combination selector.
+Querried Entities can have different combinations _(component names are bold)_:
+- Rule needs to update Entity with **Time** (Update One)
+- Rule needs to respawn every Entity with **Npc** and **Health**(Update Each)
+- Rule needs read Entity with **Time** to move all **Bodies** (Read One and Update Each)
+- Rule needs to check collisions for all Entities with **Collider** (Update Each with Update Each)
+- Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
+
+So, we can distinguish three Entity combination selector types:
+1. One - picks just one element (for Singleton entities like time)
+2. Each - call rule for each Entity in list or each combination of given lists
+3. Many - call rule for list of Entities (allows to do custom iteration algorithm)
+
+## Full examples
+
+1. Call health regeneration rule with (ONE _Entity to_ READ **Time**) with (EACH _Entity that_ HAS **Npc** AND _to_ WRITE **Health**)
+This rule called for each combination of Time component for reading with Health component for updating and Npc for reading.
 
 # System Example
 
