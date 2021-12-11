@@ -7,7 +7,7 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 >
 >   The idea is that Systems are just changes and conditions on which those changes happen. Why do we need to couple them then?
 >
->   We split Systems into smaller parts which describe each separate world simulation Rule.
+>   We split Systems into smaller parts which describe one change at a time. Those changes are separate world simulation Rules.
 >   More to it, we split each Rule condition and effect. This is important because Engine can use conditions for further optimizations.
 >   
 >   What this pattern gives us: 
