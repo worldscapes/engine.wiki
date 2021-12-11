@@ -40,6 +40,7 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 - Logic is easily testable because rules are pure functions
 - Rules do not explicitly depend on each other, allowing easy logic extension
 - Simplifies future implementation of multithreading
+- Creates space for optimization bacause of how rules work
 
 ## ECR Drawbacks:
 - Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
