@@ -161,11 +161,12 @@ Rules need some mechanism to describe set of components needed for processing. T
 As first step Engine looks for Entities meeting component requirements. Those requirements can be: 
 1. HAS component A (But if won't be read or changed)
 2. NOT HAS component B
-3. HAS component C to READ
-3. HAS component D to WRITE
+3. READ component C
+3. WRITE component D
 3. Their OR and AND combinations
 
-Also, components are not passed to Rule by default, but just checked as constraint on entity Archetype. It user marked it as for reading, it will be passed to function, but returning update for it will raise exception. If user wants to update component it should be marked for writing.
+HAS components are not passed to Rule by default, but just checked as constraint on entity Archetype. 
+IF user marked it as for reading, it will be passed to function, but returning update for it will raise exception. If user wants to update component it should be marked for writing.
 
 After Engine picked entities it iterates over them according to Combination selector.
 Querried Entities can have different combinations _(component names are bold)_:
