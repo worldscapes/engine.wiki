@@ -1,5 +1,21 @@
 Entity-Component-Rule architecture is pattern that is used for organizing world state and it's updates. 
 
+> ECR is based on Entity-Component-System pattern.
+> <details>
+>   <summary> Read more </summary>
+>   The idea is that Systems are just changes and conditions on which those changes happen. Why do we need to couple them then?
+>
+>   We split Systems into smaller parts which describe each separate world simulation Rule.
+>   More to it, we split each Rule condition and effect. This is important because Engine can use conditions for further optimizations.
+>   
+>   What this pattern gives us: 
+>   - Improved extensibility
+>   - Space for optimization on large sets of objects (though little performance overhead because of additional function calls)
+>   - Improved testability
+>   - Ability to enable / disable features one by one when needed
+>   - And most importantly, clearer picture of simulation logic
+> </details>
+
 Game world state is reflected by _**Entities**_, which are game objects (stored as numberic IDs) that group _**Components**_. _**Components**_ are plain structures that hold game state and describe related Entity. _**Components**_ are processed by _**Rules**_, which are pure functions grouped in pipeline and called by Engine every world tick. They take set of _**Components**_ and update them accordingly.
 
 **Entity** - numeric ID that groups components related to it. Id is needed to refer entities in other entity components.
