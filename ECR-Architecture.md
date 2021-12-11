@@ -48,11 +48,11 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 
 # Rules
 
-**Rule** - structure that defines change logic and confitions on which this change should happen. Rule iterates over components each tick and updates them accordingly.
+**Rule** - structure that defines change logic and conditions on which this change should happen. Rule iterates over components each tick and updates them accordingly.
 
 Rule structure:
-1. Query description - describes which Entites _(by structure)_ are influenced by rule
-2. Condition - checks if querried Entity _(by state)_ should be affected
+1. Query description - describes _(by entity structure)_ which Entites are required by rule
+2. Condition - checks _(by component state)_ if Entity should be affected by Rule
 3. Effect - takes selected Entity components and returns their update (Original components are never changed directly)
 
 This way, we could for example enable / disable rules on by one. It would help to keep rules as pure functions, which can be especially great in making tests and logic organization.
