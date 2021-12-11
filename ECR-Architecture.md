@@ -107,6 +107,8 @@ So, we can distinguish three Entity combination selector types:
 
 Order of execution is defined strictly by user, but can be optimized using multithreading. It's possible because Engine knows components needed used by rules.
 
+In case Rule condition is pure, it can be optimized additionaly by checking it eagerly on parameters update. This can include Resource or Component. If we depend on side effects additionaly (generate random number, take data from some other source) it can break the workflow, so rule condition should be marked as impure.
+
 *Important question here is: Should rules change state right after execution or only after entire tick?*
 
 ### External parallelisation
