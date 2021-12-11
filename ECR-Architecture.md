@@ -43,8 +43,6 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 - Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
 - Order of system execution can change overall behaviour and need to be handled by engine user
 
-If Systems are just simple changes with their conditions, then why to couple those changes? We can split them into smaller portions that just describe one change at a time. We can designate those changes as Rules on how game world progresses.
-
 # Rules
 
 **Rule** - structure that defines change logic and confitions on which this change should happen.
