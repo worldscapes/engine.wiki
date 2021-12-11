@@ -72,11 +72,6 @@ To solve this, we can group those rules as RuleSets, which are basically array o
 Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
 2. Easier rule management
-3. Rules can share cache (Implicit dependencies, allow easy rule replacement while still using pure functions)
-
-There can be Rule Sets of several types:
-1. With same needed components
-2. With shared cache
 
 ## _Thoughts on_ Order of execution
 
