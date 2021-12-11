@@ -35,11 +35,11 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 
 ## ECR Benefits:
 - Separates logic from state
-- Favors composition
+- Favors composition which is good for extensibility
 - Makes state easily serializable
-- Logic is easily testable when rules are pure functions
-- Systems do not explicitly depend on each other, allowing easy logic extention
-- Allows performance boost  in future because rules can be processed in parallel
+- Logic is easily testable because rules are pure functions
+- Rules do not explicitly depend on each other, allowing easy logic extension
+- Simplifies future implementation of multithreading
 
 ## ECR Drawbacks:
 - Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
