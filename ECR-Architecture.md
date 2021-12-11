@@ -145,13 +145,11 @@ Possible ways to organize it:
 >  - Systems should be pure, so they can only handle events as input and generate them as output, otherwise it can create sideeffects -> break purity 
 > profits
 
-- Additional fields in components describing their state just in current frame
+2. Additional fields in components describing their state just in current frame
 
-- Additional entity that can be accessed by systems to read events (see **Additional entity access**)
+3. Additional entity that can be accessed by systems to read events (see **Additional entity access**)
 
-# Additional entity access
-
-Sometimes systems need additional entities for calculations (for example, CollisionSystem). It can be known to user before system execution which entity system needs, but for engine it's hard to determine. So, additional step can be introduced that takes system input and world state to prepare what it needs.
+4. (Chosen solution) Each Rule should check it's conditions separately and not depend on other Rules in any way. If many Rules need to do the same check for the same components, they should use shared implementation which is done as separate function. This way we have much more independent rules and it's easier to think about them this way. It can be not so performant, but further optimiaztions as memoizing can be possible. 
 
 # Queries
 
