@@ -16,6 +16,9 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 >   - Improved testability
 >   - Ability to enable / disable features one by one when needed
 >   - And most importantly, clearer picture of simulation logic
+> 
+>   Also, because of how JS works, we give up memory management benefits of ECS. 
+>   Primary goal of Engine is to be extensible, it's not intended to be used in performance-heavy projects.
 > </details>
 
 ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Simulation is done using Rules. Each Rule describes entities that it applies to, condition for the change and change itself. 
@@ -37,7 +40,6 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 - Logic is easily testable when rules are pure functions
 - Systems do not explicitly depend on each other, allowing easy logic extention
 - Allows performance boost  in future because rules can be processed in parallel
-
 
 ## ECR Drawbacks:
 - Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
