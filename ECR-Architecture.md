@@ -74,6 +74,33 @@ Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
 2. Easier rule management
 
+# Queries
+
+Rules need some mechanism to describe set of components needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
+
+As first step Engine looks for Entities meeting component requirements. Those requirements can be: 
+1. HAS component A (But if won't be read or changed)
+2. NOT HAS component B
+3. READ component C
+3. WRITE component D
+3. Their OR and AND combinations
+
+HAS components are not passed to Rule by default, but just checked as constraint on entity Archetype. 
+IF user marked it as for reading, it will be passed to function, but returning update for it will raise exception. If user wants to update component it should be marked for writing.
+
+After Engine picked entities it iterates over them according to Combination selector.
+Querried Entities can have different combinations _(component names are bold)_:
+- Rule needs to update Entity with **Time** (Update One)
+- Rule needs to respawn every Entity with **Npc** and **Health**(Update Each)
+- Rule needs read Entity with **Time** to move all **Bodies** (Read One and Update Each)
+- Rule needs to check collisions for all Entities with **Collider** (Update Each with Update Each)
+- Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
+
+So, we can distinguish three Entity combination selector types:
+1. One - picks just one element (for Singleton entities like time). _Maybe it can be replaced by Each in all cases_
+2. Each - call rule for each Entity in list or each combination of given lists
+3. Many - call rule for list of Entities (allows to do custom iteration algorithm)
+
 # Optimization
 
 ## Order of execution
@@ -150,33 +177,6 @@ Possible ways to organize it:
 3. Additional entity that can be accessed by systems to read events (see **Additional entity access**)
 
 4. (Chosen solution) Each Rule should check it's conditions separately and not depend on other Rules in any way. If many Rules need to do the same check for the same components, they should use shared implementation which is done as separate function. This way we have much more independent rules and it's easier to think about them this way. It can be not so performant, but further optimiaztions as memoizing can be possible. 
-
-# Queries
-
-Rules need some mechanism to describe set of components needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
-
-As first step Engine looks for Entities meeting component requirements. Those requirements can be: 
-1. HAS component A (But if won't be read or changed)
-2. NOT HAS component B
-3. READ component C
-3. WRITE component D
-3. Their OR and AND combinations
-
-HAS components are not passed to Rule by default, but just checked as constraint on entity Archetype. 
-IF user marked it as for reading, it will be passed to function, but returning update for it will raise exception. If user wants to update component it should be marked for writing.
-
-After Engine picked entities it iterates over them according to Combination selector.
-Querried Entities can have different combinations _(component names are bold)_:
-- Rule needs to update Entity with **Time** (Update One)
-- Rule needs to respawn every Entity with **Npc** and **Health**(Update Each)
-- Rule needs read Entity with **Time** to move all **Bodies** (Read One and Update Each)
-- Rule needs to check collisions for all Entities with **Collider** (Update Each with Update Each)
-- Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
-
-So, we can distinguish three Entity combination selector types:
-1. One - picks just one element (for Singleton entities like time). _Maybe it can be replaced by Each in all cases_
-2. Each - call rule for each Entity in list or each combination of given lists
-3. Many - call rule for list of Entities (allows to do custom iteration algorithm)
 
 ## Full examples
 
