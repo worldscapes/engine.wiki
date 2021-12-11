@@ -107,7 +107,7 @@ For load balancing engine should have enough information.
 Execution of single system over list of components can be split into several smaller parts that execute in parallel.
 Though, several systems can be paralleled only if they work with different components.
 
-## Memory Optimization
+## Memory Optimization _deprecated_
 
 It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
 
@@ -130,7 +130,7 @@ It can be done using AssemblyScript functions and classes.
 >
 > If used with Multithreading, it's maybe possible to raise performance by parallel System calculations
 
-# Intersystem communication
+# Intersystem communication _deprecated_
 
 One of main problems is that systems can influence each others behavior. So, for example, when collision of bullet and character happens, damage system should apply damage to it. This process should be coordinated and strictly organized to describe those relations explicitly and allow easy game extention.
 
