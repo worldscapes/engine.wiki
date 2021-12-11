@@ -91,7 +91,8 @@ Important: This cannot work if rule queries one entity with many (time entity an
 
 If one rule processes a lot of components, it can be parellilised to process them in several threads.
 
-# Memory Optimization
+<details> 
+<summary> Memory Optimization </summary>
 
 It's important to note, that JS doesn't allocate memory linearly, so ECS loses it's benefit of linear data processing.
 
@@ -113,6 +114,7 @@ It can be done using AssemblyScript functions and classes.
 > Also, JS performance can differ several times even with small unobvious code changes.
 >
 > If used with Multithreading, it's maybe possible to raise performance by parallel System calculations
+</details>
 
 # Multithreading
 
