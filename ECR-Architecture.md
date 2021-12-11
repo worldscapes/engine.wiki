@@ -177,7 +177,7 @@ Querried Entities can have different combinations _(component names are bold)_:
 - Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
 
 So, we can distinguish three Entity combination selector types:
-1. One - picks just one element (for Singleton entities like time)
+1. One - picks just one element (for Singleton entities like time). _Maybe it can be replaced by Each in all cases_
 2. Each - call rule for each Entity in list or each combination of given lists
 3. Many - call rule for list of Entities (allows to do custom iteration algorithm)
 
