@@ -165,7 +165,7 @@ As first step Engine looks for Entities meeting component requirements. Those re
 3. HAS component D to WRITE
 3. Their OR and AND combinations
 
-Also, components are taken for reading by default and trying to update them will cause exception. If user wants to update component he needs to mark it for update.
+Also, components are not passed to Rule by default, but just checked as constraint on entity Archetype. It user marked it as for reading, it will be passed to function, but returning update for it will raise exception. If user wants to update component it should be marked for writing.
 
 After Engine picked entities it iterates over them according to Combination selector.
 Querried Entities can have different combinations _(component names are bold)_:
