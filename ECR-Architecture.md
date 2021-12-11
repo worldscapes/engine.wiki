@@ -29,7 +29,7 @@ ECR pattern is needed to organize data and logic. It describes world state as st
 
 Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
-* Create / change systems to define additional game world logic
+* Create / change rules to define additional game world logic
 
 Entities can be initialized as pre-defined Archetypes or created by combining Components.
 
@@ -43,8 +43,8 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 - Creates space for optimization bacause of how rules work
 
 ## ECR Drawbacks:
-- Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
-- Order of system execution can change overall behaviour and need to be handled by engine user
+- Components need to be designed carefully, as rules depend on their structure and will need to be changed when components change
+- Order of rule execution can change overall behaviour and need to be handled by engine user
 
 # Rules
 
@@ -122,17 +122,14 @@ If one rule processes a lot of components, it can be parellilised to process the
 
 ## Multithreading
 
-It's possible to use Web Workers for multithreading in Javascript. Because Systems are pure functions, they can be easily delegated to another threads.
+It's possible to use Web Workers for multithreading in Javascript. Because Rules are pure functions, they can be easily delegated to another threads.
 
 Engine can allow customization of load balancing so user can optimize performance, but generally user should not be involved into this. 
 
 For load balancing engine should have enough information.
  
-* Components handled by given system
-* Execution order of all systems
-
-Execution of single system over list of components can be split into several smaller parts that execute in parallel.
-Though, several systems can be paralleled only if they work with different components.
+* Components handled by given rule
+* Execution order of all rules
 
 ## Memory Optimization _deprecated_
 
@@ -140,11 +137,11 @@ It's important to note, that JS doesn't allocate memory linearly, so ECS loses i
 
 To solve this problem, component memory allocation can be delegated to Engine which can do custom linear data allocation using WebAssembly.
 
-Though, to allow immutability, systems can create updated component instances as regular objects so they replace current component state (memory region) after system execution tick.
+Though, to allow immutability, Rules can create updated component instances as regular objects so they replace current component state (memory region) after Rule execution tick.
 
 It's pretty expensive to pass data from WASM world to JS world, so all calculations on components should be performed on WASM side and data is taken to JS just on final stage before sending to client (on server-side) or presentation (on client side). More to it, only updated state should be passed to JS to get stable performance.
 
-To allow all of that, systems should be written as pure WASM functions and components should be created on WASM side.
+To allow all of that, Rules should be written as pure WASM functions and components should be created on WASM side.
 It can be done using AssemblyScript functions and classes.
 
 > **To prove performance gain proof of concept needs to be done.**
@@ -155,26 +152,26 @@ It can be done using AssemblyScript functions and classes.
 > performance and do low level optimizations, but it makes user to care about more details.
 > Also, JS performance can differ several times even with small unobvious code changes.
 >
-> If used with Multithreading, it's maybe possible to raise performance by parallel System calculations
+> If used with Multithreading, it's maybe possible to raise performance by parallel Rule executions
 
-# Intersystem communication _deprecated_
+# Interrule communication _deprecated_
 
-One of main problems is that systems can influence each others behavior. So, for example, when collision of bullet and character happens, damage system should apply damage to it. This process should be coordinated and strictly organized to describe those relations explicitly and allow easy game extention.
+One of main problems is that Rules can influence each others behavior. So, for example, when collision of bullet and character happens, damage rule should apply damage to it. This process should be coordinated and strictly organized to describe those relations explicitly and allow easy game extention.
 
 Possible ways to organize it:
-1. Intersystem event mechanism
+1. Interrule event mechanism
 >  **Pros**:
 >  - It can be described explicitly who generates which events and who handles them
 >  - New events can be added easily
 >
 >  **Cons**:
->  - Events are not in the world state, so they complicate serialization (We most likely only serialize state in beetween system ticks, so those events should not impact)
->  - Systems should be pure, so they can only handle events as input and generate them as output, otherwise it can create sideeffects -> break purity 
+>  - Events are not in the world state, so they complicate serialization (We most likely only serialize state in beetween Rule ticks, so those events should not impact)
+>  - Rules should be pure, so they can only handle events as input and generate them as output, otherwise it can create sideeffects -> break purity 
 > profits
 
 2. Additional fields in components describing their state just in current frame
 
-3. Additional entity that can be accessed by systems to read events (see **Additional entity access**)
+3. Additional entity that can be accessed by Rules to read events (see **Additional entity access**)
 
 4. (Chosen solution) Each Rule should check it's conditions separately and not depend on other Rules in any way. If many Rules need to do the same check for the same components, they should use shared implementation which is done as separate function. This way we have much more independent rules and it's easier to think about them this way. It can be not so performant, but further optimiaztions as memoizing can be possible. 
 
