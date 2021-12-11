@@ -48,7 +48,7 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 
 # Rules
 
-**Rule** - structure that defines change logic and conditions on which this change should happen. Rule iterates over components each tick and updates them accordingly.
+**Rule** - structure that describe change and conditions when this change should happen. Rule iterates over components each tick and updates them accordingly.
 
 Rule structure:
 1. Query description - describes _(by entity structure)_ which Entites are required by rule
