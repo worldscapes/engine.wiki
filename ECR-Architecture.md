@@ -1,3 +1,5 @@
+# General
+
 Entity-Component-Rule architecture is pattern that is used for organizing world state and it's updates. 
 
 > <details>
@@ -16,21 +18,19 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 >   - And most importantly, clearer picture of simulation logic
 > </details>
 
-Game world state is reflected by _**Entities**_, which are game objects (stored as numberic IDs) that group _**Components**_. _**Components**_ are plain structures that hold game state and describe related Entity. _**Components**_ are processed by _**Rules**_, which are pure functions grouped in pipeline and called by Engine every world tick. They take set of _**Components**_ and update them accordingly.
+ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Simulation is done using Rules. Each Rule describes entities that it applies to, condition for the change and change itself. 
 
-**Entity** - numeric ID that groups components related to it. Id is needed to refer entities in other entity components.
+**Entity** - numeric ID that groups components related to it. Id is needed to refer entities in other entity components.  
+**Component** - plain structure that describes properties (state) of the entity.  
+**System** - logic that iterates over components each tick and updates them according to some internal rules.  
 
-**Component** - plain structure that describes properties (state) of the entity.
-
-**System** - logic that iterates over components each tick and updates them according to some internal rules.
-
-Generally, user extends game with this architecture this way:
+Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
 * Create / change systems to define additional game world logic
 
 Entities can be initialized as pre-defined Archetypes or created by combining Components.
 
-Benefits:
+## ECR Benefits:
 - Separates logic from state
 - Favors composition
 - Makes state easily serializable
@@ -39,7 +39,7 @@ Benefits:
 - Allows performance boost  in future because rules can be processed in parallel
 
 
-Drawbacks:
+## ECR Drawbacks:
 - Components need to be designed carefully, as systems depend on their structure and will need to be changed when components change
 - Order of system execution can change overall behaviour and need to be handled by engine user
 
