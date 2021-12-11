@@ -23,9 +23,9 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 
 ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Simulation is done using Rules. Each Rule describes entities that it applies to, condition for the change and change itself. 
 
-**Entity** - numeric ID that groups components related to it. Id is needed to refer entities in other entity components.  
-**Component** - plain structure that describes properties (state) of the entity.  
-**System** - logic that iterates over components each tick and updates them according to some internal rules.  
+**Entity** - numeric ID which represents game world entity and groups components related to it. Id is needed to refer entities.  
+**Component** - plain structure that contains data of game world entity.  
+**Rule** - structure that describes how game world should change.  
 
 Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
@@ -47,42 +47,27 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 
 # Rules
 
-**Rule** - structure that defines change logic and confitions on which this change should happen.
+**Rule** - structure that defines change logic and confitions on which this change should happen. Rule iterates over components each tick and updates them accordingly.
+
+Rule structure:
+1. Query description - describes which Entites _(by structure)_ are influenced by rule
+2. Condition - checks if querried Entity _(by state)_ should be affected
+3. Effect - takes selected Entity components and returns their update (Original components are never changed directly)
 
 This way, we could for example enable / disable rules on by one. It would help to keep rules as pure functions, which can be especially great in making tests and logic organization.
 
 Important thing that rules should depend on query protocol and not on exact querying implementation. This will allow engine to use different state implementations, therefore allow fast prototyping with space for optimization in future.
 
-Rule conditions should be defined separately from change logic, so Engine can use it to optimize rule execution. Data can be structured accordingly right after the change so check performed once per change and not every tick. 
+Condition can be checked at the moment of entity change and not every tick. This allows to save up a lot of processing and get great performance boost.
 
-As with Systems, Rules can influence each other, so their order plays large role. To minimize that, user should think of input data itself when creating Rules and not about where it came from.
+As with Systems, Rules can influence each other, so their order plays large role. To minimize that, user should think of input data itself when creating Rules and not about where the data came from. 
 
-> Rules can lead to performance problems if each rule is handled separately, since they can use same components but iterate over them separately. Also, 
-> if there are too many rules, pipeline can become crowded.
->
-> To solve this, we can group those rules as RuleSets, which are basically array of rules that handle same data and on it called as small pipeline. It
-> will allow to handle grouped rules in one iteration and organize them semantically.
->
-> The main issue here is that rules can be interrelated and need each other's results.
->
-> **Example:** 
-> * Some rule needs to be applied only after collision rule detected collision. 
-> * Characted is killed so it's not needed to calculate physics for it this frame, but physics system runs after health calculation.
->
-> This can be solved several ways: 
-> * Allow rules to pass events downstream.  
->   This can lead to problem when two rules need to pass some state to each other, but it should be solved another way around since it's most likely
->   the design issue. More to it, it's general for any pipeline since it's improssible to determine execution order (which is bad by default).
->   _But how to persist events if they are not part of game world state?_
->
-> * Keep needed data inside of Components, so they can be used by other rule conditions.
->   _But can all cases be solved like this?_ 
->   It can make connections between rules not so clear. Also, some events cannot be easily related to existing components, so they will need to create 
->   extra Entities with components that just keep those events as world state. It might complicate game world structure and make it harder to understand >   which rules Components are related to.
-
-> Another problem here is that calling each rule separately can create overhead because of function calls
+Some rules depend on some special conditions, like damage happens only after a collision. Initial idea is to create Rule that checks collision and rules that handles it. But basis of pattern is that each Rule checks it's own condition. In this case collision should be checked in condition of a damage Rule. Since collision can be needed to checked in many places, we should abstract it as separate pure function that can be used inside of rules.
 
 ## _Thoughts on_ Rule Sets
+
+If game has too many rules, pipeline can become crowded.
+To solve this, we can group those rules as RuleSets, which are basically array of rules that are related. It will make it easiler to organize logic
 
 Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
