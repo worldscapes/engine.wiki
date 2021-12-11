@@ -42,12 +42,12 @@ layer.
 The main point of creating custom engine is to provide solution for architecture. Other engines give toolset for basic game features, scene representation as game objects. But many important questions are not solved. How to serialize game state? How to organize network communication? How to organize game objects that interact with each other? Of course, those questions can be solved by user, but it requeres additional awareness and increases developement complexity.
 
 But what's important, some general architectural problems are almost unsolvable with exisiting engines: 
-1. **They mix data with game world logic and presentation logic altogether**. Without clear separation it complicates project and leads to mess and more bugs. When those concepts are clearly separated we can benefit from extra optimization, create space for additional features and customization of different parts of engine.
-2. **They do not organize data flow inside of game**. It leads to exponential complexity grows, excess bugs and even performance degradation that is hard to fix.
+1. **They mix data with game world logic and presentation logic together**. Without clear separation it complicates a project and leads to more bugs in this mess. When those concepts are clearly separated we can benefit from extra optimization, make space for additional features, customization of different parts of engine and make developemnt more focused overall.
+2. **They do not organize data flow inside of game**. It leads to exponential complexity growth, excess bugs and even performance degradation which is hard to fix.
 
-Those problems should be addressed by engine architecture and not by users who create their own products.
+**Those problems should be addressed by engine architecture and not by users who create their own projects.**
 
-Also, **engine is needed for specific project**. Because of that, it would be easier to develop project in engine with strictly aligned features _**if designed carefully**_.
+Also, **this engine is being created for specific project**. Because of that, it would be easier to develop it using strictly aligned feature set designed for project needs.
 
 # Why to use Javascript instead of other languages?
 
