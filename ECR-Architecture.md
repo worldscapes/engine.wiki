@@ -1,8 +1,8 @@
 Entity-Component-Rule architecture is pattern that is used for organizing world state and it's updates. 
 
-> ECR is based on Entity-Component-System pattern.
 > <details>
->   <summary> Read more </summary>
+>   <summary> How is ECR related to Entity-Component-System pattern? </summary>
+>
 >   The idea is that Systems are just changes and conditions on which those changes happen. Why do we need to couple them then?
 >
 >   We split Systems into smaller parts which describe each separate world simulation Rule.
