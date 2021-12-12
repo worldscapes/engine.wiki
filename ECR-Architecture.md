@@ -26,6 +26,7 @@ ECR pattern is needed to organize data and logic. It describes world state as st
 **Entity** - numeric ID which represents game world entity and groups components related to it. Id is needed to refer entities.  
 **Component** - plain structure that contains data of game world entity.  
 **Rule** - structure that describes how game world should change.  
+**Resource** - singleton object that holds some data and can be requested by system if needed. Each system has it's own local resource that can be requested and used as cache.
 
 Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
