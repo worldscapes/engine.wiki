@@ -1,6 +1,7 @@
 Networking layer is abstraction that provides customizable layer to transfer data between server-side and client-side.
 
 It's not aware of data it transfers or any other layers, Engine uses networking layer inside to connect server and client-side parts.
+Networking layer is responsible both for translating output of Server to Client and output of Client to Server. It allows data to cycle though pipeline.
 
 Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games.
 
