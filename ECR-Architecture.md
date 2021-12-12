@@ -106,8 +106,8 @@ Querried Entities can have different combinations _(component names are bold)_:
 - Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
 
 So, we can distinguish two Entity combination selector types:
-2. Each - call rule for each Entity in this list or each combination of given lists
-3. Many - call rule for list of Entities (allows to do custom iteration algorithm)
+1. Each - call rule for each Entity in this list or each combination of given lists
+2. Many - call rule for list of Entities (allows to do custom iteration algorithm)
 
 ## Full examples
 
