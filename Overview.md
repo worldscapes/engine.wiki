@@ -128,7 +128,7 @@ Both provide API to extend and customize pipeline.
 ## WorldscapesServer example
 
 ```typescript
-const engine = new ServerEngine({
+const engine = new WorldscapesEngine({
 
   // Network server implementation that will be used by Engine
   networkServer: new NetworkServer(),
