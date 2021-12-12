@@ -124,3 +124,30 @@ Both provide API to extend and customize pipeline.
 - Resource management
 - Reading user input
 - User input reactions
+
+## WorldscapesServer example
+
+```typescript
+const engine = new ServerEngine({
+
+  // Network server implementation that will be used by Engine
+  networkServer: new NetworkServer(),
+
+  // List of systems for pipeline, in order of execution
+  systemsPipeline: [
+    buildDamageSystem({ enableLogging: true }),
+  ],
+
+  // Function that will handle errrors if they happen inside of entity
+  errorHandlerWrap: callback => {
+    try {
+        return callback;
+    } 
+    catch (error) {
+        // handling
+
+        throw new HandlerWrapWorkedError(); // this is needed to notify Engine that error was handled, so it keeps old component states
+    }
+  }
+});
+```
