@@ -108,11 +108,19 @@ WorldscapesServer and WorldscapesClient are classes that run pipeline. They are 
 
 Both provide API to extend and customize pipeline.
 
-## Server Domains
+## Server-side domains
 
 - World simulation
     - AI
     - Physics
-    - User Input reactions
+    - User input reactions
 - World persistence
 
+## Client-side domains
+- Render
+- Audio
+- Cameras
+- User interface
+- Resource management
+- Reading user input
+- User input reactions
