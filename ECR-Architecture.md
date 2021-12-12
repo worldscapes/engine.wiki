@@ -26,7 +26,7 @@ ECR pattern is needed to organize data and logic. It describes world state as st
 **Entity** - numeric ID which represents game world entity and groups components related to it. Id is needed to refer entities.  
 **Component** - plain structure that contains data of game world entity.  
 **Rule** - structure that describes how game world should change.  
-**Resource** - singleton object that holds some data and can be requested by system if needed. Each system has it's own local resource that can be requested and used as cache.
+**Resource** - singleton object that holds some data and can be requested by system if needed.  
 
 Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
@@ -75,6 +75,14 @@ Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
 2. Easier rule management
 
+# Resources 
+
+Resource is structure that is not related to any entities in scene. Each resource has it's unique name and contains data. Data can be some general game information, structure with events, etc.
+
+Resources allow simulation to store and use additional data without losing benefit of pure Rules. You can think of them as singleton components that can be requested directly.
+
+Each Rule can request it's own unique local resource that can be used as cache.
+
 # Queries
 
 Rules need some mechanism to describe set of components needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
@@ -97,10 +105,14 @@ Querried Entities can have different combinations _(component names are bold)_:
 - Rule needs to check collisions for all Entities with **Collider** (Update Each with Update Each)
 - Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
 
-So, we can distinguish three Entity combination selector types:
-1. One - picks just one element (for Singleton entities like time). _Maybe it can be replaced by Each in all cases_
-2. Each - call rule for each Entity in list or each combination of given lists
+So, we can distinguish two Entity combination selector types:
+2. Each - call rule for each Entity in this list or each combination of given lists
 3. Many - call rule for list of Entities (allows to do custom iteration algorithm)
+
+## Full examples
+
+1. Call health regeneration rule with `(ONE READ Time) with (EACH HAS Npc AND WRITE Health)`  
+This rule called for each combination of Entity with Time component (to read) and every Entity with Health component (to write) and Npc (just checked).
 
 # Optimization
 
@@ -177,11 +189,6 @@ Possible ways to organize it:
 3. Additional entity that can be accessed by Rules to read events (see **Additional entity access**)
 
 4. (Chosen solution) Each Rule should check it's conditions separately and not depend on other Rules in any way. If many Rules need to do the same check for the same components, they should use shared implementation which is done as separate function. This way we have much more independent rules and it's easier to think about them this way. It can be not so performant, but further optimiaztions as memoizing can be possible. 
-
-## Full examples
-
-1. Call health regeneration rule with `(ONE READ Time) with (EACH HAS Npc AND WRITE Health)`  
-This rule called for each combination of Entity with Time component (to read) and every Entity with Health component (to write) and Npc (just checked).
 
 # System Example
 
