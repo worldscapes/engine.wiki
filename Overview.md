@@ -35,12 +35,10 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
     - Framing layer - filters world state and server-side events before passing it to player
         - **Takes**: events, world state, user info
         - **Returns**: new events, framed world state
-      
-- Networking layer
-    - Networking server layer - handles client connection, sends world state and events to client
-    - Networking client layer - requests connection to server, sends user-action events to server 
+    - Server networking layer - handles client connection, sends world state and events to client
   
 - Client-side
+    - Client networking layer - requests connection to server, sends user-action events to server 
     - Merge layer - gets server world state and merges it with client world state (by default client state is replaced by server state)
         - **Takes**: server world state, client world state
         - **Returns**: updated client world state
