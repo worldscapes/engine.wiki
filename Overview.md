@@ -62,23 +62,7 @@ Engine can do additional processing in between layers and this processing cannot
 
 Aso, different pipeline parts are not required to have same tickrate, they just give latest processing result to be used in subsequent parts. This data can be updated anytime in future. 
 
-Since engine runs layers, it can monitor performance and manage tickrate depending on performance.
-
-# Pipeline Data flow
-
-Server pipeline:
-* Take new events were received since last tick
-* Pass events to World layer and update world state
-* Pass world state to Framing layer and distribute framed world state to clients
-* Server passes framed world state by networking so clients can use is as initial for subsequent Client pipeline ticks
-
-Client pipeline:
-* Take events received since last tick
-* Pass events and latest framed world data to Preprocessing layer to update client world state
-* Pass world state to Presentation layer to update current presentation
-* Check user input and pass according events to Event layer
-
-Those pipelines can run as separate applications and only connect by networking world state and events. Because of this, pipelines can have different tick rate. This allows more flexible presentation that depends only on Client performance.
+Those pipelines can run as separate applications and only connect by networking world state and events. Because of this, pipelines can have different tick rate. Since engine runs layers, it can monitor performance and set tickrate depending on performance of each part.
 
 # Presentational context
 
