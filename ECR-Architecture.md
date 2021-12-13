@@ -84,6 +84,12 @@ Resources allow simulation to store and use additional data without losing benef
 
 Each Rule can request it's own unique local resource that can be used as cache.
 
+# Commands
+
+Command is objects that describe change which rule wants to do. For example, create entity, delete entity, update component, add component, update resource.
+
+Commands are needed to allow Rules generate changes while keeping them completely pure.
+
 # Queries
 
 Rules need some mechanism to describe set of components needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
