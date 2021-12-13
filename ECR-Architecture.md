@@ -21,12 +21,13 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 >   Primary goal of Engine is to be extensible, it's not intended to be used in performance-heavy projects.
 > </details>
 
-ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Simulation is done using Rules. Each Rule describes entities that it applies to, condition for the change and change itself. 
+ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Some data in scene does not belong to Entities, so it's held in Resources. Simulation is done using Rules. Each Rule describes Entities and Resources it needs as input, condition which defines when Rule should be applied and logic that generates changes. All changes are done using Commands, which are objects returned from a Rule.
 
 **Entity** - numeric ID which represents game world entity and groups components related to it. Id is needed to refer entities.  
 **Component** - plain structure that contains data of game world entity.  
 **Rule** - structure that describes how game world should change.  
 **Resource** - singleton object that holds some data and can be requested by system if needed.  
+**Command** - object that notifies Engine about some change or action it needs to do
 
 Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
