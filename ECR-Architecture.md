@@ -92,29 +92,33 @@ Commands are needed to allow Rules generate changes while keeping them completel
 
 # Queries
 
-Rules need some mechanism to describe set of components needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
+Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
 
-As first step Engine looks for Entities meeting component requirements. Those requirements can be: 
-1. HAS component A (But if won't be read or changed)
-2. NOT HAS component B
+At first, Rule request some resource to run. Resources are reffered by name.
+
+At second, Rule needs to request Entities.
+
+Entities are picked using given component requirements. Entitiy can be required to: 
+1. HAVE component A (But if won't be read or changed)
 3. READ component C
 3. WRITE component D
 3. Their OR and AND combinations
 
-HAS components are not passed to Rule by default, but just checked as constraint on entity Archetype. 
-IF user marked it as for reading, it will be passed to function, but returning update for it will raise exception. If user wants to update component it should be marked for writing.
+HAVE components are not passed to Rule, but are required to exist on entity Archetype. 
+If user marked it as READ, it will be passed to function, but returning update command for it will raise exception. If user wants to update component it should be marked as WRITE.
 
 After Engine picked entities it iterates over them according to Combination selector.
-Querried Entities can have different combinations _(component names are bold)_:
-- Rule needs to update Entity with **Time** (Update One)
-- Rule needs to respawn every Entity with **Npc** and **Health**(Update Each)
-- Rule needs read Entity with **Time** to move all **Bodies** (Read One and Update Each)
-- Rule needs to check collisions for all Entities with **Collider** (Update Each with Update Each)
-- Rule needs to do some hard calculations that can be optimized specificly (Read Many with Update Many)
+Querried Entities can have different combinations:
+- Rule needs to update **Time** resource
+- Rule needs to resurrect every Entity with **Npc** and **Health** components
+- Rule needs read **Events** resource to move each Entity with **Body** component
+- Rule needs to check collisions for each combination of Entities with **Collider** component
+- Rule needs to do some hard calculations that can be optimized specifically on many Entities
 
 So, we can distinguish two Entity combination selector types:
-1. Each - call rule for each Entity in this list or each combination of given lists
-2. Many - call rule for list of Entities (allows to do custom iteration algorithm)
+1. Each - Rule is called for each Entity in this list
+1. Each with Each - Rules is called for each combination of Entities in given lists
+2. Custom - list of Entities is given to a Rule so user can implement custom iteration algorithm _(Maybe it's better to do separate iterator function? Can performance benefit from it?)_
 
 ## Full examples
 
