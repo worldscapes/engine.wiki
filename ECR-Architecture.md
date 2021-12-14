@@ -92,6 +92,13 @@ Command is objects that describe change which rule wants to do. For example, cre
 
 Commands are needed to allow Rules generate changes while keeping them completely pure.
 
+## Command handler
+
+Engine should allow easy addition of new Commands, so we have Command handler. To add new Command we can simply implement new Command handler and inject it into an Engine.
+Command handler is simple structure that contains type of Command to be handled and function that takes world state and applies real changes to it. This is where actual side effects happen.
+
+This functionality will be implemented on Engine side and needed by user in really rare cases (ideally never).
+
 # Queries
 
 Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
