@@ -118,7 +118,9 @@ Querried Entities can have different combinations:
 So, we can distinguish two Entity combination selector types:
 1. Each - Rule is called for each Entity in this list
 1. Each with Each - Rules is called for each combination of Entities in given lists
-2. Custom - list of Entities is given to a Rule so user can implement custom iteration algorithm _(Maybe it's better to do separate iterator function? Can performance benefit from it?)_
+2. Custom - picked Entities are given to a Rule so user can implement custom iteration algorithm _(Maybe it's better to do separate iterator function? Can performance benefit from it?)_
+
+As result Rule should return list of command that Engine will use to create side-effects (update data).
 
 ## Full examples
 
