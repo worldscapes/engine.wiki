@@ -63,9 +63,11 @@ Important thing that rules should depend on query protocol and not on exact quer
 
 Condition can be checked at the moment of entity change and not every tick. This allows to save up a lot of processing and get great performance boost.
 
-As with Systems, Rules can influence each other, so their order plays large role. To minimize that, user should think of input data itself when creating Rules and not about where the data came from. 
+Order of Rules can play large role. To minimize that, user should think of input data itself when creating Rules and not about where the data came from. 
 
-Some rules depend on some special conditions, like damage happens only after a collision. Initial idea is to create Rule that checks collision and rules that handles it. But basis of pattern is that each Rule checks it's own condition. In this case collision should be checked in condition of a damage Rule. Since collision can be needed to checked in many places, we should abstract it as separate pure function that can be used inside of rules.
+Some rules depend on some special conditions, like damage happens only after a collision. To handle such situation Resources can be used to store additional information.
+
+As result Rule should return list of command that Engine will use to create side-effects (update data).
 
 ## _Thoughts on_ Rule Sets
 
@@ -115,12 +117,12 @@ Querried Entities can have different combinations:
 - Rule needs to check collisions for each combination of Entities with **Collider** component
 - Rule needs to do some hard calculations that can be optimized specifically on many Entities
 
-So, we can distinguish two Entity combination selector types:
+So, we can distinguish two Entity iteration types:
 1. Each - Rule is called for each Entity in this list
 1. Each with Each - Rules is called for each combination of Entities in given lists
 2. Custom - picked Entities are given to a Rule so user can implement custom iteration algorithm _(Maybe it's better to do separate iterator function? Can performance benefit from it?)_
 
-As result Rule should return list of command that Engine will use to create side-effects (update data).
+After Resources, Entities and iteration algorithm picked, Engine calls Rule accordingly.
 
 ## Full examples
 
