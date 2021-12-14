@@ -16,7 +16,7 @@ Events can be generated in:
 Events can be consumed in different layers: 
 * Networking layer (disconnect player command)
 * World simulation layer (Physics, player actions)
-* Presentational layer (e.g., camera movement, animation or model change based on input)
+* Preprocessing layer (e.g., camera movement, animation or model change based on input)
 
 Sometimes they can be only related to client-side or server-side. 
 Since events can be needed anywhere, each layer should take them as arguments and then return emmited events. Then engine propagates them to all targeted layers.
