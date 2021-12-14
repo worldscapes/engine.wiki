@@ -99,6 +99,8 @@ Command handler is simple structure that contains type of Command to be handled 
 
 This functionality will be implemented on Engine side and needed by user in really rare cases (ideally never).
 
+Since Commands describe all changes done to state, Engine doesn't need to do additional change detection and can save some processing time.
+
 # Queries
 
 Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
