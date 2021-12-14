@@ -77,6 +77,20 @@ By presentational context we mean:
 In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
 contexts at once in single player, to have different data sets for them, or to render them in several places.
 
+# Helper classes
+
+Though engine favors functional thinking, in many places helper classes can be used. 
+
+**Helper class** is a class that provides convinient way to create data structures. Why are they needed:
+1. Convinient way to create data structures
+2. Allow to check data type of object in runtime, because things as Type and Interface do not exist in runtime when using Typescript
+
+Another approach to do that could be builder functions that basically take data and return plain object, but this way data type cannot be checked and we need to check object structure or use magic strings, which complicates things.
+
+What deffers Helper classes from regular OOP approach?
+1. They should not rely on inheritance, since it brings a lot of complication and design problems into app. If many objects should have same structure, they should implement common interface. 
+2. They should not contain any logic at all. Everything it does is using constructor to create data structure to be used further, class is needed for type checking. **Any additional logic should be implemented elsewhere.**
+
 # Shared functionality
 
 Some functionaly is needed both on server and client, so it's designed such way it can be used in both places.
