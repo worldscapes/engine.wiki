@@ -62,6 +62,8 @@ Aso, different pipeline parts are not required to have same tickrate, they just 
 
 Those pipelines can run as separate applications and only connect by networking world state and events. Because of this, pipelines can have different tick rate. Since engine runs layers, it can monitor performance and set tickrate depending on performance of each part.
 
+All layers should only have one direction of data flow. The only exception is Network layer which is bidirectional protocol for data exchange between server and client.
+
 # Presentational context
 
 For each player we need to maintain it's own angle on game world.
