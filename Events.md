@@ -29,6 +29,8 @@ Some event characteristics will be described here to allow better understanding 
 
 Since events can be handled on different engine layers it's needed to be expicitely known where they should go. **But this should be defined not by logic that creates event, but user should in advance provide Engine routing informations which defines where each event is needed.**
 
+It gives additional sequrity layer so Engine will remove any not registered events on Server automatically.
+
 **Example:**  
 * User clicks on unit. This generates event telling preprocessing layer that some entity was clicked.  
   Preprocessing layer movement rule takes entity that was clicked and caches it's information to apply subsequent movement input to this exact entity.
