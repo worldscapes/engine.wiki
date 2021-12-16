@@ -36,6 +36,8 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
         - **Takes**: events, world state, user info
         - **Returns**: new events, framed world state
     - Translation layer - translates server data into messages that will be sent by network
+        - **Takes**: data to be sent from server
+        - **Returns**: data as messages
     - Server networking layer - handles client connection, sends messages to client
   
 - Client-side
