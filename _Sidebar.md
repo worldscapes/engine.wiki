@@ -3,7 +3,7 @@
 * Architecture
   * [Terms](./Terms)
   * [Overview](./Overview)
-  * [Event](./Event)
+  * [Event](./Events)
   * [Networking](./Networking)
   * [Server side](./Server-side)
   * [Client side](./Client-side)
