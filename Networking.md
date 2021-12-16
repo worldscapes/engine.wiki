@@ -15,6 +15,11 @@ Each implementation of networking layer should consist of two parts:
 
 Networking adapters are only responsible for interchanging data between Client and Server, data itself should be translated (transformed) into messages by separate abstraction layer. This layer takes data and converts it into different types of messages or decodes messages back to data.
 
+# Server
+
+Networking server is special because it can send data to different clients. 
+This is why data is passed with client info (id) to networking server. All needed client data is contained inside so it will automatically find needed connection and use it.
+
 # Features 
 
 List of features expected from networking layer:
