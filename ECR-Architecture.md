@@ -85,15 +85,16 @@ Resources allow simulation to store and use additional data without losing benef
 
 Each Rule can request it's own unique local resource that can be used as cache.
 
-# Events
+# Rule Side-effects
 
-Event is objects that describe side-effect which rule wants to do. For example:
+For side-effects like changing world state rules use Events. This allows Rules to do changes while staying completely pure.
+
+Events describe side-effect which rule wants to do. For example:
 - Create entity, delete entity
 - Update component, add component
 - Update resource.
 - Save game, load game
 
-Events are needed in Rules to allow changes while keeping Rules completely pure.
 
 # Queries
 
