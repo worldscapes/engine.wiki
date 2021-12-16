@@ -12,6 +12,8 @@ Also, some entities exist only client-side (for example, camera). So, their logi
 
 Presentation logic is client-side logic that take resulting world state from preprocessing layer and presents it to user.
 
+Presentation side should be described and built as separate part while Engine can be tested with some simplified version of it.
+
 ## Clent presentation feature domains
 
 - Audio
