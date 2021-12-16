@@ -47,11 +47,9 @@ Data flow is organized as pipeline. Pipeline is split by layers, each layer targ
     - Preprocessing (Client World Simulation) layer - keeps client entities, updates client world state
         - **Takes**: events, current clent world state
         - **Returns**: new events, updated client world state
-    - Display layer - displays world state to player and receives input
+    - Display layer - displays world state to player and receives input  
             - **Takes**: current client world state
             - **Returns**: user input events
-
-
 
 Layers are not also of each other, they are organized and interconnected by engine itself. Basically, layers take input and produce output by chain each tick. It's needed to improve engine extensibility and make it easier to think about layers.
 
