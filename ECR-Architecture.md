@@ -21,7 +21,7 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 >   Primary goal of Engine is to be extensible, it's not intended to be used in performance-heavy projects.
 > </details>
 
-ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Some data in scene does not belong to Entities, so it's held in Resources. Simulation is done using Rules. Each Rule describes Entities and Resources it needs as input, condition which defines when Rule should be applied and logic that generates changes. All changes are done using Commands, which are objects returned from a Rule.
+ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Some data in scene does not belong to Entities, so it's held in Resources. Simulation is done using Rules. Each Rule describes Entities and Resources it needs as input, condition which defines when Rule should be applied and logic that generates changes. All changes are done using Events, which are returned from a Rule.
 
 **Entity** - numeric ID which represents game world entity and groups components related to it. Id is needed to refer entities.  
 **Component** - plain structure that contains data of game world entity.  
@@ -66,7 +66,7 @@ Order of Rules can play large role. To minimize that, user should think of input
 
 Some rules depend on some special conditions, like damage happens only after a collision. To handle such situation Resources can be used to store additional information.
 
-As result Rule should return list of command that Engine will use to create side-effects (update data).
+As result Rule should return list of Events that Engine will use to create side-effects (update data).
 
 ## _Thoughts on_ Rule Sets
 
@@ -85,25 +85,6 @@ Resources allow simulation to store and use additional data without losing benef
 
 Each Rule can request it's own unique local resource that can be used as cache.
 
-# Commands
-
-Command is objects that describe side-effect which rule wants to do. For example:
-- Create entity, delete entity
-- Update component, add component
-- Update resource.
-- Save game, load game
-
-Commands are needed to allow Rules generate changes while keeping them completely pure.
-
-## Command handler
-
-Engine should allow easy addition of new Commands, so we have Command handler. To add new Command we can simply implement new Command handler and inject it into an Engine.
-Command handler is simple structure that contains type of Command to be handled and function that takes world state and applies real changes to it. This is where actual side effects happen.
-
-This functionality will be implemented on Engine side and needed by user in really rare cases (ideally never).
-
-Since Commands describe all changes done to state, Engine doesn't need to do additional change detection and can save some processing time. Comand handler should take care of it and return updated state, that can be framed and shared with clients.
-
 # Queries
 
 Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
@@ -119,7 +100,7 @@ Entities are picked using given component requirements. Entitiy can be required 
 3. Their OR and AND combinations
 
 HAVE components are not passed to Rule, but are required to exist on entity Archetype. 
-If user marked it as READ, it will be passed to function, but returning update command for it will raise exception. If user wants to update component it should be marked as WRITE.
+If user marked it as READ, it will be passed to function, but returning update Event for it will raise exception. If user wants to update component it should be marked as WRITE.
 
 After Engine picked entities it iterates over them according to Combination selector.
 Querried Entities can have different combinations:
