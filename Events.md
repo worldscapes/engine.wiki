@@ -19,7 +19,7 @@ Since Events describe all changes done to state, Engine doesn't need to do addit
 
 Events can be generated in:
 
-* World simulation layer (collision, player died event)
+* World simulation layer (Events that update resources, components or entities)
 * Validation layer (disconnect player command because of suspicious player activity)
 * Networking layer (player connected, player disconnected, new message recieved) both on Server and Client
 * Preprocessing (Client World Simulation) layer
@@ -28,9 +28,10 @@ Events can be generated in:
 
 # Consumption
 
-Events can be consumed in different layers: 
+Events can be handled in different layers: 
+
 * Networking layer (disconnect player command)
-* World simulation layer (Physics, player actions)
+* World simulation layer (Player actions, world changes)
 * Preprocessing layer (e.g., camera movement, animation or model change based on input)
 
 Sometimes they can be only related to client-side or server-side. 
