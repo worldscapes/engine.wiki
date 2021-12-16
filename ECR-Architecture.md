@@ -85,6 +85,16 @@ Resources allow simulation to store and use additional data without losing benef
 
 Each Rule can request it's own unique local resource that can be used as cache.
 
+# Events
+
+Event is objects that describe side-effect which rule wants to do. For example:
+- Create entity, delete entity
+- Update component, add component
+- Update resource.
+- Save game, load game
+
+Events are needed in Rules to allow changes while keeping Rules completely pure.
+
 # Queries
 
 Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
