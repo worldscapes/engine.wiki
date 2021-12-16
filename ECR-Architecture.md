@@ -27,7 +27,6 @@ ECR pattern is needed to organize data and logic. It describes world state as st
 **Component** - plain structure that contains data of game world entity.  
 **Rule** - structure that describes how game world should change.  
 **Resource** - singleton object that holds some data and can be requested by system if needed.  
-**Command** - object that notifies Engine about some change or action it needs to do
 
 Generally, user extends game this way:
 * Create / change components to describe game objects in more wide way, add some additional properties to them
