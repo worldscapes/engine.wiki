@@ -1,14 +1,12 @@
-# World simulation layer
+# Simulation layer
 
-World layer contains game world state as single data structure. Its responsibility is to process and update it
-according to events that come from Event layer. 
+Simulation layer contains game world state. Its responsibility is to process and update it with time according to events that come from client.
 
-After World layer processed all events, world state snapshot goes to Clent side.
+After Simulation layer processed all events, world state snapshot goes to Clent side.
 
-Except event processing, World state changes can be driven by recurring tasks that do updates with time.
+Except Events, Simulation can be driven by recurring Rules that do updates with time.
 
-World layer passes only updates to presentation layer, so it compares new state value after applying all changes
-with old state.
+Server-side passes only updates to client-side, so it does change detection.
 
 ## Domains
 
@@ -17,15 +15,6 @@ with old state.
     - Physics
     - User Input reactions
 - World persistence
-
-## Architecture
-
-World layer keeps world state in a single structure.
-Structure is Record with Entities, each Entity is a set of Components handled by Systems.
-
-Systems perform changes of world state. They are pure functions, that take world state and any needed extra data, and returns updated copy of it. Those functions can be closured by container functions to provide additional cache. 
-
-Since systems are pure functions, they can be easily covered with tests.
 
 ### Server Engine Example
 
