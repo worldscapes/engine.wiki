@@ -1,7 +1,6 @@
 Placeholder for project roadmap
 
-Server side:
-- Simulation:
+- Server-side simulation:
   - ECR:
     - Entities
     - Components
@@ -16,7 +15,13 @@ Server side:
   - Server base
   - Client base
   - Connection
+  - Messages
   - Time synchronization
   - Ping test
   - Translation
-  - Transfering commands
+  - Sending server world state (Temporary)
+  - Sending commands from client
+- Validation layer
+- Client-side simulation
+- Display
+  - Abstraction to give world state and receive commands
