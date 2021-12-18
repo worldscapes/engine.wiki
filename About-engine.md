@@ -3,13 +3,14 @@
 Worldscapes Engine is data-driven framework for game development. It wraps Babylon.js to use it in presentation 
 layer.
 
-# Engine goals
+# About Engine
 
-* **Structured** - Provide architecture for game development as complete customizable solution, both for online or single player games
-* **Minimalistic** - Engine core designed to be simple and easy to use
-* **Immutable** - Engine maintains Component immutability to avoid state inconsistence bugs and make logic more predictable / testable
-* **Flexible** - Engine allows customization by replacing different parts
-* **Distributed** - Easy multiplayer configuration from the box
+* **Structured** - provides complete architecture for game developement
+* **Minimalistic** - designed to be simple in usage
+* **Pure** - encourages keeping logic pure, which gives more consistency and simplifies testing
+* **Flexible** - allows customization by injecting logic and replacing some engine parts
+* **Distributed** - multiplayer built into engine core and can be used from a box
+* **Transparent** - most parts of pipeline can be easily benchmarked for optimization and good performance overview
 
 # Features
 
