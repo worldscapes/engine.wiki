@@ -6,13 +6,16 @@ Placeholder for project roadmap
     - Components
     - Resources
     - Rules
+      - Rule basis
+      - Custom rule injection
       - Queries
         - By entity components
         - Iteration modifiers
       - Conditions
       - Body
   - Commands
-    - Rule world updates
+    - Custom command handler injection
+    - Rule world update handlers
 - Framing 
   - Abstraction basis
 - Merging
