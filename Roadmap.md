@@ -7,13 +7,19 @@ Placeholder for project roadmap
     - Resources
     - Rules
       - Queries
+        - By entity components
+        - Iteration modifiers
       - Conditions
       - Body
   - Commands
     - Rule world updates
+- Framing 
+  - Abstraction basis
+- Merging
+  - Abstraction basis
 - Network
-  - Server base
-  - Client base
+  - Server basis
+  - Client basis
   - Connection
   - Messages
   - Time synchronization
