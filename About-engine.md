@@ -8,9 +8,9 @@ layer.
 * **Structured** - provides complete architecture for game developement
 * **Minimalistic** - designed to be simple in usage
 * **Pure** - encourages keeping logic pure, which gives more consistency and simplifies testing
-* **Flexible** - allows customization by injecting logic and replacing several engine parts
+* **Flexible** - allows customization by injecting logic and replacing engine parts
 * **Distributed** - multiplayer built into engine core and can be used from a box
-* **Transparent** - most parts of pipeline can be easily benchmarked for optimization and good performance overview
+* **Transparent** - most parts of pipeline can be easily benchmarked for optimization and performance overview
 
 # Features
 
