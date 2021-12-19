@@ -1,5 +1,8 @@
 Placeholder for project roadmap
 
+- General structure
+  - Server object
+  - Client object
 - Server-side simulation:
   - ECR:
     - Entities
