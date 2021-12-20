@@ -6,7 +6,7 @@ Trying to think over everything before doing can lead to wrong design solutions 
 
 To avoid such problems, development should be based on iterations:
 1) Describe all thoughts about feature / problem in appropriate documentation article
-2) Implement basic implementation / solution which is not optimized and can be easily replaced later
+2) Do basic implementation / solution which is not optimized and can be easily replaced later
 3) Repeat again
 
 Imporant point is that all features should be documented before implementation.
