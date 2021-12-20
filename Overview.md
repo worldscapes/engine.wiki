@@ -12,6 +12,8 @@ Main game world simulation runs server-side. Simulation uses [ECR Architecture](
 
 After simulation, Engine passes updated world state from server-side to client-side using [Networking](./Networking).
 
+Then world state update is applied to client world state.
+
 Then client-side runs it's own simulation to process world state before it's displayed. This simulation can include some entities that do not exist on server-side (e.g. cameras, effects).
 
 After the processing, client world state goes to presentation layer. This is logic that displays world to user, collects his input and returns commands to be executed in Engine. 
