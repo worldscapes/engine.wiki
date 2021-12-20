@@ -15,9 +15,9 @@ Imporant point is that all features should be documented before implementation.
 
 - General structure
   - Server object
-    - Update ticks
+    - Basic update ticks
   - Client object
-    - Update ticks
+    - Basic update ticks
   - Error handling
 - Server-side simulation:
   - ECR:
