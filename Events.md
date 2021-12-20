@@ -15,18 +15,23 @@ This functionality will be implemented on Engine side and needed by user in real
 
 Since Events describe all changes done to state, Engine doesn't need to do additional change detection and can save some processing time. Comand handler should take care of it and return updated state, that can be framed and shared with clients.
 
-# Generation
+
+# Even flow
+
+This is part where event flow should be described
+
+## Generation
 
 Events can be generated in:
 
-* World simulation layer (Events that update resources, components or entities)
+* World simulation layer (Events that update resources, components or entities) 
 * Validation layer (disconnect player command because of suspicious player activity)
 * Networking layer (player connected, player disconnected, new message recieved) both on Server and Client
 * Preprocessing (Client World Simulation) layer
 * Display layer (disconnect because of critical error)
 * Input Mapping layer (move forward, move backward)
 
-# Consumption
+## Consumption
 
 Events can be handled in different layers: 
 
@@ -37,11 +42,11 @@ Events can be handled in different layers:
 Sometimes they can be only related to client-side or server-side. 
 Since events can be needed anywhere, each layer should take them as arguments and then return emmited events. Then engine propagates them to all targeted layers.
 
-## Event description:
+# Event description:
 
 Some event characteristics will be described here to allow better understanding of design principles.
 
-### Events are routed
+## Events are routed
 
 Since events can be handled on different engine layers it's needed to be expicitely known where they should go. **But this should be defined not by logic that creates event, but user should in advance provide Engine routing informations which defines where each event is needed.**
 
@@ -54,7 +59,7 @@ It gives additional sequrity layer so Engine will remove any not registered even
 * User changes game speed modifier from 1x to x3 in UI. This generates change game speed event which goes to server.
   On server game time rule takes this event and changes apropriate component on game time entity so now time goes 3 times faster.
 
-### Events are time bound 
+## Events are time bound 
 
 Since events can be viable for one frame only or it might be improtant when they where created, they need to keep time when they where emitted.
 
@@ -62,7 +67,7 @@ Since events can be viable for one frame only or it might be improtant when they
 * World layer rule generates event which tells that character was killed. This event is viable for next frame only, so other rules use this information to do their own stuff and trigger some ingame progress or clean up this entity if needed.
 * User did several input actions in one frame. Rule received them all, but they are incompatible, so it takes latest event only.
 
-### Events can be part of the game world
+## Events can be part of the game world
 
 Some entities just describe temporary incidents of the game world. Those events usually don't need to be serialized.
 
