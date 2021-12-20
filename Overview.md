@@ -132,11 +132,6 @@ const engine = new WorldscapesEngine({
   // Network server implementation that will be used by Engine
   networkServer: new NetworkServer(),
 
-  // List of systems for pipeline, in order of execution
-  systemsPipeline: [
-    buildDamageSystem({ enableLogging: true }),
-  ],
-
   // Function that will handle errrors if they happen inside of entity
   errorHandlerWrap: callback => {
     try {
@@ -149,4 +144,8 @@ const engine = new WorldscapesEngine({
     }
   }
 });
+
+engine
+  .addRule(buildDamageRule({ enableLogging: true }))
+  .run();
 ```
