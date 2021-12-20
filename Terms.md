@@ -11,3 +11,5 @@ This article descibes terms used in wiki.
 **ECS** - refers to Entity Component System, archetectural pattern mainly used in game developement.
 
 **Pure** - function or logic that meet [special requirements](https://en.wikipedia.org/wiki/Pure_function). It helps to guarantee that they are easily testable, predictable and do not break any other logic.
+
+**Command** - refers to Event which is expected to trigger built-in or injected Command handler
