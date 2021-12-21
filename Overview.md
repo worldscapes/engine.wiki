@@ -80,17 +80,25 @@ By presentational context we mean:
 In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
 contexts at once in single player, to have different data sets for them, or to render them in several places.
 
-# Helper classes
+# Classes 
 
-Though engine favors functional thinking, in many places helper classes can be used. 
+Though engine favors functional thinking, in many places classes can be used. Here are described most common usage cases.
 
-**Helper class** is a class that provides convinient way to create data structures. Why are they needed:
-1. Convinient way to create data structures
+# API objects
+
+**API object** is a singleton object which encapsulates logic related to some responsibility with state needed for it. It's needed to provide API to interact with encapsulated logic while having it abstracted.
+
+While state encapsulation can be done using closures, it's much easier to work with objects when making APIs. This way we see object as namespace or module.
+
+# Structures
+
+**Structure** is a class that provides convinient way to create data structures. Why are they needed:
+1. Convinient way to create objects
 2. Allow to check data type of object in runtime, because things as Type and Interface do not exist in runtime when using Typescript
 
 Another approach to do that could be builder functions that basically take data and return plain object, but this way data type cannot be checked and we need to check object structure or use magic strings, which complicates things.
 
-What deffers Helper classes from regular OOP approach?
+What deffers Structures from regular OOP classes?
 1. They should not rely on inheritance, since it brings a lot of complication and design problems into app. If you just need polymorphism without type checking, you can implement common interface. 
 2. They should not contain any logic at all. Everything it does is using constructor to create data structure to be used further, class is needed for type checking. **Any additional logic should be implemented elsewhere.**
 
