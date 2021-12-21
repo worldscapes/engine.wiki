@@ -14,11 +14,14 @@ Imporant point is that all features should be documented before implementation.
 # Roadmap
 
 - General structure
-  - Server object
+  - Server side
+    - ~~API Object~~
     - ~~Basic update ticks~~
-  - Client object
+  - Client side
+    - API Object
     - Basic update ticks
   - Event distribution
+    - API Object
   - Error handling
 - Server-side simulation:
   - ECR:
