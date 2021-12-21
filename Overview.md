@@ -65,21 +65,6 @@ Those pipelines can run as separate applications and only connect by networking 
 
 All layers should only have one direction of data flow. The only exception is Network layer which is bidirectional protocol for data exchange between server and client.
 
-# Presentational context
-
-For each player we need to maintain it's own angle on game world.
-
-Presentational context is collective term that describes everything that's related to single client.
-
-By presentational context we mean:
-- Client information that is held on server and used to frame data for this client
-- Framed world state that is passed to client-side
-- Сlient-side state (e.g., camera entities)
-- Objects that support presentation (Actual Babylon.js presentation objects)
-
-In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
-contexts at once in single player, to have different data sets for them, or to render them in several places.
-
 # Class patterns
 
 Though engine favors functional thinking, in many places patterns based on classes can be used. Here are described most common usage cases.
@@ -101,13 +86,6 @@ Another approach to do that could be builder functions that basically take data 
 What deffers Structures from regular OOP classes?
 1. They should not rely on inheritance, since it brings a lot of complication and design problems into app. If you just need polymorphism without type checking, you can implement common interface. 
 2. They should not contain any logic at all. Everything it does is using constructor to create data structure to be used further, class is needed for type checking. **Any additional logic should be implemented elsewhere.**
-
-# Shared functionality
-
-Some functionaly is needed both on server and client, so it's designed such way it can be used in both places.
-
-- [Networking](./Networking) - is implemened as abstraction that gives one part to server (NetworkingServer) and another one to client (NetworkingClient)
-- Error handling - is implemented as wrapper that can wrap any functions used by Engine and provide customizable Error reporting
 
 # Server-side and Client-side
 
