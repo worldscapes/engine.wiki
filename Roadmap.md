@@ -18,6 +18,7 @@ Imporant point is that all features should be documented before implementation.
     - ~~Basic update ticks~~
   - Client object
     - Basic update ticks
+  - Event distribution
   - Error handling
 - Server-side simulation:
   - ECR:
