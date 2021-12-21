@@ -16,9 +16,9 @@ This functionality will be implemented on Engine side and needed by user in real
 Since Events describe all changes done to state, Engine doesn't need to do additional change detection and can save some processing time. Comand handler should take care of it and return updated state, that can be framed and shared with clients.
 
 
-# Even flow
+# Event flow
 
-This is part where event flow should be described
+Engine receives events from other layers and wraps them to define from where event came and where it needs to be passed. Then events are held in special container which allows to manage events and request events needed for some special location. It allows to abstract event transporting and make it clearer.
 
 ## Generation
 
