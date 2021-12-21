@@ -80,9 +80,9 @@ By presentational context we mean:
 In multiplayer, each player has their own presentational context. Also, it's possible to have many presentational
 contexts at once in single player, to have different data sets for them, or to render them in several places.
 
-# Classes 
+# Class patterns
 
-Though engine favors functional thinking, in many places classes can be used. Here are described most common usage cases.
+Though engine favors functional thinking, in many places patterns based on classes can be used. Here are described most common usage cases.
 
 # API objects
 
