@@ -9,6 +9,9 @@
   * [Client side](./Client-side)
   * [ECR Architecture](./ECR-Architecture)
   * [Time](./Time)
+  * [Error handling](./Error-handling)
+  * [Testing](./Testing)
+  * [Benchmarking](./Benchmarking)
 * Implementation
   * ECR Implementation
     * [Entity](./Entity)
