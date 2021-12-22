@@ -4,6 +4,7 @@
   * [Terms](./Terms)
   * [Overview](./Overview)
   * [Events](./Events)
+  * [Commands](./Commands)
   * [Networking](./Networking)
   * [Server side](./Server-side)
   * [Client side](./Client-side)
