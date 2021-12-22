@@ -75,6 +75,12 @@ Though engine favors functional thinking, in many places patterns based on class
 
 While state encapsulation can be done using closures, it's much easier to work with objects when making APIs. This way we see object as namespace or module.
 
+When using API objects entities should rely on dependency injection. Actual API object can be created in entity itself, but there still should be way to probide custom implementation from outside.
+
+```typescript
+constructor(private ecr: ECR = new ECR()) {}
+```
+
 # Structures
 
 **Structure** is a class that provides convinient way to create data structures. Why are they needed:
