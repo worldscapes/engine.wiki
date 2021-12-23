@@ -95,9 +95,9 @@ For side-effects like changing world state rules use Events. This allows Rules t
 
 Events describe side-effect which rule wants to do. For example:
 - Create entity, delete entity
-- Update component, add component
-- Update resource.
-- Save game, load game
+- Add, update, remove component
+- Add, update, remove resource
+- Save game snapshot, load game snapshot
 
 
 # Queries
