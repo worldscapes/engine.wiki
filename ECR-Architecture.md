@@ -47,6 +47,18 @@ Entities can be initialized as pre-defined Archetypes or created by combining Co
 - Components need to be designed carefully, as rules depend on their structure and will need to be changed when components change
 - Order of rule execution can change overall behaviour and need to be handled by engine user
 
+# Resources 
+
+Resource is structure that is not related to any entities in scene. Each resource has it's unique name and contains data. Data can be some general game information, structure with events, etc.
+
+Resources allow simulation to store and use additional data without losing benefit of pure Rules. You can think of them as singleton components that can be requested directly.
+
+Each Rule can request it's own unique local resource that can be used as cache.
+
+# Store
+
+Store is API object that decides how state is stored and querried. It's needed to provide additional abstraction layer over state structure, so we can change it while Commands and Queries are unchanged.
+
 # Rules
 
 **Rule** - structure that describe change and conditions when this change should happen. Rule iterates over components each tick and updates them accordingly.
@@ -76,14 +88,6 @@ To solve this, we can group those rules as RuleSets, which are basically array o
 Rules can be grouped into role sets for several reasons:
 1. Improved semantic structure
 2. Easier rule management
-
-# Resources 
-
-Resource is structure that is not related to any entities in scene. Each resource has it's unique name and contains data. Data can be some general game information, structure with events, etc.
-
-Resources allow simulation to store and use additional data without losing benefit of pure Rules. You can think of them as singleton components that can be requested directly.
-
-Each Rule can request it's own unique local resource that can be used as cache.
 
 # Rule Side-effects
 
