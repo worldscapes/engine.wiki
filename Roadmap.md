@@ -25,6 +25,8 @@ Imporant point is that all features should be documented before implementation.
   - Error handling
 - Server-side simulation:
   - ECR:
+    - Store 
+      - Standartized snapshot
     - Entities
     - Components
     - Resources
