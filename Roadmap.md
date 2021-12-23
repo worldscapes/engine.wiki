@@ -29,8 +29,8 @@ Imporant point is that all features should be documented before implementation.
     - Components
     - Resources
     - Rules
-      - Rule basis
-      - Custom rule injection
+      - ~~Rule basis~~
+      - ~~Custom rule injection~~
       - Queries
         - By entity components
         - Iteration modifiers
