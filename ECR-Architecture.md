@@ -59,6 +59,8 @@ Each Rule can request it's own unique local resource that can be used as cache.
 
 Store is API object that decides how state is stored and querried. It's needed to provide additional abstraction layer over state structure, so we can change it while Commands and Queries are unchanged.
 
+It's done as abstract class and can have different implementations to optimize performance for specific game needs.
+
 # Rules
 
 **Rule** - structure that describe change and conditions when this change should happen. Rule iterates over components each tick and updates them accordingly.
