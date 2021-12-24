@@ -134,6 +134,16 @@ So, we can distinguish two Entity iteration types:
 
 After Resources, Entities and iteration algorithm picked, Engine calls Rule accordingly.
 
+## _Thoughts on_ Queries
+
+When many query lists are need to be iterated in combinations, we might need to check it in several levels of detail.
+
+The 1st level is each entity list itself. It can greatly reduce number of combinations that needs to be processed in 2nd level. 
+So, if we request several lists of different entities, we can filter each list separately.
+
+The 2nd level uses data in combination. Here we can combine those lists or do some other processing and check which pairs of entities need to be processed by rule.
+This level returns array of values to be passed into Rule body itself. By that we reduce number of resulting combinations to be processed in Rule and also allow user to do more complex combining logic when needed.
+
 ## Full examples
 
 1. Call health regeneration rule with `(ONE READ Time) with (EACH HAS Npc AND WRITE Health)`  
