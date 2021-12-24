@@ -25,22 +25,23 @@ Imporant point is that all features should be documented before implementation.
   - Error handling
 - Server-side simulation:
   - ECR:
-    - Store 
+    - ~~Store~~
       - Standartized snapshot
-    - Entities
-    - Components
-    - Resources
-    - Rules
+    - ~~Entities~~
+    - ~~Components~~
+    - ~~Resources~~
+    - ~~Rules~~
       - ~~Rule basis~~
       - ~~Custom rule injection~~
       - Queries
         - By entity components
         - Iteration modifiers
       - Conditions
-      - Body
+      - ~~Body~~
   - Commands
     - Custom command handler injection
     - Rule world update handlers
+
 - Framing 
   - Abstraction basis
 - Merging
