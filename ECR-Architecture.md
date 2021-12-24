@@ -142,7 +142,7 @@ The 1st level is each entity list itself. It can greatly reduce number of combin
 So, if we request several lists of different entities, we can filter each list separately.
 
 The 2nd level uses data in combination. Here we can combine those lists or do some other processing and check which pairs of entities need to be processed by rule.
-This level returns array of values to be passed into Rule body itself. By that we reduce number of resulting combinations to be processed in Rule and also allow user to do more complex combining logic when needed.
+This level returns array of values to be passed into Rule body itself. By that we reduce number of resulting combinations to be processed in Rule and also allow user to do more complex combining logic when needed. For example, it can help when we need to process one entity list, but form pairs inside of it.
 
 ## Full examples
 
