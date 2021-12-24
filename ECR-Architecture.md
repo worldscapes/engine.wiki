@@ -101,53 +101,41 @@ Events describe side-effect which rule wants to do. For example:
 - Add, update, remove resource
 - Save game snapshot, load game snapshot
 
-
 # Queries
 
 Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
 
-At first, Rule request some resource to run. Resources are reffered by name.
+At first, Rule queries resource to run. Resources are reffered by the name. Resources also use points 3, 4, 5 from below.
 
-At second, Rule needs to request Entities.
+At second, Rule describes needed Entities so Engine can provide them. Many different Entity lists can be requested at once.
 
-Entities are picked using given component requirements. Entitiy can be required to: 
-1. HAVE component A (But if won't be read or changed)
-3. READ component C
-3. WRITE component D
-3. Their OR and AND combinations
+Entities are found by their component structure. Possible options are: 
+1. check entity to HAVE component A (It should exists but won't be passed to Rule body or conditions)
+2. check entity to NOT HAVE component B
+3. allow rule to CHECK component C (it will be checked by Rule condition, but not needed in rule itself)
+4. allow rule to READ component D (it will be needed in rule by the time of change)
+5. allow rule to WRITE component E (rule will return command to update this component)
 
 HAVE components are not passed to Rule, but are required to exist on entity Archetype. 
-If user marked it as READ, it will be passed to function, but returning update Event for it will raise exception. If user wants to update component it should be marked as WRITE.
+READ and WRITE options are needed to allow Engine to do parallelization of several rules.
 
-After Engine picked entities it iterates over them according to Combination selector.
-Querried Entities can have different combinations:
-- Rule needs to update **Time** resource
-- Rule needs to resurrect every Entity with **Npc** and **Health** components
-- Rule needs read **Events** resource to move each Entity with **Body** component
-- Rule needs to check collisions for each combination of Entities with **Collider** component
-- Rule needs to do some hard calculations that can be optimized specifically on many Entities
+After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition checking.
 
-So, we can distinguish two Entity iteration types:
-1. Each - Rule is called for each Entity in this list
-1. Each with Each - Rules is called for each combination of Entities in given lists
-2. Custom - picked Entities are given to a Rule so user can implement custom iteration algorithm _(Maybe it's better to do separate iterator function? Can performance benefit from it?)_
+# Condition filtering
 
-After Resources, Entities and iteration algorithm picked, Engine calls Rule accordingly.
+After Engine picked Entity lists it checks conditions on every entity to filter them. It can give large performance boost (reduces number of combinations in next step), but is not required.
 
-## _Thoughts on_ Queries
+If Rule requested several lists with different entities, each list is filtered separately.
 
-When many query lists are need to be iterated in combinations, we might need to check it in several levels of detail.
+# Combination filtering
 
-The 1st level is each entity list itself. It can greatly reduce number of combinations that needs to be processed in 2nd level. 
-So, if we request several lists of different entities, we can filter each list separately.
+After condition filtering we combine Entities. They are passed into combination filtering function which restructures them (makes pairs or just does some more complex filtering which involves several Entity types).
 
-The 2nd level uses data in combination. Here we can combine those lists or do some other processing and check which pairs of entities need to be processed by rule.
-This level returns array of values to be passed into Rule body itself. By that we reduce number of resulting combinations to be processed in Rule and also allow user to do more complex combining logic when needed. For example, it can help when we need to process one entity list, but form pairs inside of it.
+Combination filtering returns array of values which will be passed into Rule body itself. 
 
-## Full examples
+It's needed reduce number of resulting combinations which are processed in Rule and also allow user to do more complex combining logic when needed. For example, it can help when we need to process one entity list, but form pairs inside of it.
 
-1. Call health regeneration rule with `(ONE READ Time) with (EACH HAS Npc AND WRITE Health)`  
-This rule called for each combination of Entity with Time component (to read) and every Entity with Health component (to write) and Npc (just checked).
+Since we do it outside of Rule, Engine can use this information in between to do additional optimizations.
 
 # Optimization
 
