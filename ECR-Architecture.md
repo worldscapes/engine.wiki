@@ -121,13 +121,13 @@ READ and WRITE options are needed to allow Engine to do parallelization of sever
 
 After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition checking.
 
-# Condition filtering
+## Condition filtering
 
 After Engine picked Entity lists it checks conditions on every entity to filter them. It can give large performance boost (reduces number of combinations in next step), but is not required.
 
 If Rule requested several lists with different entities, each list is filtered separately.
 
-# Combination filtering
+## Combination filtering
 
 After condition filtering we combine Entities. They are passed into combination filtering function which restructures them (makes pairs or just does some more complex filtering which involves several Entity types).
 
