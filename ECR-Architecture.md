@@ -61,6 +61,8 @@ Store is API object that decides how state is stored and querried. It's needed t
 
 It's done as abstract class and can have different implementations to optimize performance for specific game needs.
 
+Store implements queries using Observer pattern, which allows Store to contain and update query result when needed using custom algorithms while also allowing Simulation to read it at any time.
+
 # Rules
 
 **Rule** - structure that describe change and conditions when this change should happen. Rule iterates over components each tick and updates them accordingly.
