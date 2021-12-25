@@ -103,13 +103,13 @@ Events describe side-effect which rule wants to do. For example:
 
 # Queries
 
-Rules need some mechanism to describe set of data needed for processing. This processing is done by engine, but it needs enough information from rule to find and optimize data set accordingly.
+Rules need some mechanism to describe set of data needed for processing. Data is searched by engine, but it needs enough information to find and optimize data set accordingly. Rules use queries to provide this information.
 
-At first, Rule queries resource to run. Resources are reffered by the name. Resources also use points 3, 4, 5 from below.
+At first, Rule can query resource to run. Resources are reffered by the name and given to rule as single object.
 
-At second, Rule describes needed Entities so Engine can provide them. Many different Entity lists can be requested at once.
+At second, Rule can query lists of Entities. Each list consists of many Entities with same structure.
 
-Entities are found by their component structure. Possible options are: 
+Entities are searched by their components. Possible options are: 
 1. check entity to HAVE component A (It should exists but won't be passed to Rule body or conditions)
 2. check entity to NOT HAVE component B
 3. allow rule to CHECK component C (it will be checked by Rule condition, but not needed in rule itself)
@@ -119,23 +119,26 @@ Entities are found by their component structure. Possible options are:
 HAVE components are not passed to Rule, but are required to exist on entity Archetype. 
 READ and WRITE options are needed to allow Engine to do parallelization of several rules.
 
-After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition checking.
+For Resources we also use CHECK, READ and WRITE.
+
+After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition filtering.
 
 ## Condition filtering
 
-After Engine picked Entity lists it checks conditions on every entity to filter them. It can give large performance boost (reduces number of combinations in next step), but is not required.
+After Engine picked Entity lists it checks conditions on every entity to filter them. It can give large performance boost (reduces number of combinations in next step), but is not required for user to define those conditions.
 
 If Rule requested several lists with different entities, each list is filtered separately.
 
-## Combination filtering
+## Combination
 
-After condition filtering we combine Entities. They are passed into combination filtering function which restructures them (makes pairs or just does some more complex filtering which involves several Entity types).
+After condition filtering we combine Entities. They are passed into combination function which restructures them (removes not needed data, makes pairs or just does some preprocessing which involves several Entity types).
 
-Combination filtering returns array of values which will be passed into Rule body itself. 
+Combination function returns array of values which will be passed into Rule body itself. 
 
-It's needed reduce number of resulting combinations which are processed in Rule and also allow user to do more complex combining logic when needed. For example, it can help when we need to process one entity list, but form pairs inside of it.
+Combination function needed reduce number of resulting combinations which are processed in Rule and also allow user to do more complex combining logic when needed. For example, it can help when we need to process one entity list, but form pairs inside of it.
+You can think of it as that we do iteration outside of actual rule to check conditions, and later we just call our rule for different entities.
 
-Since we do it outside of Rule, Engine can use this information in between to do additional optimizations.
+Since we do it outside of Rule, Engine can get more information before rule processing to do additional optimizations.
 
 # Optimization
 
