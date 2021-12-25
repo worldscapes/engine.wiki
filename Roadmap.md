@@ -34,14 +34,14 @@ Imporant point is that all features should be documented before implementation.
       - ~~Rule basis~~
       - ~~Custom rule injection~~
       - Queries
-        - By entity components
-        - Iteration modifiers
+        - Component lookup
+        - Combination function
+        - Filtering
       - Conditions
       - ~~Body~~
   - Commands
     - Custom command handler injection
     - Rule world update handlers
-
 - Framing 
   - Abstraction basis
 - Merging
