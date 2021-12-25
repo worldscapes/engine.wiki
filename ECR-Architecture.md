@@ -110,11 +110,11 @@ At first, Rule can query resource to run. Resources are reffered by the name and
 At second, Rule can query lists of Entities. Each list consists of many Entities with same structure.
 
 Entities are searched by their components. Possible options are: 
-1. check entity to HAVE component A (It should exists but won't be passed to Rule body or conditions)
-2. check entity to NOT HAVE component B
-3. allow rule to CHECK component C (it will be checked by Rule condition, but not needed in rule itself)
-4. allow rule to READ component D (it will be needed in rule by the time of change)
-5. allow rule to WRITE component E (rule will return command to update this component)
+1. allow rule to CHECK component C (it will be checked by Rule condition, but not needed in rule itself)
+2. allow rule to READ component D (it will be needed in rule by the time of change)
+3. allow rule to WRITE component E (rule will return command to update this component)
+4. check entity to HAVE component A (It should exists but won't be passed to Rule body or conditions)
+5. check entity to NOT HAVE component B
 
 HAVE components are not passed to Rule, but are required to exist on entity Archetype. 
 READ and WRITE options are needed to allow Engine to do parallelization of several rules.
