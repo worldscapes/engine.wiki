@@ -107,25 +107,36 @@ Events describe side-effect which rule wants to do. For example:
 
 Rules need some mechanism to describe set of data needed for processing. Data is searched by engine, but it needs enough information to find and optimize data set accordingly. Rules use queries to provide this information.
 
-At first, Rule can query resource to run. Resources are reffered by the name and given to rule as single object.
+Information includes two parts: **data structure** and **data purpose**. Data structure is needed to find corresponding entities or resources. Data purpose is needed for organizing data flow and optimization.
 
-At second, Rule can query lists of Entities. Each list consists of many Entities with same structure.
-
-Entities are searched by their components. Possible options are: 
-1. allow rule to CHECK component C (it will be checked by Rule condition, but not needed in rule itself)
-2. allow rule to READ component D (it will be needed in rule by the time of change)
-3. allow rule to WRITE component E (rule will return command to update this component)
-4. check entity to HAVE component A (It should exists but won't be passed to Rule body or conditions)
-5. check entity to NOT HAVE component B
-
-HAVE components are not passed to Rule, but are required to exist on entity Archetype. 
-READ and WRITE options are needed to allow Engine to do parallelization of several rules.
-
-For Resources we also use CHECK, READ and WRITE.
+While data structure should be known by storage, data purpose should only be known in simulation to avoid storage dependency on data processing.
 
 After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition filtering.
 
-Store should not be aware of what is purpose requested data, so it doesn't depend on Simulation implementation. This is why Queries should be preprocessed before requesting from store.
+## Data structure
+
+By data structure we mean different things in case of resources and entities.
+
+### Data structure for Resources
+
+Since resources are plain objects we request them by name.
+
+### Data structure for Entities
+
+Entities are composed from Components. To define Entity we define list of Components it should have or not have.
+1. Request entity to HAVE component A (It should exists but won't be passed to Rule body or conditions)
+2. Request entity to NOT HAVE component B
+
+## Data purpose
+
+Purposes of requesting data can be:
+1. CHECK (it will be checked by Rule condition, but not needed in rule itself)
+2. READ (it will be needed in rule by the time of change)
+3. WRITE (rule will return command to update this component)
+
+It relates both to Entities and Resources. If purpose is not declared, data structure will be checked, but not passed to rule.
+
+Since Entity purposes require Component to be present, we can translate them all to HAVE before passing to storage.
 
 ## Condition filtering
 
