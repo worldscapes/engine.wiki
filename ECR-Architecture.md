@@ -125,6 +125,8 @@ For Resources we also use CHECK, READ and WRITE.
 
 After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition filtering.
 
+Store should not be aware of what is purpose requested data, so it doesn't depend on Simulation implementation. This is why Queries should be preprocessed before requesting from store.
+
 ## Condition filtering
 
 After Engine picked Entity lists it checks conditions on every entity to filter them. It can give large performance boost (reduces number of combinations in next step), but is not required for user to define those conditions.
