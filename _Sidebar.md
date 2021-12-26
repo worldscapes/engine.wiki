@@ -14,11 +14,6 @@
   * [Testing](./Testing)
   * [Benchmarking](./Benchmarking)
 * Implementation
-  * ECR Implementation
-    * [Entity](./Entity)
-    * [Component](./Component)
-    * [Archetypes](./Archetypes)
-    * [Rule](./Rule)
-    * [Queries](./Queries)
+  * [ECR Implementation](./ECR-Implementation)
 * [Roadmap](./Roadmap)
 * [Example Game Entities](./Example-Game-Entities)
