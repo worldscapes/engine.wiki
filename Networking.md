@@ -1,15 +1,15 @@
-Networking layer is abstraction that provides customizable layer to transfer data between server-side and client-side.
+Networking layer is abstraction that provides customizable layer to transfer data between Server and Client (or different Clients).
 
-It's not aware of data it transfers or any other layers, Engine uses networking layer inside to connect server and client-side parts.
+It's not aware of data it transfers or any other layers, Engine itself uses networking layer to connect Server and Clients.
 Networking layer is responsible both for translating output of Server to Client and output of Client to Server. It allows data to cycle though pipeline.
-
-Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games.
 
 Networking layer should ensure packet-loss and connection-loss security.
 
 Each implementation of networking layer should consist of two parts: 
 * **NetworkingServerAdapter**
 * **NetworkingClientAdapter**
+
+Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games. And while not working with WebRTC rightaway, NetworkingAdapter API should support many connections (not only between Client and Server) directly to allow WebRTC usage.
 
 # Translation
 
@@ -23,12 +23,20 @@ This is why data is passed with client info (id) to networking server. All neede
 # Features 
 
 List of features expected from networking layer:
-* Custom messaging adapters
+* Custom network adapters injection
+* Support of several active connections at once (WebRTC-like)
 * Injection of additional pre/afterprocessing strategies for messages both in client and server adapters
-* Automatic time syncronization between client and server
 * Automatic ping test (which updates current ping values on server every second)
+* Packet loss safety
+* Customizable authentication strategies
 
-> NetworkingAdapter should allow customizable authentication strategies
+# User ranks
+
+User rank is label assigned to each connection participant. It's needed to define received package priorities and securely handle them.
+
+Those ranks can play role when there are more then 2 parties in connection. In most cases __server__ and __client__ ranks are used, but Adapter implementation can define some custom ranks additionally.
+
+On Client-side user can define different handlers for different rank package senders (when using WebRTC for example). This is needed to avoid cheating or breaking client world state.
 
 # Api
 
