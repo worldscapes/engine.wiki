@@ -107,6 +107,8 @@ Events describe side-effect which rule wants to do. For example:
 
 Rules need some mechanism to describe set of data needed for processing. Data is searched by engine, but it needs enough information to find and optimize data set accordingly. Rules use queries to provide this information.
 
+Rules can need to query Resources or Components, but their lookup should be implemented separately since those can strongly differ.
+
 Information includes two parts: **data structure** and **data purpose**. Data structure is needed to find corresponding entities or resources. Data purpose is needed for organizing data flow and optimization.
 
 While data structure should be known by storage, data purpose should only be known in simulation to avoid storage dependency on data processing.
