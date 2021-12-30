@@ -34,6 +34,8 @@ List of features expected from networking layer:
 
 User rank is label assigned to each connection participant. It's needed to define received package priorities and securely handle them.
 
+Ranks help to abstract multiple connections in network implementation.
+
 Those ranks can play role when there are more then 2 parties in connection. In most cases __server__ and __client__ ranks are used, but Adapter implementation can define some custom ranks additionally.
 
 On Client-side user can define different handlers for different rank package senders (when using WebRTC for example). This is needed to avoid cheating or breaking client world state.
