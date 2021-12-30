@@ -8,6 +8,12 @@ Engine users do not work with Events directly.
 
 Event pattern allows layers to communicate with each other while staying pure and not coupled.
 
+# Event typing
+
+Events should not use classes for basis because they can be passed by network, so prototype is lost. 
+
+To determine type of event there should be special field with unique string literal.
+
 # Event flow
 
 Engine generates events, adds informantion to define from where Event came and then puts them into Event collection. In places where Event needed Engine looks into collection to see if new Events happend. It allows to abstract event transporting, make it clearer and decouple parts of Engine from each other.
