@@ -11,6 +11,8 @@ Each implementation of networking layer should consist of two parts:
 
 Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games. And while not working with WebRTC rightaway, NetworkingAdapter API should support many connections (not only between Client and Server) directly to allow WebRTC usage.
 
+Networking Adapter should be implemented generally for Server and Client. NetworkServer and NetworkClient are ones who define the difference between Server and Client.
+
 # Features 
 
 List of features to be implemented in networking layer:
