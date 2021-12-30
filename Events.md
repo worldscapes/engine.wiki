@@ -10,7 +10,7 @@ Event pattern allows layers to communicate with each other while staying pure an
 
 # Event typing
 
-Events should not use classes for basis because they can be passed by network, so prototype is lost. 
+Events should not use classes for type checking because they can be passed by network, so prototype is lost. 
 
 To determine type of event there should be special field with unique string literal.
 
