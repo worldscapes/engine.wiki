@@ -30,31 +30,6 @@ Important feature of engine is unidirectional data flow. It makes developer focu
 
 Data flow is organized as pipeline. Pipeline is split by layers, each layer targets different concerns.
 
-- Server-side
-    - World Simulation layer - keeps and updates world state
-        - **Takes**: events, world state
-        - **Returns**: new events, updated world state
-    - Framing layer - filters world state and server-side events before passing it to player
-        - **Takes**: events, world state, user info
-        - **Returns**: new events, framed world state
-    - Translation layer - translates server data into messages that will be sent by network
-        - **Takes**: data to be sent from server
-        - **Returns**: data as messages
-    - Server networking layer - handles client connection, sends messages to client
-  
-- Client-side
-    - Client networking layer - requests connection to server, sends user input events to server 
-    - Translation layer
-    - Merge layer - gets server world state and merges it with client world state (by default client state is replaced by server state)
-        - **Takes**: server world state, client world state
-        - **Returns**: updated client world state
-    - Preprocessing (Client World Simulation) layer - keeps client entities, updates client world state
-        - **Takes**: events, current clent world state
-        - **Returns**: new events, updated client world state
-    - Display layer - displays world state to player and receives input
-        - **Takes**: current client world state
-        - **Returns**: user input events
-
 Layers are not also of each other, they are organized and interconnected by engine itself. Basically, layers take input and produce output by chain each tick. It's needed to improve engine extensibility and make it easier to think about layers.
 
 Engine can do additional processing in between layers and this processing cannot be customized (adding new layers requires engine code update), but layers can be customized by engine user.
@@ -64,6 +39,37 @@ Aso, different pipeline parts are not required to have same tickrate, they just 
 Those pipelines can run as separate applications and only connect by networking world state and events. Because of this, pipelines can have different tick rate. Since engine runs layers, it can monitor performance and set tickrate depending on performance of each part.
 
 All layers should only have one direction of data flow. The only exception is Network layer which is bidirectional protocol for data exchange between server and client.
+
+## Structure
+
+- Server-side
+    - World Simulation layer - keeps and updates world state
+        - **Takes**: events, world state
+        - **Returns**: new events, updated world state
+    - Framing layer - filters world state and server-side events before passing it to player
+        - **Takes**: events, world state, user info
+        - **Returns**: new events, framed world state
+    - Server networking layer - handles client connection, sends messages to client
+        - Validation layer - validates events received from connections
+        - Translation layer - translates server data into messages that will be sent by network
+            - **Takes**: data to be sent from server
+            - **Returns**: data as messages
+        - Networking adapter - transmits messages from client to server
+  
+- Client-side
+    - Client networking layer - requests connection to server, sends user input events to server 
+        - Validation layer
+        - Translation layer
+        - Networking adapter
+    - Merge layer - gets server world state and merges it with client world state (by default client state is replaced by server state)
+        - **Takes**: server world state, client world state
+        - **Returns**: updated client world state
+    - Preprocessing (Client World Simulation) layer - keeps client entities, updates client world state
+        - **Takes**: events, current clent world state
+        - **Returns**: new events, updated client world state
+    - Display layer - displays world state to player and receives input
+        - **Takes**: current client world state
+        - **Returns**: user input events
 
 # Class patterns
 
