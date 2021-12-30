@@ -25,6 +25,10 @@ List of features to be implemented in networking layer:
 * Packet loss safety
 * Customizable authentication strategies
 
+# Validation
+
+Event sent via network should be validated before actually applying them to world state. Mostly it's needed on Server when receiving user input, but can also be useful on Client side when having multiple connections.
+
 # Translation
 
 Networking adapters are only responsible for interchanging data between Client and Server, data itself should be translated (transformed) into messages by separate abstraction layer. This layer takes data and converts it into different types of messages or decodes messages back to data.
