@@ -11,24 +11,29 @@ Each implementation of networking layer should consist of two parts:
 
 Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games. And while not working with WebRTC rightaway, NetworkingAdapter API should support many connections (not only between Client and Server) directly to allow WebRTC usage.
 
-# Translation
-
-Networking adapters are only responsible for interchanging data between Client and Server, data itself should be translated (transformed) into messages by separate abstraction layer. This layer takes data and converts it into different types of messages or decodes messages back to data.
-
-# Server
-
-Networking server is special because it can send data to different clients. 
-This is why data is passed with client info (id) to networking server. All needed client data is contained inside so it will automatically find needed connection and use it.
-
 # Features 
 
-List of features expected from networking layer:
+List of features to be implemented in networking layer:
 * Custom network adapters injection
 * Support of several active connections at once (WebRTC-like)
 * Injection of additional pre/afterprocessing strategies for messages both in client and server adapters
 * Automatic ping test (which updates current ping values on server every second)
 * Packet loss safety
 * Customizable authentication strategies
+
+# Translation
+
+Networking adapters are only responsible for interchanging data between Client and Server, data itself should be translated (transformed) into messages by separate abstraction layer. This layer takes data and converts it into different types of messages or decodes messages back to data.
+
+# Message targets
+
+In different cases and implementations network messages can have different targets. 
+
+
+Server can target every client or some specific one for example.
+Clients can send message to server, but also to all other clients when working with multi-connection protocols.
+
+This is why data is passed with target info (id) or rank to networking API. All needed connection data is contained inside networking so it will automatically find needed connection and use it.
 
 # User ranks
 
