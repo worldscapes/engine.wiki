@@ -25,6 +25,12 @@ List of features to be implemented in networking layer:
 
 Networking adapters are only responsible for interchanging data between Client and Server, data itself should be translated (transformed) into messages by separate abstraction layer. This layer takes data and converts it into different types of messages or decodes messages back to data.
 
+It's needed to allow customization and optimization of networking messages.
+
+Implementation is used both on Client and Server and should meet following criterias:
+- Be pure so it works in any environment and doesn't create side effects
+- Any plain object should be encoded and decoded back without changes
+
 # Message targets
 
 In different cases and implementations network messages can have different targets. 
