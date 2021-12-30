@@ -13,6 +13,8 @@ Networking layer transfers data using abstract protocol, so it can be done using
 
 Networking Adapter should be implemented generally for Server and Client. NetworkServer and NetworkClient are ones who define the difference between Server and Client.
 
+Also though API should allow to transport any data, sides should mainly exchange Events with each other to notify about some action or event.
+
 # Features 
 
 List of features to be implemented in networking layer:
