@@ -13,7 +13,7 @@ Networking layer transfers data using abstract protocol, so it can be done using
 
 Networking Adapter should be implemented generally for Server and Client. NetworkServer and NetworkClient are ones who define the difference between Server and Client.
 
-Also though API should allow to transport any data, sides should mainly exchange Events with each other to notify about some action or event.
+Though API should allow to transport any data, Engine parts should mainly exchange Events with each other to notify about some action or event.
 
 # Features 
 
@@ -39,6 +39,8 @@ Implementation is used both on Client and Server and should meet following crite
 - Be pure so it works in any environment and doesn't create side effects
 - Any plain object should be encoded and decoded back without changes
 
+Translation is needed only in several adapter implementations and passed directly to it as dependency.
+
 # Message targets
 
 In different cases and implementations network messages can have different targets. 
@@ -61,15 +63,10 @@ On Client-side user can define different handlers for different rank package sen
 
 # Api
 
-## ServerAdapter
-* `onMessage: (messageData: any) => void` - callback that will be called to handle received messages
-* `sendToClient(clientIdArray, messageData): void`
-* `sendToAll(messageData): void`
-* `getClientsList(): ClientInfo[]`
-
-## ClientAdapter
-* `onMessage: (messageData: any) => void`
-* `sendMessage(messageData): void`
+## Adapter API
+* `onMessage: (messageInfo: any) => void` - callback that will be called to handle received messages
+* `sendMessage(target, messageData): void` - (all, byId, by rank)
+* `getConnectionList(): ConnectionInfo[]`
 
 # Example of Webscoket networking adapter
 
