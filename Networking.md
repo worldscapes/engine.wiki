@@ -65,7 +65,9 @@ On Client-side user can define different handlers for different rank package sen
 
 ## Adapter API
 * `onMessage: (messageInfo: any) => void` - callback that will be called to handle received messages
-* `sendMessage(target, messageData): void` - (all, byId, by rank)
+* `sendMessage(target, messageData): void` - (all, by Id, by rank)
+* `startServer(port)`
+* `connectToServer(address, port)`
 * `getConnectionList(): ConnectionInfo[]`
 
 # Example of Webscoket networking adapter
@@ -73,15 +75,16 @@ On Client-side user can define different handlers for different rank package sen
 ```typescript
     
 // Server side
-const serverAdapter = new WebsocketServerAdapter({
-  port: 11112,
-});
+const serverAdapter = new WebsocketServerAdapter(
+  new WebsocketNetworkingAdapter(),
+  { port: 11112 }
+);
 
 // Client side
-const clientAdapter = new WebsocketClientAdapter({
-  url: 'some-server-url',
-  port: 11112,
-});
+const clientAdapter = new NetworkingClient(
+  new WebsocketNetworkingAdapter(),
+  { url: 'some-server-url', port: 11112 }
+);
 
 ```
 
