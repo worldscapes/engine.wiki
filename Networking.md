@@ -51,15 +51,15 @@ Clients can send message to server, but also to all other clients when working w
 
 This is why data is passed with target info (id) or rank to networking API. All needed connection data is contained inside networking so it will automatically find needed connection and use it.
 
-# User ranks
+# Connection ranks
 
-User rank is label assigned to each connection participant. It's needed to define received package priorities and securely handle them.
+Connection rank is label assigned to each connection. It's needed to define received package priorities and securely handle them.
 
-Ranks help to abstract multiple connections in network implementation.
+Ranks help to abstractly work with multiple connections in network implementation.
 
-Those ranks can play role when there are more then 2 parties in connection. In most cases __server__ and __client__ ranks are used, but Adapter implementation can define some custom ranks additionally.
+Those ranks can play role when there are more then 2 parties in networking. In most cases __server__ and __client__ ranks are used, but Adapter implementation can define some custom ranks additionally.
 
-On Client-side user can define different handlers for different rank package senders (when using WebRTC for example). This is needed to avoid cheating or breaking client world state.
+On Client-side Engine can define different handlers for different rank package senders (when using WebRTC for example). This is needed to avoid cheating or breaking client world state.
 
 # Connection
 
