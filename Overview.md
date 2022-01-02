@@ -96,7 +96,7 @@ While state encapsulation can be done using closures, it's much easier to work w
 When using API objects entities should rely on dependency injection. Actual API object can be created in entity itself, but there still should be way to probide custom implementation from outside.
 
 ```typescript
-constructor(private ecr: ECR = new ECR()) {}
+constructor(private ecr: ECR = new BasicECRImplementation()) {}
 ```
 
 # Structures
