@@ -40,6 +40,18 @@ Those pipelines can run as separate applications and only connect by networking 
 
 All layers should only have one direction of data flow. The only exception is Network layer which is bidirectional protocol for data exchange between server and client.
 
+## Pipeline flow
+
+- Collect input from validation layer on server side, put event into Event container
+- Run simulation
+- Frame updated world state
+- Network framed world state to client
+- Merge framed world state on client
+- Run client-side simulation
+- Pass simulated client-side world state to display implementation
+- Receive input from display 
+- Pass input to server-side
+
 ## Structure
 
 - Server-side
