@@ -61,13 +61,19 @@ Those ranks can play role when there are more then 2 parties in connection. In m
 
 On Client-side user can define different handlers for different rank package senders (when using WebRTC for example). This is needed to avoid cheating or breaking client world state.
 
+# Connection
+
+Engine does not control how connection is established since it can greatly differ depending on exact networking protocol or implementation. This is why Adapter should only have methods for data transportation.
+
+How connection establishes is defined by Adapter creator or it's constructor arguments. Engine just takes Adapter instance passed and uses it.
+
+It's possible to inject different implementation on Client and Server in cases when they handle connection differently. 
+
 # Api
 
 ## Adapter API
 * `onMessage: (messageInfo: any) => void` - callback that will be called to handle received messages
 * `sendMessage(target, messageData): void` - (all, by Id, by rank)
-* `startServer(port)`
-* `connectToServer(address, port)`
 * `getConnectionList(): ConnectionInfo[]`
 
 # Example of Webscoket networking adapter
@@ -76,14 +82,12 @@ On Client-side user can define different handlers for different rank package sen
     
 // Server side
 const serverAdapter = new WebsocketServerAdapter(
-  new WebsocketNetworkingAdapter(),
-  { port: 11112 }
+  new WebsocketNetworkingAdapter({ port: 11112 }),
 );
 
 // Client side
 const clientAdapter = new NetworkingClient(
-  new WebsocketNetworkingAdapter(),
-  { url: 'some-server-url', port: 11112 }
+  new WebsocketNetworkingAdapter({ url: 'some-server-url', port: 11112 }),
 );
 
 ```
