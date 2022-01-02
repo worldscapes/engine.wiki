@@ -65,4 +65,4 @@ Overall, when using Javascript we sacrifice part of performance for sake of othe
 
 # Customization
 
-To allow customization Engine uses concept of dependency injection. You can replace any part of Engine by injecting custom implementation, which can have much more functionality and features, the only restriction is that it should implement several methods so other parts of Engine can communicate to it.
+To allow customization Engine uses concept of dependency injection. You can replace any part of Engine by injecting custom implementation which can have much more functionality and features. The only restriction is that Custom implementation should have several API methods so other parts of Engine can communicate to it.
