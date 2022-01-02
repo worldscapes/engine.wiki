@@ -147,3 +147,9 @@ engine
   .addRule(buildDamageRule({ enableLogging: true }))
   .run();
 ```
+
+# Trade-offs
+
+Some architectural decisions can lead to restrictions, which should be described here when figured out.
+
+- Can be hard to implement game rehost when server disconnects (is not needed in MMO)
