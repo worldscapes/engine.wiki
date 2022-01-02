@@ -29,6 +29,14 @@ List of features to be implemented in networking layer:
 
 Event sent via network should be validated before actually applying them to world state. Mostly it's needed on Server when receiving user input, but can also be useful on Client side when having multiple connections.
 
+Validation is the part that can be used by Engine user to customize application networking and security. It allows to check incoming packages and map them into custom or built in Events (for example, to pass Command to Simulation). It can be espacially powerful when using custom Command handlers in Simulation.
+
+Basically, Validation implementation takes messages recieved from Client and Server to translate them into server-side events.
+
+## Why Validation is used
+- Network security
+- Custom Message reactions 
+
 # Translation
 
 Networking adapters are only responsible for interchanging data between Client and Server, data itself should be translated (transformed) into messages by separate abstraction layer. This layer takes data and converts it into different types of messages or decodes messages back to data.
