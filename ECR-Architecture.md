@@ -63,6 +63,8 @@ It's done as abstract class and can have different implementations to optimize p
 
 Store implements queries using Observer pattern, which allows Store to contain and update query result when needed using custom algorithms while also allowing Simulation to read it at any time.
 
+Since store just provides API and commands are not aware of it's structure, Client and Server can have different Store implementations. It gives additional flexibility for performance optimization.
+
 # Rules
 
 **Rule** - structure that describe change and conditions when this change should happen. Rule iterates over components each tick and updates them accordingly.
