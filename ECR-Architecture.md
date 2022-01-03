@@ -159,6 +159,10 @@ Since we do it outside of Rule, Engine can get more information before rule proc
 
 # Optimization
 
+## Change detection
+
+Since all rules do changes by Commands and not directly, we have list of change Commands as result of simulation. This allows to avoid explicit change detection run and get little performance boost.
+
 ## Order of execution
 
 Order of execution is defined strictly by user, but can be optimized using multithreading. It's possible because Engine knows components needed used by rules.
