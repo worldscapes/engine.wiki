@@ -77,6 +77,12 @@ How connection establishes is defined by Adapter creator or it's constructor arg
 
 It's possible to inject different implementation on Client and Server in cases when they handle connection differently. 
 
+## Connection info
+
+Sometimes Engine needs to get information about established connections. In this case Adapter implements special method which returns information about all connections. This information should include:
+- Connection rank
+
+
 # Api
 
 ## Adapter API
