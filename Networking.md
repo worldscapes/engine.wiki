@@ -81,6 +81,7 @@ It's possible to inject different implementation on Client and Server in cases w
 
 Sometimes Engine needs to get information about established connections. In this case Adapter implements special method which returns information about all connections. This information should include:
 - Connection rank
+- Unique connection id
 
 
 # Api
