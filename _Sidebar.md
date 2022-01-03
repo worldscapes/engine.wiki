@@ -9,7 +9,7 @@
   * [Server side](./Server-side)
   * [Client side](./Client-side)
   * [ECR Architecture](./ECR-Architecture)
-  * [Server and Client synchronization](./Server-Client-syncronization)
+  * [Server and Client synchronization](./Server-and-Client-syncronization)
   * [Time](./Time)
   * [Error handling](./Error-handling)
   * [Testing](./Testing)
