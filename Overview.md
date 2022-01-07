@@ -99,7 +99,12 @@ When using API objects entities should rely on dependency injection. Actual API 
 constructor(private ecr: ECR = new BasicECRImplementation()) {}
 ```
 
-# Structures
+# Structures (deprecated)
+
+> Not proved to be viable for checking types because types are removed when sent by network. 
+> Object type information should be persistent and easily serializable
+>
+> Instead of using structures additional abstraction can be done to provide convinient API for checking object type
 
 **Structure** is a class that provides convinient way to create data structures. Why are they needed:
 1. Convinient way to create objects
