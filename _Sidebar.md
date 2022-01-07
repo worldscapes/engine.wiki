@@ -3,6 +3,7 @@
 * Architecture
   * [Terms](./Terms)
   * [Overview](./Overview)
+  * [Patterns](./Patterns)
   * [Events](./Events)
   * [Commands](./Commands)
   * [Networking](./Networking)
