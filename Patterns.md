@@ -39,7 +39,7 @@ For purpose of keeping data types serializable Engine provides set of Typing too
 
 Type is attached to object as string literal. This literal can be used later to check type of an object. 
 
-To represent inheritance chain array of types can be used.
+_To represent inheritance chain array of types can be used._ **Do we need inheritance?**
 
 ### Pros
 - Faster object creation because it does not rely on prototypes -> does not have creation overhead
