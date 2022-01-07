@@ -14,12 +14,14 @@ When using API objects entities should rely on dependency injection. Actual API 
 constructor(private ecr: ECR = new BasicECRImplementation()) {}
 ```
 
-# Structures (deprecated)
+# Typing
+
+## Structures (deprecated)
 
 > Not proved to be viable for checking types because types are removed when sent by network. 
 > Object type information should be persistent and easily serializable
 >
-> Instead of using structures additional abstraction can be done to provide convinient API for checking object type
+> Instead of using structures additional abstraction can be done to provide convinient API for checking object type. See **Typing tools** below
 
 **Structure** is a class that provides convinient way to create data structures. Why are they needed:
 1. Convinient way to create objects
@@ -30,3 +32,7 @@ Another approach to do that could be builder functions that basically take data 
 What deffers Structures from regular OOP classes?
 1. They should not rely on inheritance, since it brings a lot of complication and design problems into app. If you just need polymorphism without type checking, you can implement common interface. 
 2. They should not contain any logic at all. Everything it does is using constructor to create data structure to be used further, class is needed for type checking. **Any additional logic should be implemented elsewhere.**
+
+## Typing tools
+
+For purpose of keeping data types serializable Engine provides set of Typing tools which allow user to create and check custom data types.
