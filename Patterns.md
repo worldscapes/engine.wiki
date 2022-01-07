@@ -2,7 +2,7 @@ This section describes design patterns regularly used in Engine.
 
 # API objects
 
-**API object** is encapsulates logic related to some responsibility with state needed for it. It's needed to provide API to interact with encapsulated logic while having it abstracted.
+**API object** encapsulates logic related to some responsibility with state needed for it. It's needed to provide API to interact with encapsulated logic while having it abstracted.
 
 This pattern is implemented using Typescript abstract classes to reexport nested API object methods.
 
