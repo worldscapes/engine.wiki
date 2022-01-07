@@ -83,13 +83,13 @@ All layers should only have one direction of data flow. The only exception is Ne
         - **Takes**: current client world state
         - **Returns**: user input events
 
-# Class patterns
-
-Though engine favors functional thinking, in many places patterns based on classes can be used. Here are described most common usage cases.
+# Patterns
 
 # API objects
 
-**API object** is a singleton object which encapsulates logic related to some responsibility with state needed for it. It's needed to provide API to interact with encapsulated logic while having it abstracted.
+**API object** is encapsulates logic related to some responsibility with state needed for it. It's needed to provide API to interact with encapsulated logic while having it abstracted.
+
+This pattern is implemented using Typescript abstract classes to reexport nested API object methods.
 
 While state encapsulation can be done using closures, it's much easier to work with objects when making APIs. This way we see object as namespace or module.
 
