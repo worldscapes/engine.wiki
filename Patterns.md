@@ -36,3 +36,14 @@ What deffers Structures from regular OOP classes?
 ## Typing tools
 
 For purpose of keeping data types serializable Engine provides set of Typing tools which allow user to create and check custom data types.
+
+Type is attached to object as string literal. This literal can be used later to check type of an object. 
+
+To represent inheritance chain array of types can be used.
+
+### Pros
+- Faster object creation because it does not rely on prototypes -> does not have creation overhead
+- Faster type checking because it simply compares string literals
+
+### Cons
+- User needs to maintain object structure integrity himself since it's not checked by typing
