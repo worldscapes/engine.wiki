@@ -29,7 +29,7 @@ What deffers Structures from regular OOP classes?
 2. We don't check class by prototype, but only by class name
 2. They should not contain any logic at all. Everything it does is using constructor to create data structure to be used further, class is needed for type checking. **Any additional logic should be implemented elsewhere.**
 
-To represent inheritance chain array of types can be used. It can be usefull when we need to define objects which are from some subset (Component, Resource, Command and so on)
+To represent inheritance chain array of types can be used. It can be usefull when we need to define objects which are from some subset (Component, Resource, Command and so on). Such inheritance does not bring problems because we don't inherit logic.
 
 ### Pros
 - Faster type checking because it simply compares string literals
