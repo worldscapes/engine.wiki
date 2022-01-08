@@ -18,31 +18,20 @@ constructor(private ecr: ECR = new BasicECRImplementation()) {}
 
 ## Structures (deprecated)
 
-> Not proved to be viable for checking types because types are removed when sent by network. 
-> Object type information should be persistent and easily serializable
->
-> Instead of using structures additional abstraction can be done to provide convinient API for checking object type. See **Typing tools** below
-
 **Structure** is a class that provides convinient way to create data structures. Why are they needed:
 1. Convinient way to create objects
-2. Allow to check data type of object in runtime, because things as Type and Interface do not exist in runtime when using Typescript
+2. Provide built in functionality to serialize object type and make it persistent
 
-Another approach to do that could be builder functions that basically take data and return plain object, but this way data type cannot be checked and we need to check object structure or use magic strings, which complicates things.
+Another approach to do that could be builder functions that basically take data and return plain object, but this way data type cannot be checked and we need to check object structure.
 
 What deffers Structures from regular OOP classes?
 1. They should not rely on inheritance, since it brings a lot of complication and design problems into app. If you just need polymorphism without type checking, you can implement common interface. 
+2. We don't check class by prototype, but only by class name
 2. They should not contain any logic at all. Everything it does is using constructor to create data structure to be used further, class is needed for type checking. **Any additional logic should be implemented elsewhere.**
 
-## Typing tools
-
-For purpose of keeping data types serializable Engine provides set of Typing tools which allow user to create and check custom data types.
-
-Type is attached to object as string literal. This literal can be used later to check type of an object. 
-
-_To represent inheritance chain array of types can be used._ **Do we need inheritance?**
+To represent inheritance chain array of types can be used. It can be usefull when we need to define objects which are from some subset (Component, Resource, Command and so on)
 
 ### Pros
-- Faster object creation because it does not rely on prototypes -> does not have creation overhead
 - Faster type checking because it simply compares string literals
 
 ### Cons
