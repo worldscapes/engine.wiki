@@ -33,6 +33,4 @@ To represent inheritance chain array of types can be used. It can be usefull whe
 
 ### Pros
 - Faster type checking because it simply compares string literals
-
-### Cons
-- User needs to maintain object structure integrity himself since it's not checked by typing
+- Type is serialized from a box and can be sent via network or saved
