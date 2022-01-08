@@ -14,11 +14,9 @@ When using API objects entities should rely on dependency injection. Actual API 
 constructor(private ecr: ECR = new BasicECRImplementation()) {}
 ```
 
-# Typing
+# Structures
 
-## Structures (deprecated)
-
-**Structure** is a class that provides convinient way to create data structures. Why are they needed:
+**Structure** is a class that provides convinient way to create data structures with custom typing. Why are they needed:
 1. Convinient way to create objects
 2. Provide built in functionality to serialize object type and make it persistent
 
