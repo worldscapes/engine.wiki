@@ -10,4 +10,12 @@ This allows clients to reconnect at any moment.
 
 # How Client world state is updated
 
-Every Server simulation tick Server world state is updated. This update should be passed to Client and applied to Client world state.
+Every Server simulation tick Server world state is updated. 
+
+Update is calculated by Engine automatically by Merge layer. To manage this process User defines which Entities should be passed to Client and kept synchronized.
+
+# Client simulation restrictions
+
+Since some Entities are updated by Server, their changes can be overriden. It's fine when doing things like Extrapolation and so on. 
+
+Some Entities are just Client-side, so they can be freely managed by Client. This includes Cameras or some helper Entities and Resources.
