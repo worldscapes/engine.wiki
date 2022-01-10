@@ -1,15 +1,13 @@
 Networking layer is abstraction that provides customizable layer to transfer data between Server and Client (or different Clients).
 
-It's not aware of data it transfers or any other layers, Engine itself uses networking layer to connect Server and Clients.
-Networking layer is responsible both for translating output of Server to Client and output of Client to Server. It allows data to cycle though pipeline.
+It's not aware of data it transfers or any other layers, Engine itself uses this layer to connect different parts or instances.
+Networking layer is responsible both for translating Server data to Client and Client events to Server. It allows data to cycle though Engine.
 
 Networking layer should ensure packet-loss and connection-loss security.
 
-Each implementation of networking layer should consist of two parts: 
-* **NetworkingServerAdapter**
-* **NetworkingClientAdapter**
+Network Adapter is entity that actually implements networking process. Since in some Networking implementation parties can have equal relationship, Adapter is same API for Client and Server. If Adapter should have different features on Server and Client, it can be implemented for each party separately with slightly different features.
 
-Networking layer transfers data using abstract protocol, so it can be done using Websockets or transferred locally for single-player games. And while not working with WebRTC rightaway, NetworkingAdapter API should support many connections (not only between Client and Server) directly to allow WebRTC usage.
+Networking layer transfers data using abstract protocol. Because of that, NetworkingAdapter API should support many connections (not only between Client and Server) directly to allow PTP protocols (like WebRTC).
 
 Networking Adapter should be implemented generally for Server and Client. NetworkServer and NetworkClient are ones who define the difference between Server and Client.
 
