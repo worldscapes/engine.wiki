@@ -90,6 +90,7 @@ Sometimes Engine needs to get information about established connections. In this
 * `onMessage: (messageInfo: any) => void` - callback that will be called to handle received messages
 * `sendMessage(target, messageData): void` - (all, by Id, by rank)
 * `getConnectionList(): ConnectionInfo[]`
+* `isReady(): Promise<void>` - resolved when Adapter is ready to use
 
 # Example of Webscoket networking adapter
 
