@@ -19,3 +19,5 @@ Update is calculated by Engine automatically by Merge layer. To manage this proc
 Since some Entities are updated by Server, their changes can be overriden. It's fine when doing things like Extrapolation and so on. 
 
 Some Entities are just Client-side, so they can be freely managed by Client. This includes Cameras or some helper Entities and Resources.
+
+To mark Entities special NetworkAutority and LocalAutority components are used. It allows User Rules to flexibly pick different Entity types to work with them.
