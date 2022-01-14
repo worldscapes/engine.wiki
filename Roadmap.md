@@ -34,10 +34,10 @@ Imporant point is that all features should be documented before implementation.
       - ~~Rule basis~~
       - ~~Custom rule injection~~
       - Queries
-        - Component lookup
+        - ~~Component lookup~~
         - Combination function
         - Filtering
-      - Conditions
+      - ~~Conditions~~
       - ~~Body~~
   - Commands
     - Custom command handler injection
@@ -47,16 +47,16 @@ Imporant point is that all features should be documented before implementation.
 - Merging
   - Abstraction basis
 - Network
-  - Server basis
-  - Client basis
-  - Connection
-  - Messages
+  - ~~Server basis~~
+  - ~~Client basis~~
+  - ~~Connection~~
+  - ~~Messages~~
   - Time synchronization
   - Ping test
   - Translation
-  - Sending server world state (Temporary)
+  - ~~Sending server world state~~ (Temporary)
   - Sending commands from client
 - Validation layer
-- Client-side simulation
+- ~~Client-side simulation~~
 - Display
   - Abstraction to give world state and receive commands
