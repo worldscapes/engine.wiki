@@ -3,7 +3,7 @@ Networking layer is abstraction that provides customizable layer to transfer dat
 It's not aware of data it transfers or any other layers, Engine itself uses this layer to connect different parts or instances.
 Networking layer is responsible both for translating Server data to Client and Client events to Server. It allows data to cycle though Engine.
 
-Networking layer should ensure packet-loss and connection-loss security.
+Networking layer should ensure packet-loss and connection-loss security. Those features can be not needed in some protocols or implemented differently, so it should be done inside of Adapter.
 
 Network Adapter is entity that actually implements networking process. Since in some Networking implementation parties can have equal relationship, Adapter is same API for Client and Server. If Adapter should have different features on Server and Client, it can be implemented for each party separately with slightly different features.
 
