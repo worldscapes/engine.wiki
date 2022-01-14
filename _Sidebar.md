@@ -13,7 +13,6 @@
   * [Server and Client synchronization](./Server-and-Client-syncronization)
   * [Time](./Time)
   * [Error handling](./Error-handling)
-  * [Testing](./Testing)
   * [Benchmarking](./Benchmarking)
   * [Testing](./Testing)
 * Implementation
