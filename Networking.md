@@ -13,15 +13,26 @@ Networking Adapter should be implemented generally for Server and Client. Networ
 
 Though API should allow to transport any data, Engine parts should mainly exchange Events with each other to notify about some action or event.
 
-# Features 
+## Features 
 
 List of features to be implemented in networking layer:
 * Custom network adapters injection
 * Support of several active connections at once (WebRTC-like)
-* Injection of additional pre/afterprocessing strategies for messages both in client and server adapters
+* Additional preprocessing for messages both in client and server adapters
+* Customizable authentication strategies
+
+# Adapter
+
+Adapter is API object responsible for transporting data between parties. It provides API which is same for client and server.
+
+The edge between Adapter and Network API is that Network implements high-level API object interaction and organizes data flow in Engine network part.
+Adapter implements lower-level features described below.
+
+## Features
+* Data transfer protocol
+* Connection establishment
 * Automatic ping test (which updates current ping values on server every second)
 * Packet loss safety
-* Customizable authentication strategies
 
 # Validation
 
