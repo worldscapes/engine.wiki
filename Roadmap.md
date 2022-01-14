@@ -18,8 +18,9 @@ Imporant point is that all features should be documented before implementation.
     - ~~API Object~~
     - ~~Basic update ticks~~
   - Client side
-    - API Object
-    - Basic update ticks
+    - ~~API Object~~
+    - ~~Basic update ticks~~
+  - ~~Typing tools~~
   - Event distribution
     - API Object
   - Error handling
