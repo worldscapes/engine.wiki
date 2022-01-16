@@ -18,7 +18,8 @@ Though API should allow to transport any data, Engine parts should mainly exchan
 List of features to be implemented in networking layer:
 * Custom network adapters injection
 * Support of several active connections at once (WebRTC-like)
-* Additional preprocessing for messages both in client and server adapters
+* Additional validation for messages both in client and server adapters
+* Distinguishing different message types and handling them appropriately
 * Customizable authentication strategies
 
 # Adapter
