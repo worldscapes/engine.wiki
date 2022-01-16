@@ -11,6 +11,8 @@ Networking layer transfers data using abstract protocol. Because of that, Networ
 
 Networking Adapter should be implemented generally for Server and Client. NetworkServer and NetworkClient are ones who define the difference between Server and Client.
 
+Engine should not call send methods directly, instead it just uses abstract methods of Network Server and Client which do the job (like `sendSnapshot()`)
+
 Though API should allow to transport any data, Engine parts should mainly exchange Events with each other to notify about some action or event.
 
 ## Features 
