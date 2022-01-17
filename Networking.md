@@ -31,6 +31,12 @@ Adapter is API object responsible for transporting data between parties. It prov
 The edge between Adapter and Network API is that Network implements high-level API object interaction and organizes data flow in Engine network part.
 Adapter implements lower-level features described below.
 
+## Connection list
+
+Though connection list depends on Adapter, connections should be known to Engine and so to Simulation, because there can be some user-specific logic on client side.
+
+To keep Engine updated on new users, Network should notify it when new user connects or disconnects through some API.
+
 ## Features
 * Data transfer protocol
 * Connection establishment
