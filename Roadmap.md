@@ -21,8 +21,6 @@ Imporant point is that all features should be documented before implementation.
     - ~~API Object~~
     - ~~Basic update ticks~~
   - ~~Typing tools~~
-  - Event distribution
-    - API Object
   - Error handling
 - Server-side simulation:
   - ECR:
@@ -40,9 +38,9 @@ Imporant point is that all features should be documented before implementation.
         - Filtering
       - ~~Conditions~~
       - ~~Body~~
-  - Commands
-    - Custom command handler injection
-    - Rule world update handlers
+  - ~~Commands~~
+    - ~~Custom command handler injection~~
+    - ~~Rule world update handlers~~
 - Framing 
   - Abstraction basis
 - Merging
@@ -56,8 +54,9 @@ Imporant point is that all features should be documented before implementation.
   - Ping test
   - Translation
   - ~~Sending server world state~~ (Temporary)
-  - Sending commands from client
+  - ~~Sending commands from client~~
 - Validation layer
 - ~~Client-side simulation~~
 - Display
-  - Abstraction to give world state and receive commands
+  - ~~Method to receive world state~~
+  - ~~Callback to provide input to Engine~~
