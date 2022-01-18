@@ -2,8 +2,8 @@
 
 They are used in layers so pure functions can describe side-effect that should be created after their execution. This way we still keep them pure.
 
-Sometimes commands can depend on handler execution result of other command. In this case handler should generate more commands using result.
+Sometimes Commands can depend on handler execution result of other Command. In this case handler should generate more Commands using result.
 
-_When needed commands can be further wrapped with events and passed to other layers._ 
+If Command needs some already exisitng Store state, this state can be passed to Command body if available for Command creator, or Command handler can use synchronous Store Queries to receive needed state at handling time.
 
-Since commands can be passed to client (to optimize change detection in simulation layer), they should not be checked by class and should have type field.
+Since Commands can be passed to client (to optimize change detection in simulation layer), they should not be checked by class and should have type field.
