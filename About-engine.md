@@ -42,7 +42,7 @@ Worldscapes Engine is data-driven framework for game development. It provides sc
 
 The main point of creating custom engine is to provide solution for architecture. Other engines give toolset for basic game features, scene representation as game objects. But many important questions are not solved. How to serialize game state? How to organize network communication? How to organize game objects that interact with each other? Of course, those questions can be solved by user, but it requeres additional awareness and increases developement complexity.
 
-But what's important, some general architectural **problems **are **almost unsolvable with exisiting engines**: 
+But what's important, some general architectural **problems** are **almost unsolvable with exisiting engines**: 
 1. **They mix data with game world logic and presentation logic together**. Without clear separation it complicates a project and leads to more bugs in this mess. When those concepts are clearly separated we can benefit from extra optimization, make space for additional features, customization of different parts of engine and make developemnt more focused overall.
 2. **They do not organize data flow inside of game**. It leads to exponential complexity growth, excess bugs and even performance degradation which is hard to fix.
 
