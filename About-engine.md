@@ -46,7 +46,7 @@ But what's important, some general architectural **problems** are **almost unsol
 1. **They mix data with game world logic and presentation logic together**. Without clear separation it complicates a project and leads to more bugs in this mess. When those concepts are clearly separated we can benefit from extra optimization, make space for additional features, customization of different parts of engine and make developemnt more focused overall.
 2. **They do not organize data flow inside of game**. It leads to exponential complexity growth, excess bugs and even performance degradation which is hard to fix.
 
-**Those problems should be addressed by engine architecture and not by users who create their own projects.**
+**Those problems should be addressed by engine architecture and not by engine users.**
 
 Also, **this engine is being created for specific project**. Because of that, it would be easier to develop it using strictly aligned feature set designed for project needs.
 
