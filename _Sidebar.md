@@ -11,11 +11,11 @@
   * [Client side](./Client-side)
   * [ECR Architecture](./ECR-Architecture)
   * [Server and Client synchronization](./Server-and-Client-syncronization)
+  * [Player Input](./Player-Input)
   * [Time](./Time)
   * [Error handling](./Error-handling)
   * [Benchmarking](./Benchmarking)
   * [Testing](./Testing)
-  * [Player Input](./Player-Input)
 * Implementation
   * [ECR Implementation](./ECR-Implementation)
 * [Roadmap](./Roadmap)
