@@ -46,20 +46,19 @@ abstract class SomeAbstractClass {
 }
 
 // Instead of
-
-class SomeBadImplementation {
+class SomeBadImplementation extends SomeAbstractClass {
   functionalityYouNeed() { // Implementation };
 
   someAdditionalFunctionality() {};
 }
 
 // Better to go with
-class SomeGoodImplementation {
+class SomeGoodImplementation extends SomeAbstractClass {
   functionalityYouNeed() { // Implementation };
 }
 
 class ThatComposesFunctionalityYouNeed {
-  someImplementation: AbstractClass = new SomeGoodImplementation(); // Can be replaced or injected later
+  someImplementation: SomeAbstractClass = new SomeGoodImplementation(); // Can be replaced or injected later
   // You can add more fields for more functionality
 
   someAdditionalFunctionality() {};
