@@ -32,3 +32,14 @@ To represent inheritance chain array of types can be used. It can be usefull whe
 ### Pros
 - Faster type checking because it simply compares string literals
 - Type is serialized from a box and can be sent via network or saved
+
+# Inheritance vs Composition
+
+Whenever it's possible Composition should be used over Inheritance. The problem with Inheritance is: you cannot inherit several pieces of functionality at once, which at some point leads to feature blocking. 
+
+Inheritance is nice tool to implement abstraction which allows to have several implementations of one API.
+
+### Example
+```ts
+
+```
