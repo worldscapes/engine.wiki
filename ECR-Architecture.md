@@ -55,6 +55,18 @@ Resources allow simulation to store and use additional data without losing benef
 
 Each Rule can request it's own unique local resource that can be used as cache.
 
+## Resource types
+
+There are Resources that are updated for different reasons and serve different role. In this case they can be divided into several types to be conviniently handled by Simulation. It's important that from Store perspective there are all the same and can be contained the same way.
+
+- **Local** resource - available only for given Rule
+
+- **Shared** resource - shared between several Rules to allow them to exchange some information and save-up performance (like sharing collisions)
+
+- **Managed** resource - managed by Simulation and updated periodically. Can be used to provide access to some external state (like player input)
+
+Shared and Managed resources need to be cleaned each frame automatically.
+
 # Store
 
 Store is API object that decides how state is stored and querried. It's needed to provide additional abstraction layer over state structure, so we can change it while Commands and Queries are unchanged.
