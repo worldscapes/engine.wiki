@@ -41,5 +41,27 @@ Inheritance is nice tool to implement abstraction which allows to have several i
 
 ### Example
 ```ts
+abstract class SomeAbstractClass {
+  abstract functionalityYouNeed();
+}
 
+// Instead of
+
+class SomeBadImplementation {
+  functionalityYouNeed() { // Implementation };
+
+  someAdditionalFunctionality() {};
+}
+
+// Better to go with
+class SomeGoodImplementation {
+  functionalityYouNeed() { // Implementation };
+}
+
+class ThatComposesFunctionalityYouNeed {
+  someImplementation: AbstractClass = new SomeGoodImplementation(); // Can be replaced or injected later
+  // You can add more fields for more functionality
+
+  someAdditionalFunctionality() {};
+}
 ```
