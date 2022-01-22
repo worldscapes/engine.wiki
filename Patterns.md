@@ -58,8 +58,11 @@ class SomeGoodImplementation extends SomeAbstractClass {
 }
 
 class ThatComposesFunctionalityYouNeed {
+
+  // Put your implementation into a field
   someImplementation: SomeAbstractClass = new SomeGoodImplementation(); // Can be replaced or injected later
-  // You can add more fields for more functionality
+  
+  // More fields can be added later
 
   someAdditionalFunctionality() {};
 }
