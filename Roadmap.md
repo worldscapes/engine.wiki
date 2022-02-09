@@ -38,6 +38,7 @@ Imporant point is that all features should be documented before implementation.
         - Filtering
       - ~~Conditions~~
       - ~~Body~~
+      - ~~Typing~~
   - ~~Commands~~
     - ~~Custom command handler injection~~
     - ~~Rule world update handlers~~
