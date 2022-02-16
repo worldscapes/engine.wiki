@@ -1,4 +1,4 @@
-This article describes exact implementation of ECR Architecture in Engine.
+This article describes API objects in ECR Architecture of Engine.
 
 # ECRSimulation
 
