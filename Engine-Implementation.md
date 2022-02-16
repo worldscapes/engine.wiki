@@ -14,7 +14,7 @@ Connector between Engine and presentation logic.
 
 Connects Client instance to Server instance.
 
-## ClientECRAPI
+## ClientEcrAPI
 
 Manages Client simulation flow.
 
@@ -24,7 +24,7 @@ Manages Client simulation flow.
 
 Handles Client instance connections.
 
-## ServerECRApi 
+## ServerEcrApi 
 
 Manages Server simulation flow.
 
