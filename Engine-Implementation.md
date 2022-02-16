@@ -2,29 +2,29 @@ This article describes API objects in overall Engine structure.
 
 Engine is devided in two parts: WorldscapesClientAPI and WorldscapesServerAPI.
 
-# WorldscapesClientAPI
+# WorldscapesClientApi
 
 Serves as basis which connects other Client-side API object.
 
-## DisplayAPI 
+## DisplayApi
 
 Connector between Engine and presentation logic.
 
-## ClientNetworkAPI 
+## ClientNetworkApi
 
 Connects Client instance to Server instance.
 
-## ClientEcrAPI
+## ClientECRApi
 
 Manages Client simulation flow.
 
-# WorldscapesServerAPI
+# WorldscapesServerApi
 
-## ServerNetworkAPI
+## ServerNetworkApi
 
 Handles Client instance connections.
 
-## ServerEcrApi 
+## ServerECRApi
 
 Manages Server simulation flow.
 
