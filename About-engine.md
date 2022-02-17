@@ -7,7 +7,7 @@ Worldscapes Engine is data-driven framework for game development. It provides sc
 * **Structured** - provides complete architecture for game developement
 * **Minimalistic** - designed to be simple in usage
 * **Pure** - encourages keeping logic pure, which gives more consistency and simplifies testing
-* **Functional** - while Engine can use classes inside, it design so user only care about simple in-out processing which makes it simple
+* **Functional** - while Engine can use classes inside, it's designed so user only care about simple functions for in-out processing which makes it simple
 * **Flexible** - allows customization by injecting logic and replacing engine parts
 * **Distributed** - multiplayer built into engine core and can be used from a box
 * **Transparent** - most parts of pipeline can be easily benchmarked for optimization and performance overview
