@@ -24,8 +24,8 @@ Entity-Component-Rule architecture is pattern that is used for organizing world 
 ECR pattern is needed to organize data and logic. It describes world state as structures (plain objects) that we call Components. Each Component belongs to some Entity, which is basically representation of any game world entity. Some data in scene does not belong to Entities, so it's held in Resources. Simulation is done using Rules. Each Rule describes Entities and Resources it needs as input, condition which defines when Rule should be applied and logic that generates changes. All changes are done using Events, which are returned from a Rule.
 
 **Entity** - numeric ID which represents game world entity and groups components related to it. Id is needed to refer entities.  
-**Component** - plain structure that contains data of game world entity.  
-**Rule** - structure that describes how game world should change.  
+**Component** - plain structure that contains data of game world entity.
+**Rule** - structure that describes how game world should change.
 **Resource** - singleton object that holds some data and can be requested by system if needed.  
 
 Generally, user extends game this way:
@@ -170,6 +170,18 @@ Combination function needed reduce number of resulting combinations which are pr
 You can think of it as that we do iteration outside of actual rule to check conditions, and later we just call our rule for different entities.
 
 Since we do it outside of Rule, Engine can get more information before rule processing to do additional optimizations.
+
+# Serialization
+
+Some data needs to be transferred from server ECR to client ECR. For this purpose we need to keep it serializable. This includes:
+- Entities
+- Resources
+- Components
+- Commands
+
+Things that are not meant to be serializable:
+- Queries (including Requests and Selectors)
+- Rules (they contain logic)
 
 # Optimization
 
