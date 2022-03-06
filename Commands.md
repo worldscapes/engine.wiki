@@ -2,7 +2,7 @@
 
 They are used in layers so pure functions can describe side-effect that should be created after their execution. This way we still keep them pure.
 
-Sometimes Commands can depend on handler execution result of other Command. In this case handler should generate more Commands using result.
+Sometimes Commands can depend on handler execution result of other Command. In this case handler should generate more Commands using result. Also, it allows CommandHandler composition and better reusability.
 
 If Command needs some already exisitng Store state, this state can be passed to Command body if available for Command creator, or Command handler can use synchronous Store Queries to receive needed state at handling time.
 
