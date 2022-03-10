@@ -2,7 +2,7 @@ This article describes API objects in ECR Architecture of Engine.
 
 # ECRSimulationApi
 
-Responsible for processing rules and handling commands.
+Responsible for managing rules, commands, running simulation and fulfilling queries.
 
 # ECRStoreApi
 
