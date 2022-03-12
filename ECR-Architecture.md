@@ -157,7 +157,7 @@ It relates both to Entities and Resources. If purpose is not declared, data stru
 Since Entity purposes require Component to be present, we can translate them all to HAVE before passing to storage.
 
 
-> *Problem:* 
+> **Problem:**  
 > Not only Components or Resources can be requested for WRITE, but also Entities or actually any data that is requested. 
 > Current mechanism does not allow to restrict Entity WRITEs.
 
