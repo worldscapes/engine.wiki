@@ -156,6 +156,11 @@ It relates both to Entities and Resources. If purpose is not declared, data stru
 
 Since Entity purposes require Component to be present, we can translate them all to HAVE before passing to storage.
 
+
+> *Problem:* 
+> Not only Components or Resources can be requested for WRITE, but also Entities or actually any data that is requested. 
+> Current mechanism does not allow to restrict Entity WRITEs.
+
 ## Condition filtering
 
 After Engine picked Entity lists it checks conditions on every entity to filter them. It can give large performance boost (reduces number of combinations in next step), but is not required for user to define those conditions.
