@@ -129,6 +129,8 @@ While data structure should be known by storage, data purpose should only be kno
 
 After Engine knows which Entities and Components are needed for Rule it can cleverly structure data and do things like eager condition filtering.
 
+Querry can influence which commands can be returned by Rule since some operations can require Write request.
+
 ## Data structure
 
 By data structure we mean different things in case of resources and entities.
