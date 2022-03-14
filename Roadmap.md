@@ -61,3 +61,6 @@ Imporant point is that all features should be documented before implementation.
 - Display
   - ~~Method to receive world state~~
   - ~~Callback to provide input to Engine~~
+
+Potential improvements:
+1. Engine configuration should be as simple as possible. User should not care about Engine parts syncronization and moment when parts are ready to use.
