@@ -64,3 +64,4 @@ Imporant point is that all features should be documented before implementation.
 
 Potential improvements:
 1. Engine configuration should be as simple as possible. User should not care about Engine parts syncronization and moment when parts are ready to use.
+2. Write comments for all API objects
