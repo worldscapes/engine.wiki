@@ -67,3 +67,4 @@ Imporant point is that all features should be documented before implementation.
 2. Write comments for all API objects
 3. Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive
 4. Server and Client should be separate packages to avoid unused code
+5. Ability to add more conditions to Rule as mixins
