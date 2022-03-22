@@ -1,15 +1,23 @@
 # Developement process
 
-Since design decisions require to think forward it's not always possible to find right solution beforehand. Because of that Engine can evolve over development process and change how they work.
+Since design decisions require planning, it's not always possible to find right solution before actual testing and prove of concept. Because of that Engine plan will change with time and change how they work.
 
 Trying to think over everything before doing can lead to wrong design solutions and stagnation on some problems, but too few preparation leads to mess and product which does not achieve it's goals.
 
 To avoid such problems, development should be based on iterations:
 1) Describe all thoughts about feature / problem in appropriate documentation article
-2) Do basic implementation / solution which is not optimized and can be easily replaced later
+2) Implement basic solution (it's not always required to be optimal and should allow easy replacement)
 3) Repeat again
 
 Imporant point is that all features should be documented before implementation.
+
+# Release process
+
+There are two branches: master and development
+
+Release packages are created from pull requests to master, prerelease packages are created from pull requests to development branch.
+
+New versions should be defined manually, but each conseqent pull request bumpes `-beta` postfix.
 
 # Roadmap
 
