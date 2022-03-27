@@ -70,9 +70,11 @@ New versions should be defined manually, but each conseqent pull request bumpes 
   - ~~Method to receive world state~~
   - ~~Callback to provide input to Engine~~
 
-# Potential improvements after Worldspaces Poker POC:
+# Potential improvements after Worldspaces Arkanoid POC:
 1. Engine configuration should be as simple as possible. User should not care about Engine parts syncronization and moment when parts are ready to use.
 2. Write comments for all API objects
 3. Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive
-4. Server and Client should be separate packages to avoid unused code
+4. ~~Server and Client should be separate packages to avoid unused code~~
 5. Ability to add more conditions to Rule as mixins
+6. Convenient way to copy components (Is it needed when you keep components small?)
+7. Instantiating components without constructor
