@@ -78,3 +78,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 5. Ability to add more conditions to Rule as mixins
 6. Convenient way to copy components (Is it needed when you keep components small?)
 7. Instantiating components without constructor
+8. Some Rules are only used to clean up state, they should be executed by the end in any order
