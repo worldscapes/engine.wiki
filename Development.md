@@ -80,3 +80,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 7. Instantiating components without constructor
 8. Some Rules are only used to clean up state, they should be executed by the end in any order
 9. ~~Add way to assign predefined IDs to entities~~
+10. Change Display layer to receive data based on Querries
