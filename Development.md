@@ -89,4 +89,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - Simple lookup
 14. Simplify working with actions
     - Autogeneration of action requests
-    - Function to simplify check if action was triggered in condition
+    - Function to simplify activation checks in condition
