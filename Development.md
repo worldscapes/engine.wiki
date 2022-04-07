@@ -87,3 +87,6 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 13. Precreated Enitity Types for two purposes:
     - Simple creation
     - Simple lookup
+14. Simplify working with actions
+    - Autogeneration of action requests
+    - Function to simplify check if action was triggered in condition
