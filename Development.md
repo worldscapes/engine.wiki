@@ -83,3 +83,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 10. Change Display layer to receive data based on Querries
 11. Add space for different query change detection strategies
     When query is executed for simulation, we just request it's result, but in case of Display we need it only when it's updated
+12. Finding Entity by ID
