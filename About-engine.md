@@ -1,11 +1,11 @@
 # What is Worldscapes Engine?
 
-Worldscapes Engine is data-driven framework for game development. It provides scalable architecture which allows you to easily create multiplayer-first games using any modern Javascript technologies for game render.
+Worldscapes Engine is data-driven framework for game simulation. It provides scalable architecture which allows you to easily create multiplayer-first games using any modern Javascript technologies for game render.
 
 # Engine priorities (not ordered)
 
 * **Minimalistic** - designed to be simple in usage
-* **Structured** - provides complete architecture for game developement
+* **Structured** - provides complete architecture for game simulation
 * **Simple** - user mainly works using functions with straight in-out processing which makes development simple
 * **Customizable** - allows customization by replacing wanted engine parts
 * **Distributed** - multiplayer is built into engine core and can be easily used rightaway
