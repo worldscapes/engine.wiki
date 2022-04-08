@@ -55,7 +55,7 @@ Also, **this engine is being created for specific project**. Because of that, it
 
 # Why to use Javascript instead of other languages?
 
-Though Javascript lacks some important features like built-in multithreading _(yet)_, linear arrays (as we know them from other languages), direct memory optimization, it's good language for building flexible frameworks using modern patterns. More to it, language still achieves high performance because of real-time optimizations. And it still improves making overhead less and less significant.
+Though Javascript lacks some important features like built-in multithreading _(yet)_, linear arrays (as we know them from other languages), direct memory optimization, it's good language for building flexible frameworks using modern patterns. More to it, language can achieve high performance because of real-time optimizations. And it still improves making overhead less and less significant.
 
 Overall, when using Javascript we sacrifice part of performance for sake of other advantages:
 1. Crossplatform because of browser integration, but still can be used for desktop and mobile apps
