@@ -90,3 +90,5 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 14. Simplify working with actions
     - Autogeneration of action requests
     - Function to simplify activation checks in condition
+15. Implement tools for testing rules
+    It should take world snapshot and compare response Rule condition or body gives with expected one
