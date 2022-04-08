@@ -93,3 +93,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 15. Implement tools for testing rules
     It should take world snapshot and compare response Rule condition or body gives with expected one
 16. Implement benchmarking tools to control simulation and network performance
+17. Add way to visualize World structure to simplify development and reduce cognitive load (it's hard to remember all the entities and their structure)
