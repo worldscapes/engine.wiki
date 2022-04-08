@@ -15,4 +15,4 @@ To simplify working with Actions Engine provides special ActionTools which simpi
 
 # Path
 
-Actions are generated on Client-side outside of Engine. Engine Client takes them and puts into Network Client. There they are wrapped into UserInputMessage which is used to transoport it to Network Server. Here it's unpacked and passed to Engine Server and to Server Simulation.Here Command created to attach Actions to apropriate Entity. After Simulation tick another Command is passed to clear used Actions.
+Actions are generated on Client-side outside of Engine. Engine Client takes them and puts into Network Client. There they are wrapped into UserInputMessage which is used to transoport it to Network Server. Here it's unpacked and passed to Engine Server and to Server Simulation. Here Command created to attach Actions to apropriate Entity. After Simulation tick another Command is passed to clear used Actions.
