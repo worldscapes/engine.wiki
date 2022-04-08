@@ -24,7 +24,7 @@ List of features to be implemented in networking layer:
 * Distinguishing different message types and handling them appropriately
 * Customizable authentication strategies
 
-# ConnectionId vs PlayerId vs RealPlayerId
+# ConnectionId vs PlayerId
 
 It's important to defer ConnectionIds, PlayerIds 
 
