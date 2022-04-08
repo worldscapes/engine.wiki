@@ -4,12 +4,14 @@ The question is: how do we conviniently pass Events to Simulation so Engine user
 
 From Engine perspective, we do not read player input directly. It should be mapped to UserActions outside before being passed to Engine. 
 
-From Simulation perspective, Actions are used inside of Rules. To be available to Rules, Action can be stored inside of Resource or Component and accessed as part of Query.
+From Simulation perspective, Actions are used inside of Rules. To be available to Rules, Action can be stored inside of world state and accessed as part of Query.
 
-Components are preferred over Resource because Resources will have to contain several Action activations and can complicate Query optimization.
+Components are picked over Resource to store Actions because Resources will have to contain Action activations for all users at once and can complicate Query optimization.
 To allow Component usage Simulation should allow one Entity to have several Components of the same type.
 
-Rule can need certain types of UserActions. All Actions are attached to User Entity. In case when Action is needed it can be easily requested inside of EntityRequest and used.
+Rule can need certain types of UserActions. Actions can be accessed as part of to User Entity. In case when Action is needed it can be easily requested inside of EntityRequest and used.
+
+It's important that one User can accept Actions even from several Connections, allowing it to be controlled from several devices potentially or by multpile players.
 
 To simplify working with Actions Engine provides special ActionTools which simpifies working UserAction Components.
 
