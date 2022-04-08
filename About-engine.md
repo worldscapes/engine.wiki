@@ -37,7 +37,7 @@ Worldscapes Engine is data-driven framework for game simulation. It provides sca
 - Event-based user input processing
 - Composable game entities
 - Simple independent testing of game simulation logic
-- Lazy loading of presentational game resources
+- Simulation does not depend on assets, allowing lazy loading of game resources
 
 # Why to create custom engine instead of using existing ones (vs Unity and Unreal)?
 
