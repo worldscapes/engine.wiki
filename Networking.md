@@ -24,6 +24,16 @@ List of features to be implemented in networking layer:
 * Distinguishing different message types and handling them appropriately
 * Customizable authentication strategies
 
+# ConnectionId vs PlayerId vs RealPlayerId
+
+It's important to defer ConnectionIds, PlayerIds 
+
+PlayerId is unique identifier for every Player that is playing the game. Every player has separate input and separate world state slice.
+
+ConnectionId is assined to every established Connection to map network traffic accordingly.
+
+The point is that several ConnectionId can resolve to one PlayerId.
+
 # Adapter
 
 Adapter is API object responsible for transporting data between parties. It provides API which is same for client and server.
