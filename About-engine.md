@@ -44,8 +44,10 @@ Worldscapes Engine is data-driven framework for game simulation. It provides sca
 The main point of creating custom engine is to provide solution for architecture. Other engines give toolset for basic game features, scene representation as game objects. But many important questions are not solved. How to serialize game state? How to organize network communication? How to organize game objects that interact with each other? Of course, those questions can be solved by user, but it requeres additional awareness and increases developement complexity.
 
 But what's important, some general architectural **problems** are **almost unsolvable with exisiting engines**: 
-1. **They mix data with game world logic and presentation logic together**. Without clear separation it complicates a project and leads to more bugs in this mess. When those concepts are clearly separated we can benefit from extra optimization, make space for additional features, customization of different parts of engine and make developemnt more focused overall.
-2. **They do not organize data flow inside of game**. It leads to exponential complexity growth, excess bugs and even performance degradation which is hard to fix.
+1. **They mix data with game world logic and presentation logic together**.  
+Without clear separation it complicates a project and leads to more bugs in this mess. When those concepts are clearly separated we can benefit from extra optimization, make space for additional features, customization of different parts of engine and make developemnt more focused overall.
+2. **They do not organize data flow inside of game**.  
+It leads to exponential complexity growth, excess bugs and even performance degradation which is hard to fix.
 
 **Those problems should be addressed by engine architecture and not by engine users.**
 
@@ -53,7 +55,7 @@ Also, **this engine is being created for specific project**. Because of that, it
 
 # Why to use Javascript instead of other languages?
 
-Though Javascript lacks some important features like built-in multithreading _(yet)_, linear arrays (as we know them from other languages), direct memory optimization, it's good language for building flexible frameworks using modern patterns. More to it, language still achieves high performance because of real-time optimizations and performance overhead is still inproving with time.
+Though Javascript lacks some important features like built-in multithreading _(yet)_, linear arrays (as we know them from other languages), direct memory optimization, it's good language for building flexible frameworks using modern patterns. More to it, language still achieves high performance because of real-time optimizations. And it still improves making overhead less and less significant.
 
 Overall, when using Javascript we sacrifice part of performance for sake of other advantages:
 1. Crossplatform because of browser integration, but still can be used for desktop and mobile apps
