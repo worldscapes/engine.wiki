@@ -96,3 +96,6 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 16. Implement benchmarking tools to control simulation and network performance
 17. Add way to visualize World structure to simplify development and reduce cognitive load (it's hard to remember all the entities and their structure)
 18. Add built-in support for Players and managing their Connections
+    - Players should be passed to Engine when it's bootstrapped. For each Player Engine creates appropriate Entity which gets Player input
+    - Each Connection should be assigned to some Player. PlayerId is required when establishing Connection
+    - Game can restrict Connection count for one Player, it should be done in Player parameters
