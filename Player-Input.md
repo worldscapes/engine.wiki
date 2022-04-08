@@ -2,12 +2,17 @@ Any application application goal is processing data. In case of games, we presen
 
 The question is: how do we conviniently pass Events to Simulation so Engine user can access them without trouble?
 
-From Engine perspective, we do not work with player input directly. It should be mapped to some Actions in Display layer, so then those actions can be passed to Simulation. 
+From Engine perspective, we do not read player input directly. It should be mapped to UserActions outside before being passed to Engine. 
 
-From Simulation perspective, Actions are used inside of Rules. To be available to Rules, Action can be stored inside of Resource and easily accessed by appropriate Query.
+From Simulation perspective, Actions are used inside of Rules. To be available to Rules, Action can be stored inside of Resource or Component and accessed as part of Query.
 
-Rule can depend on certain Action types, so there should be way for performance optimizations on rules. If all actions are contained in same resource, we will need to recalculate conditions for every rule that uses Actions. To avoid that we can have some Resource naming convention and mark Action rules as **action_${ActionName}**. To not force user to work with this directly some helper functions can be created to simplify request process.
+Components are preferred over Resource because Resources will have to contain several Action activations and can complicate Query optimization.
+To allow Component usage Simulation should allow one Entity to have several Components of the same type.
+
+Rule can need certain types of UserActions. All Actions are attached to User Entity. In case when Action is needed it can be easily requested inside of EntityRequest and used.
+
+To simplify working with Actions Engine provides special ActionTools which simpifies working UserAction Components.
 
 # Path
 
-Actions are generated on Client-side by Display layer. Engine Client takes them and puts into Network Client. There they are wrapped into UserInputMessage which is used to transoport it to Network Server. Here it's unpacked and passed to Server Simulation by Engine Server. Simulation generates Command every frame to update them.
+Actions are generated on Client-side outside of Engine. Engine Client takes them and puts into Network Client. There they are wrapped into UserInputMessage which is used to transoport it to Network Server. Here it's unpacked and passed to Engine Server and to Server Simulation.Here Command created to attach Actions to apropriate Entity. After Simulation tick another Command is passed to clear used Actions.
