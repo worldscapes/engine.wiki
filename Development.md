@@ -92,3 +92,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - Function to simplify activation checks in condition
 15. Implement tools for testing rules
     It should take world snapshot and compare response Rule condition or body gives with expected one
+16. Implement benchmarking tools to control simulation and network performance
