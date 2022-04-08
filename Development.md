@@ -73,16 +73,17 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 # Potential improvements after Worldspaces Arkanoid POC:
 1. Engine configuration should be as simple as possible. User should not care about Engine parts syncronization and moment when parts are ready to use.
 2. Write comments for all API objects
-3. Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive
+3. ~~Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive~~
 4. ~~Server and Client should be separate packages to avoid unused code~~
 5. Ability to add more conditions to Rule as mixins
 6. Convenient way to copy components (Is it needed when you keep components small?)
-7. Instantiating components without constructor
-8. Some Rules are only used to clean up state, they should be executed by the end in any order
+7. Instantiating components not using constructors
+8. Some Rules are only used to clean up state, they should be executed by the end in any order.  
+   There can also be Rules to be potentially executed before clean up (like entity destruction rules). Maybe several execution stages (maybe even customizable) are needed.
 9. ~~Add way to assign predefined IDs to entities~~
-10. Change Display layer to receive data based on Querries
-11. Add space for different query change detection strategies  
-    When query is executed for simulation, we just request it's result, but in case of Display we need it only when it's updated
+10. ~~Change Display layer to receive data based on Querries~~
+11. ~~Add space for different query change detection strategies.  
+    When query is executed for simulation, we just request it's result, but in case of Display we need it only when it's updated~~
 12. Finding Entity by ID
 13. Precreated Enitity Types for two purposes:
     - Simple creation
@@ -94,3 +95,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     It should take world snapshot and compare response Rule condition or body gives with expected one
 16. Implement benchmarking tools to control simulation and network performance
 17. Add way to visualize World structure to simplify development and reduce cognitive load (it's hard to remember all the entities and their structure)
+18. Add built-in support for Players and managing their Connections
