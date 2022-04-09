@@ -7,7 +7,7 @@ From Engine perspective, we do not read player input directly. It should be mapp
 From Simulation perspective, Actions are used inside of Rules. To be available to Rules, Action can be stored inside of world state and accessed as part of Query.
 
 Components are picked over Resource to store Actions because Resources will have to contain Action activations for all players at once and can complicate Query optimization.
-To allow Component usage Simulation should allow one Entity to have several Components of the same type.
+To allow Component usage Simulation should allow one Entity to have several Components of the same type _(it's temporary possible to attach several Components of several type, but Store will only return first Component found)_.
 
 Rule can need certain types of PlayerActions. Actions can be accessed as part of to Player Entity. In case when Action is needed it can be easily requested inside of EntityRequest and used.
 
