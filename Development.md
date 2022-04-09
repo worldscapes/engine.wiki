@@ -88,14 +88,14 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 13. Precreated Enitity Types for two purposes:
     - Simple creation
     - Simple lookup
-14. Simplify working with actions
-    - Autogeneration of action requests
-    - Function to simplify activation checks in condition
+14. ~~Simplify working with actions~~
+    - [x] Autogeneration of action requests
+    - [x] Function to simplify activation checks in condition - is not needed with Component Actions
 15. Implement tools for testing rules
     It should take world snapshot and compare response Rule condition or body gives with expected one
 16. Implement benchmarking tools to control simulation and network performance
 17. Add way to visualize World structure to simplify development and reduce cognitive load (it's hard to remember all the entities and their structure)
 18. Add built-in support for Players and managing their Connections
-    - Players should be passed to Engine when it's bootstrapped. For each Player Engine creates appropriate Entity which gets Player input
-    - Each Connection should be assigned to some Player. PlayerId is required when establishing Connection
+    - [x] Players should be passed to Engine when it's bootstrapped. For each Player Engine creates appropriate Entity which gets Player input
+    - [x] Each Connection should be assigned to some Player. PlayerId is required when establishing Connection
     - Game can restrict Connection count for one Player, it should be done in Player parameters
