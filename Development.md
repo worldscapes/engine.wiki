@@ -99,3 +99,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - [x] Players should be passed to Engine when it's bootstrapped. For each Player Engine creates appropriate Entity which gets Player input
     - [x] Each Connection should be assigned to some Player. PlayerId is required when establishing Connection
     - Game can restrict Connection count for one Player, it should be done in Player parameters
+19. Add mechanism on Client and Server to filter incoming messages. It's needed to remove unallowed actions and duplicates which can cut performance.
