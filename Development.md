@@ -100,3 +100,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - [x] Each Connection should be assigned to some Player. PlayerId is required when establishing Connection
     - Game can restrict Connection count for one Player, it should be done in Player parameters
 19. Add mechanism on Client and Server to filter incoming messages. It's needed to remove unallowed actions and duplicates which can cut performance.
+20. Rule executions can be significantly optimized if called only when their query data changed. Changes can be detected using Proxy which wraps StoreApi object. The smaller the block of data requested by the rule, the rarer the rule should be recalculated.
