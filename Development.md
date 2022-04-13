@@ -102,3 +102,6 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 19. Add mechanism on Client and Server to filter incoming messages. It's needed to remove unallowed actions and duplicates which can cut performance.
 20. Rule executions can be significantly optimized if called only when their query data changed. Changes can be detected using Proxy which wraps StoreApi object. The smaller the block of data requested by the rule, the rarer the rule should be recalculated. Some Selectors can be marked to not trigger recalculation.
 21. Avoid checking resource for undefined (which is really anoying)
+22. Most of time user spends on
+    1) Writing querries and conditions - can be automated by adding way to compose querries and conditions
+    2) Creating component and resource classes - can be automated by adding cli
