@@ -107,3 +107,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     2) Creating component and resource classes - can be automated by adding cli
 23. Improve rule debugging. It should be easy to track which rule are activated and what do they do
 24. Add precreated Entity to attach global Events
+25. **Entities requested with single HAS selector should be still returned**
