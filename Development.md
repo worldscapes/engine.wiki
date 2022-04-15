@@ -106,7 +106,9 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     1) Writing querries and conditions - can be automated by adding way to compose querries and conditions
     2) Creating component and resource classes - can be automated by adding cli
 23. Improve rule debugging. It should be easy to track which rule are activated and what do they do
-24. Add precreated Entity to attach global Events
-    - It should be easy to add new events (without [0]) _**Singleton entities?**_
+24. Singleton entities
+    There is need to have Entity which exists as single instance and has predefined ID. Such entities potentially can be requested through separate Query field
+25. Add precreated Entity to attach global Events
+    - It should be easy to add new events (without [0]) 
     - It should clean up events automatically
-25. **Entities requested with single HAS selector should be still returned**
+26. **Entities requested with single HAS selector should be still returned**
