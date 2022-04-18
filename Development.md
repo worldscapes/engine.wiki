@@ -112,3 +112,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - It should be easy to add new events (without [0]) 
     - It should clean up events automatically
 26. **Entities requested with single HAS selector should be still returned**
+27. ~~Add customizable Serializers~~
