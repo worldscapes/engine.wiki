@@ -75,7 +75,8 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 2. Write comments for all API objects
 3. ~~Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive~~
 4. ~~Server and Client should be separate packages to avoid unused code~~
-5. Ability to add more conditions to Rule as mixins
+5. Ability to use composition (Mixins?) for building Rules and Querries    
+   Rules and Queries often share common parts. For example many Rules need to check that game started and many Rules need to request Settings resource for READ. To simplify that Rule and Query structure should allow easy composition
 6. Convenient way to copy components (Is it needed when you keep components small?)
 7. Instantiating components not using constructors
 8. Some Rules are only used to clean up state, they should be executed by the end in any order.  
