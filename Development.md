@@ -72,47 +72,52 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 
 # Potential improvements after Worldspaces Arkanoid POC:
 1. Engine configuration should be as simple as possible. User should not care about Engine parts syncronization and moment when parts are ready to use.
-2. Write comments for all API objects
-3. ~~Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive~~
-4. ~~Server and Client should be separate packages to avoid unused code~~
-5. Ability to use composition (Mixins?) for building Rules and Querries    
+2. **Write comments for all API objects**
+3. [x] Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive
+4. [x] Server and Client should be separate packages to avoid unused code
+5. **Ability to use composition (Mixins?) for building Rules and Querries**
    Rules and Queries often share common parts. For example many Rules need to check that game started and many Rules need to request Settings resource for READ. To simplify that Rule and Query structure should allow easy composition
 6. Convenient way to copy components (Is it needed when you keep components small?)
-7. Instantiating components not using constructors
+7. **Instantiating components not using constructors**
 8. Some Rules are only used to clean up state, they should be executed by the end in any order.  
    There can also be Rules to be potentially executed before clean up (like entity destruction rules). Maybe several execution stages (maybe even customizable) are needed.
-9. ~~Add way to assign predefined IDs to entities~~
-10. ~~Change Display layer to receive data based on Querries~~
-11. ~~Add space for different query change detection strategies.  
-    When query is executed for simulation, we just request it's result, but in case of Display we need it only when it's updated~~
+9. [x] Add way to assign predefined IDs to entities.
+10. [x] Change Display layer to receive data based on Querries.
+11. [x] Add space for different query change detection strategies.
+    When query is executed for simulation, we just request it's result, but in case of Display we need it only when it's updated
 12. Finding Entity by ID (?)
 13. Enitity Archetypes for two purposes:
     - Simple creation
     - Simple lookup
-14. ~~Simplify working with actions~~
+14. [x] Simplify working with actions
     - [x] Autogeneration of action requests
     - [x] Function to simplify activation checks in condition - is not needed with Component Actions
-15. Implement tools for testing rules
+15. **Implement tools for testing rules**  
     It should take world snapshot and compare response Rule condition or body gives with expected one
-16. Implement benchmarking tools to control simulation and network performance
-17. Add way to visualize World structure to simplify development and reduce cognitive load (it's hard to remember all the entities and their structure)
-18. Add built-in support for Players and managing their Connections
+16. Add built-in support for Players and managing their Connections
     - [x] Players should be passed to Engine when it's bootstrapped. For each Player Engine creates appropriate Entity which gets Player input
     - [x] Each Connection should be assigned to some Player. PlayerId is required when establishing Connection
     - Game can restrict Connection count for one Player, it should be done in Player parameters
-19. Add mechanism on Client and Server to filter incoming messages. It's needed to remove unallowed actions and duplicates which can cut performance.
-20. Rule executions can be significantly optimized if called only when their query data changed. Changes can be detected using Proxy which wraps StoreApi object. The smaller the block of data requested by the rule, the rarer the rule should be recalculated. Some Selectors can be marked to not trigger recalculation.
-21. Avoid checking resource for `undefined` (which is really anoying) as well as `isSet` in `condition`
-22. Most of time user spends on
+17. Add mechanism on Client and Server to filter incoming messages. It's needed to remove unallowed actions and duplicates which can cut performance.
+18. Rule executions can be significantly optimized if called only when their query data changed. Changes can be detected using Proxy which wraps StoreApi object. The smaller the block of data requested by the rule, the rarer the rule should be recalculated. Some Selectors can be marked to not trigger recalculation.
+19. Avoid checking resource for `undefined` (which is really anoying) as well as `isSet` in `condition`
+20. Most of time user spends on
     1) Writing querries and conditions - can be automated by adding way to compose querries and conditions
     2) Creating component and resource classes - can be automated by adding cli
-23. Improve rule debugging. It should be easy to track which rule are activated and what do they do
-24. Singleton entities
+21. Improve rule debugging. It should be easy to track which rule are activated and what do they do
+22. Singleton entities
     There is need to have Entity which exists as single instance and has predefined ID. Such entities potentially can be requested through separate Query field
-25. Add precreated Entity to attach global Events
+23. Add precreated Entity to attach global Events
     - It should be easy to add new events (without [0]) 
     - It should clean up events automatically
-26. **Entities requested with single HAS selector should be still returned**
-27. ~~Add customizable Serializers~~
-28. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.   
+24. **Entities requested with single HAS selector should be still returned**
+25. [x] Add customizable Serializers
+26. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.   
     Feature flags should also be available in Display layer
+
+# Potential features for Engine DevTools
+1. Implement benchmarking tools to control simulation and network performance
+    It can also have some preimplemented UI to simplify visualisation
+2. Add way to visualize World structure 
+    It will help to simplify development and reduce cognitive load. Currently it's hard to remember all the entities and their structure. Also it's hard to visualise game world as JSON, so there should be some better option
+3. Add way to manage simulation flow (run N simulation ticks)
