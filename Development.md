@@ -113,4 +113,5 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - It should clean up events automatically
 26. **Entities requested with single HAS selector should be still returned**
 27. ~~Add customizable Serializers~~
-28. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.
+28. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.   
+    Feature flags should also be available in Display layer
