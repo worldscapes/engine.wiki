@@ -120,4 +120,4 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     It can also have some preimplemented UI to simplify visualisation
 2. Add way to visualize World structure 
     It will help to simplify development and reduce cognitive load. Currently it's hard to remember all the entities and their structure. Also it's hard to visualise game world as JSON, so there should be some better option
-3. Add way to manage simulation flow (run N simulation ticks)
+3. Add way to manage simulation flow (run N simulation ticks, play back to some ticks)
