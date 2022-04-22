@@ -131,6 +131,8 @@ After Engine knows which Entities and Components are needed for Rule it can clev
 
 Querry can influence which commands can be returned by Rule since some operations can require Write request.
 
+Potentially there are several types of Querries (RuleQuerries, DataQuerries, StoreQuerries). All of them are similar by structure, but differ by Purposes. Engine's archtecture should allow to easily reuse some basis while maintaining their difference.
+
 ## Data structure
 
 By data structure we mean different things in case of resources and entities.
