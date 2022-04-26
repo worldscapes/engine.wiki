@@ -112,14 +112,17 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 23. Add precreated Entity to attach global Events
     - It should be easy to add new events (without [0]) 
     - It should clean up events automatically
-24. **Entities requested with single HAS selector should be still returned**
-25. [x] Add customizable Serializers
-26. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.   
+24. [x] Add customizable Serializers
+25. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.   
     Feature flags should also be available in Display layer
-27. Network should have way to:
+
+# Guaranteed improvements after POC
+1. Recreate all API Object implementations to use closures instead of classes
+2. Network should have way to:
     - [ ] Disconnect adapter
     - [ ] Reconnect adapter
-28. Message mapper should wrap NetworkAdapter to make it more reusable without other Engine parts
+3. Message mapper should wrap NetworkAdapter to make it more reusable without other Engine parts
+4. **Entities requested with single HAS selector should be still returned**
 
 # Potential features for Engine DevTools
 1. Implement benchmarking tools to control simulation and network performance
