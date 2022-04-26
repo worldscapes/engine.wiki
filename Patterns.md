@@ -10,6 +10,8 @@ While state encapsulation can be done using closures, it's much easier to work w
 
 When using API objects entities should rely on dependency injection. Actual API objects can be created in the entity itself, but they still should be a way to provide custom implementation from outside.
 
+**After a test it looks like using classes for API makes them hard to keep simple and permits more dirty state manipulation. It's hard to keep mindset of namespace when working with class.**
+
 ```typescript
 constructor(private ecr: ECR = new BasicECRImplementation()) {}
 ```
