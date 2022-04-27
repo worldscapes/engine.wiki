@@ -118,6 +118,7 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 
 # Guaranteed improvements after POC
 1. Recreate all API Object implementations to use closures instead of classes
+   Closures should not return API Instance immediately, but instead, give a Promise. It will simplify synchronization on different parts for Engine user
 2. Network should have way to:
     - [ ] Disconnect adapter
     - [ ] Reconnect adapter
