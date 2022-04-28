@@ -123,7 +123,8 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - [ ] Disconnect adapter
     - [ ] Reconnect adapter
 3. Message mapper should wrap NetworkAdapter to make it more reusable without other Engine parts
-4. **Entities requested with single HAS selector should be still returned**
+4. Entities requested with single HAS selector should be still returned
+5. Adapter should notify when new connection is opened/closed. It can be potentially done by returning dummy message
 
 # Potential features for Engine DevTools
 1. Implement benchmarking tools to control simulation and network performance
