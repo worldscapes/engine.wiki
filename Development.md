@@ -100,35 +100,35 @@ New versions should be defined manually, but each conseqent pull request bumpes 
     - Game can restrict Connection count for one Player, it should be done in Player parameters
 17. Add mechanism on Client and Server to filter incoming messages. It's needed to remove unallowed actions and duplicates which can cut performance.
 18. Execution of some Rules can be significantly optimized if run only when Rule query result changed.   
-    Changes can be detected using Proxy which wraps StoreApi object. The smaller the block of data requested by the rule, the rarer the rule should be recalculated. Some Selectors can be marked to not trigger recalculation.  
-    No all rules fit this, some rules should be called even if data did not change. Those rules usually are based on Time and not on player input or game state.
-19. Avoid checking resource for `undefined` (which is really anoying) as well as `isSet` in `condition`
-20. Most of time user spends on
-    1) Writing querries and conditions - can be automated by adding way to compose querries and conditions
+    Changes can be detected using Proxy which wraps the StoreApi object. The smaller the block of data requested by the rule, the rarer the rule should be recalculated. Some Selectors can be marked to not trigger a recalculation.  
+    Not all rules fit this, some rules should be called even if data did not change. Those rules usually are based on Time and not on player input or game state.
+19. Avoid checking resources for `undefined` (which is annoying) as well as `isSet` in `condition`
+20. Most of the time user spends on
+    1) Writing querries and conditions - can be automated by adding a way to compose querries and conditions
     2) Creating component and resource classes - can be automated by adding cli
-21. Improve rule debugging. It should be easy to track which rule are activated and what do they do
+21. Improve rule debugging. It should be easy to track which rule is activated and what do they do
 22. Singleton entities
-    There is need to have Entity which exists as single instance and has predefined ID. Such entities potentially can be requested through separate Query field
-23. Add precreated Entity to attach global Events
+    There is a need to have an Entity that exists as a single instance and has a predefined ID. Such entities potentially can be requested through a separate Query field
+23. Add a pre-created Entity to attach global Events
     - It should be easy to add new events (without [0]) 
     - It should clean up events automatically
 24. [x] Add customizable Serializers
-25. Feature flags to enable part of functionality only. This can improve how scalable and testable Engine is.   
-    Feature flags should also be available in Display layer
+25. Feature flags to enable part of functionality only. This can improve how scalable and testable the Engine is.   
+    Feature flags should also be available in the Display layer
 
 # Guaranteed improvements after POC
 1. Recreate all API Object implementations to use closures instead of classes
    Closures should not return API Instance immediately, but instead, give a Promise. It will simplify synchronization on different parts for Engine user
-2. Network should have way to:
+2. Network should have a way to:
     - [ ] Disconnect adapter
     - [ ] Reconnect adapter
-3. Message mapper should wrap NetworkAdapter to make it more reusable without other Engine parts
-4. Entities requested with single HAS selector should be still returned
-5. Adapter should notify when new connection is opened/closed. It can be potentially done by returning dummy message
+3. Message mapper should wrap NetworkAdapter to add an additional abstraction layer between Adapter Api and Server / Client Network and make it more reusable without other Engine parts
+4. Entities requested with a single HAS selector should be still returned
+5. Adapter should notify when a new connection is opened/closed. It can be potentially done by returning a dummy message
 
 # Potential features for Engine DevTools
 1. Implement benchmarking tools to control simulation and network performance
-    It can also have some preimplemented UI to simplify visualisation
-2. Add way to visualize World structure 
-    It will help to simplify development and reduce cognitive load. Currently it's hard to remember all the entities and their structure. Also it's hard to visualise game world as JSON, so there should be some better option
-3. Add way to manage simulation flow (run N simulation ticks, play back several ticks)
+    It can also have some implemented UI to simplify visualization
+2. Add a way to visualize World structure 
+    It will help to simplify development and reduce cognitive load. Currently, it's hard to remember all the entities and their structure. Also, it's hard to visualize the game world as JSON, so there should be some better option
+3. Add a way to manage simulation flow (run N simulation ticks, playback several ticks)
