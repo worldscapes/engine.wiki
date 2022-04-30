@@ -121,9 +121,9 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 2. Network should have a way to:
     - [ ] Disconnect adapter
     - [ ] Reconnect adapter
-3. Message mapper should wrap NetworkAdapter to add an additional abstraction layer between Adapter Api and Server / Client Network and make it more reusable without other Engine parts
+3. ~~Message mapper should wrap NetworkAdapter to add an additional abstraction layer between Adapter Api and Server / Client Network and make it more reusable without other Engine parts~~
 4. Entities requested with a single HAS selector should be still returned
-5. Adapter should notify when a new connection is opened/closed. It can be potentially done by returning a dummy message
+5. ~~Adapter should notify when a new connection is opened/closed~~
 6. Write comments for all API objects
 
 # Potential features for Engine DevTools
