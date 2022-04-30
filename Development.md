@@ -72,7 +72,6 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 
 # Potential improvements after Worldspaces Arkanoid POC:
 1. Engine configuration should be as simple as possible. User should not care about Engine parts syncronization and moment when parts are ready to use.
-2. **Write comments for all API objects**
 3. [x] Change DisplayApi.onInput() since it has reverced dependency direction and is counterintuitive
 4. [x] Server and Client should be separate packages to avoid unused code
 5. **Ability to use composition (Mixins?) for building Rules and Querries**
@@ -125,6 +124,7 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 3. Message mapper should wrap NetworkAdapter to add an additional abstraction layer between Adapter Api and Server / Client Network and make it more reusable without other Engine parts
 4. Entities requested with a single HAS selector should be still returned
 5. Adapter should notify when a new connection is opened/closed. It can be potentially done by returning a dummy message
+6. Write comments for all API objects
 
 # Potential features for Engine DevTools
 1. Implement benchmarking tools to control simulation and network performance
