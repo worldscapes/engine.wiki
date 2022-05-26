@@ -126,6 +126,7 @@ New versions should be defined manually, but each conseqent pull request bumpes 
 5. [x] Adapter should notify when a new connection is opened/closed
 6. Write comments for all API objects
 7. Rename AuthClientApi to AuthWriter and AuthServerApi to AuthReader which allows them to be more versatile and to use them for token authentication
+8. Implement logging to make Engine easier to debug and track activity
 
 # Potential features for Engine DevTools
 1. Implement benchmarking tools to control simulation and network performance
