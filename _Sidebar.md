@@ -1,6 +1,7 @@
 * [Home](./Home)
 * [About Engine](./About-Engine)
 * [Comparison with UE](./Comparison-with-UE)
+* [Approach to documentation](./Approach-to-documentation)
 * Architecture
   * [Terms](./Terms)
   * [Overview](./Overview)
