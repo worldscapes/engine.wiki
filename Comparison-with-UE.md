@@ -5,7 +5,7 @@ This page covers the advantages and disadvantages of using the Engine against UE
 ### Advantages
 + Has a mature developer base
 + Has lots of information, shared experience
-+ Built on common and well known OOP patterns
++ Built on common and well known OOP patterns (described better in About section)
 + Lots of integrations with different technologies and tools
 + Editor simplifies development and allows to get quick visual feedback after changes
 
