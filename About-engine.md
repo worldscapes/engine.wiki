@@ -11,6 +11,11 @@ This page describes Engine features and motivation to give overall understanding
 * **Testable** - engine provides lightweight tools for testing 
 * **Transparent** - most parts of engine can be easily benchmarked for performance overview and optimizations
 
+# What this Engine is not
+
+* **Complete solution for building games** - though it provides framework, many features common for games (like physics) should be integrated separatelly
+* **Rendering library** - it does not include rendering or any other ways to display data. Though you can easily implement any presentation you want, Engine only provides you API to access simulation results
+
 # Features
 
 - Uni-directional data-flow
