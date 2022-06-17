@@ -14,7 +14,8 @@ This page covers the advantages and disadvantages of using the Engine against UE
 - OOP is easy at the start of a project, but with size, it grows in complexity a lot
 - Does things in its own way, which is not that customizable for specific projects and forces to change development perspective
 - It's not easy to implement Client-side plugins (or is it?)
-- Includes lots and lots of features, many of which are not needed, but still complicate the project and greatly increase loading times
+- Classes include lots and lots of features, many of which are not needed, but still complicate the project and greatly increase loading times
+- Complicated networking makes it hard to tell which code runs on server vs client + mixes networking aspect with game logic
 
 ## Worldscapes Engine
 
