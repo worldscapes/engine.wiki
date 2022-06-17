@@ -20,4 +20,6 @@ This page covers the advantages and disadvantages of using the Engine against UE
 
 ### Advantages
 
+- Server-side first approach allows to avoid many networking bugs and be more focused on feature development itself
+
 ### Disadvantages
