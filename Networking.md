@@ -64,6 +64,7 @@ Basically, Validation implementation takes messages recieved from Client and Ser
 ## Why Validation is used
 - Network security
 - Custom Message reactions 
+- Separate Client event input validation and game world logic
 
 # Translation
 
