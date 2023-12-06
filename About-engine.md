@@ -1,4 +1,4 @@
-This page describes Engine features and motivation to give overall understanding of it's concept.
+Worldscapes Engine is data-driven framework for game simulation. It provides scalable architecture which allows you to easily create multiplayer-first games using any modern Javascript technologies for game render.
 
 # Engine priorities (not ordered)
 
